@@ -1,7 +1,7 @@
 import * as THREE from '../vendor/three.module.js';
 import { LorenciaTerrain, TERRAIN_SIZE } from './engine/TerrainBuilder.js';
-import { EntityManager } from './engine/EntityManager.js?v=5';
-import { AudioManager } from './engine/AudioManager.js';
+import { EntityManager } from './engine/EntityManager.js?v=6';
+import { AudioManager } from './engine/AudioManager.js?v=6';
 
 const $ = (id) => document.getElementById(id);
 
@@ -24,6 +24,7 @@ class MuWebClient {
 
         // Auth & Session
         this.authMode = 'login';
+        this.selectedServer = 'MuMercedao-1 (Normal · PvP)';
         this.token = localStorage.getItem('muweb_token') || '';
         this.username = localStorage.getItem('muweb_user') || '';
         this.selectedClassId = 1; // Dark Knight default
@@ -48,24 +49,38 @@ class MuWebClient {
                 fetch('assets/data/game_db.json').then(r => r.json()),
             ]);
             this.gameDb = db;
-            $('server-status-pill').textContent = `🟢 Online · Lorencia · ${st.online} jogador(es) · EXP ${st.rates.exp}x`;
+            $('server-status-pill').textContent = `MuMercedao Season 22 · ${st.online} jogador(es) online · EXP ${st.rates.exp}x`;
+            const pct = Math.min(100, Math.max(12, 12 + st.online * 8));
+            if ($('srv-load-1')) $('srv-load-1').style.width = `${pct}%`;
+            if ($('srv-online-1')) $('srv-online-1').textContent = `${st.online} On`;
             this.renderClassGrid();
         } catch (err) {
-            $('server-status-pill').textContent = '🔴 Servidor offline';
+            $('server-status-pill').textContent = 'Servidor offline no momento';
         }
 
-        // Start 3D preview scene in background immediately!
+        // Start 3D scene behind the official Season 22 Loading Screen
         this.initThree();
+        $('labels-layer').classList.add('hidden');
+        const loadStart = performance.now();
         await this.loadLorenciaWorld();
+        // Keep the official Season 22 loading screen visible briefly for a smooth entrance
+        const remain = Math.max(0, 950 - (performance.now() - loadStart));
+        if (remain > 0) await new Promise(r => setTimeout(r, remain));
+        $('loading-overlay').classList.add('hidden');
 
-        // Check saved token
-        if (this.token) {
-            const ok = await this.loadCharacterSelect();
-            if (!ok) {
-                localStorage.removeItem('muweb_token');
-                this.token = '';
-            }
+        // Pre-fill saved username and show authentic Stage 2: Server Select
+        if (this.username && $('auth-user')) {
+            $('auth-user').value = this.username;
         }
+        $('auth-screen').classList.remove('hidden');
+        this.showAuthStage('servers');
+    }
+
+    showAuthStage(stage) {
+        $('server-select-box').classList.toggle('hidden', stage !== 'servers');
+        $('login-box').classList.toggle('hidden', stage !== 'login');
+        $('char-select-box').classList.toggle('hidden', stage !== 'chars');
+        $('mu-logo-header').classList.toggle('hidden', stage === 'chars');
     }
 
     initThree() {
@@ -146,8 +161,7 @@ class MuWebClient {
         this.scene.add(objGroup);
 
         this.worldReady = true;
-        setProg(100, 'Pronto!');
-        setTimeout(() => $('loading-overlay').classList.add('hidden'), 250);
+        setProg(100, 'Pronto! Entrando no Continente MU...');
     }
 
     updateCamera(t) {
@@ -255,18 +269,54 @@ class MuWebClient {
     // ---------------- Auth & Character Select ----------------
 
     bindUI() {
-        document.querySelectorAll('.tab-btn').forEach(btn => {
+        // Stage 2: Server Group & Channel Selection (real MU flow!)
+        $('btn-srv-group')?.addEventListener('click', () => {
+            this.audio.play('click', 0.4);
+            this.audio.playBgm('login');
+            $('srv-channels-list').classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('.mu-srv-row').forEach(btn => {
             btn.addEventListener('click', () => {
-                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                this.audio.play('click', 0.45);
+                this.audio.playBgm('login');
+                this.selectedServer = btn.dataset.server || 'MuMercedao-1 (Normal)';
+                $('login-server-name').textContent = this.selectedServer;
+                $('auth-error').textContent = '';
+                this.showAuthStage('login');
+                setTimeout(() => ($('auth-user').value ? $('auth-pass') : $('auth-user')).focus(), 60);
+            });
+        });
+
+        $('btn-back-servers')?.addEventListener('click', () => {
+            this.audio.play('click', 0.4);
+            this.showAuthStage('servers');
+        });
+
+        $('btn-login-menu')?.addEventListener('click', () => {
+            this.audio.play('click', 0.35);
+            this.audio.toggleMute();
+        });
+
+        $('btn-login-credits')?.addEventListener('click', () => {
+            this.audio.play('click', 0.35);
+            $('server-status-pill').textContent = 'MuMercedao Web 3D · IGCN Season 22.1.1.0 · Three.js + Python Multiplayer';
+        });
+
+        // Stage 3: Dragon Login Box tabs (Entrar / Criar Conta)
+        document.querySelectorAll('.dragon-tab').forEach(btn => {
+            btn.addEventListener('click', () => {
+                this.audio.play('click', 0.35);
+                document.querySelectorAll('.dragon-tab').forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
                 this.authMode = btn.dataset.mode;
-                $('auth-submit').textContent = this.authMode === 'login' ? 'Entrar no Continente' : 'Criar Conta e Jogar';
                 $('auth-error').textContent = '';
             });
         });
 
         $('auth-form').addEventListener('submit', async (e) => {
             e.preventDefault();
+            this.audio.play('click', 0.4);
             $('auth-error').textContent = '';
             const username = $('auth-user').value.trim();
             const password = $('auth-pass').value;
@@ -290,10 +340,10 @@ class MuWebClient {
         });
 
         $('btn-logout').addEventListener('click', () => {
+            this.audio.play('click', 0.4);
             localStorage.removeItem('muweb_token');
             this.token = '';
-            $('char-select-box').classList.add('hidden');
-            $('login-box').classList.remove('hidden');
+            this.showAuthStage('servers');
         });
 
         $('create-char-form').addEventListener('submit', async (e) => {
@@ -434,8 +484,7 @@ class MuWebClient {
                 card.addEventListener('click', () => this.enterWorld(ch.id));
                 list.appendChild(card);
             }
-            $('login-box').classList.add('hidden');
-            $('char-select-box').classList.remove('hidden');
+            this.showAuthStage('chars');
             return true;
         } catch {
             return false;
@@ -445,7 +494,8 @@ class MuWebClient {
     // ---------------- WebSocket Gameplay ----------------
 
     enterWorld(charId) {
-        this.audio.startBgm();
+        this.audio.play('click', 0.45);
+        this.audio.playBgm('lorencia');
         const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
         const url = `${proto}//${location.host}/ws?token=${encodeURIComponent(this.token)}&charId=${charId}`;
         this.ws = new WebSocket(url);
@@ -453,6 +503,7 @@ class MuWebClient {
         this.ws.onopen = () => {
             $('auth-screen').classList.add('hidden');
             $('hud').classList.remove('hidden');
+            $('labels-layer').classList.remove('hidden');
         };
 
         this.ws.onmessage = (evt) => {
@@ -474,6 +525,7 @@ class MuWebClient {
             this.ws = null;
         }
         $('hud').classList.add('hidden');
+        $('labels-layer').classList.add('hidden');
         $('win-stats').classList.add('hidden');
         $('win-inv').classList.add('hidden');
         $('win-shop').classList.add('hidden');

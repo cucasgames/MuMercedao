@@ -1,12 +1,17 @@
-/** MU Online Classic Audio Manager (BGM + SFX) */
+/** MU Online Classic Audio Manager (Login BGM + Lorencia BGM + SFX) */
 
 export class AudioManager {
     constructor() {
         this.muted = false;
-        this.bgm = new Audio('assets/audio/bgm_lorencia.mp3');
-        this.bgm.loop = true;
-        this.bgm.volume = 0.28;
-        this.started = false;
+        this.currentTrack = null;
+        this.tracks = {
+            login: new Audio('assets/audio/bgm_login.mp3'),
+            lorencia: new Audio('assets/audio/bgm_lorencia.mp3'),
+        };
+        for (const a of Object.values(this.tracks)) {
+            a.loop = true;
+            a.volume = 0.28;
+        }
         this.sfxUrls = {
             jewel: 'assets/audio/sfx_jewel.wav',
             levelup: 'assets/audio/sfx_levelup.wav',
@@ -17,20 +22,31 @@ export class AudioManager {
         };
     }
 
+    playBgm(trackName = 'lorencia') {
+        if (this.currentTrack === trackName && !this.tracks[trackName]?.paused) return;
+        for (const [k, a] of Object.entries(this.tracks)) {
+            if (k !== trackName) {
+                a.pause();
+                a.currentTime = 0;
+            }
+        }
+        this.currentTrack = trackName;
+        if (!this.muted && this.tracks[trackName]) {
+            this.tracks[trackName].play().catch(() => {});
+        }
+    }
+
     startBgm() {
-        if (this.started || this.muted) return;
-        this.started = true;
-        this.bgm.play().catch(() => {
-            this.started = false;
-        });
+        this.playBgm(this.currentTrack || 'lorencia');
     }
 
     toggleMute() {
         this.muted = !this.muted;
-        if (this.muted) {
-            this.bgm.pause();
-        } else {
-            this.bgm.play().catch(() => {});
+        for (const a of Object.values(this.tracks)) {
+            if (this.muted) a.pause();
+        }
+        if (!this.muted && this.currentTrack && this.tracks[this.currentTrack]) {
+            this.tracks[this.currentTrack].play().catch(() => {});
         }
         return this.muted;
     }

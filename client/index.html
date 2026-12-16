@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MuMercedes 3D — Lorencia Web Multiplayer</title>
-    <link rel="stylesheet" href="css/style.css">
+    <title>MuMercedao — Season 22 Web 3D</title>
+    <link rel="stylesheet" href="css/style.css?v=7">
 </head>
 <body>
     <!-- 3D Viewport -->
@@ -13,57 +13,124 @@
         <div id="labels-layer"></div>
     </div>
 
-    <!-- Loading Overlay -->
-    <div id="loading-overlay" class="hidden">
-        <div class="loading-card">
-            <div class="mu-logo-title">MUMERCEDES 3D</div>
-            <div id="loading-status">Carregando Lorencia 3D...</div>
-            <div class="loading-bar-bg"><div id="loading-bar-fill"></div></div>
+    <!-- STAGE 1: Authentic MU Season 22 Loading Screen -->
+    <div id="loading-overlay">
+        <div class="mu-loading-art"></div>
+        <div class="mu-loading-footer">
+            <img src="assets/ui/new_lo_mu_logo.png" class="lo-mu-logo" alt="MU">
+            <div class="lo-progress-center">
+                <div id="loading-status" class="lo-status-text">Carregando recursos do Continente MU...</div>
+                <div class="lo-progress-track">
+                    <div id="loading-bar-fill" class="lo-progress-fill"></div>
+                </div>
+            </div>
+            <img src="assets/ui/new_lo_webzen_logo.png" class="lo-webzen-logo" alt="S22">
         </div>
     </div>
 
-    <!-- Auth / Character Select Overlay -->
-    <div id="auth-screen">
-        <div class="auth-backdrop"></div>
-        <div class="auth-panel" id="login-box">
-            <div class="mu-crest">⚔️</div>
-            <h1 class="mu-logo-title">MUMERCEDES 3D</h1>
-            <p class="mu-subtitle">MU Online Web Multiplayer · Lorencia 3D + MU Helper</p>
-            <div id="server-status-pill" class="status-pill">Conectando ao servidor...</div>
+    <!-- STAGE 2 & 3 & 4: Authentic MU Login Scene (Server Select -> Dragon Login Box -> Character Select) -->
+    <div id="auth-screen" class="hidden">
+        <div class="auth-vignette"></div>
 
-            <div class="auth-tabs">
-                <button class="tab-btn active" data-mode="login">Entrar</button>
-                <button class="tab-btn" data-mode="register">Criar Conta</button>
+        <!-- Top Official MU Season 22 Logo -->
+        <div class="mu-top-logo-wrap" id="mu-logo-header">
+            <img src="assets/ui/logo_mu-logo.png" class="mu-s22-logo" alt="MU Season 22">
+        </div>
+
+        <!-- STAGE 2: Server & Sub-Server Selection (Original MU Sprites!) -->
+        <div id="server-select-box" class="mu-server-stage">
+            <div class="srv-group-col">
+                <div class="srv-deco-header">
+                    <div class="srv-deco-frame"></div>
+                    <button id="btn-srv-group" class="mu-sprite-btn-big active">
+                        <span>MuMercedao</span>
+                    </button>
+                </div>
             </div>
 
-            <form id="auth-form">
-                <label>Usuário</label>
-                <input type="text" id="auth-user" placeholder="Seu login (3-16 letras)" autocomplete="username" required>
-                <label>Senha</label>
-                <input type="password" id="auth-pass" placeholder="Sua senha" autocomplete="current-password" required>
-                <div id="auth-error" class="error-msg"></div>
-                <button type="submit" id="auth-submit" class="btn-gold">Entrar no Continente</button>
+            <div class="srv-channels-col" id="srv-channels-list">
+                <div class="srv-channels-title">Selecione a Sala</div>
+
+                <button class="mu-srv-row" data-server="MuMercedao-1 (Normal · PvP)">
+                    <span class="srv-row-name">MuMercedao-1 (Normal)</span>
+                    <span class="srv-row-tag" id="srv-online-1">Online</span>
+                    <div class="srv-load-track"><div class="srv-load-fill" id="srv-load-1" style="width: 18%;"></div></div>
+                </button>
+
+                <button class="mu-srv-row" data-server="MuMercedao-2 (Idle · Non-PvP)">
+                    <span class="srv-row-name">MuMercedao-2 (Idle)</span>
+                    <span class="srv-row-tag nonpvp">Non-PvP</span>
+                    <div class="srv-load-track"><div class="srv-load-fill" id="srv-load-2" style="width: 10%;"></div></div>
+                </button>
+
+                <button class="mu-srv-row" data-server="MuMercedao-3 (VIP · EXP 20x)">
+                    <span class="srv-row-name">MuMercedao-3 (VIP)</span>
+                    <span class="srv-row-tag vip">GOLD</span>
+                    <div class="srv-load-track"><div class="srv-load-fill" id="srv-load-3" style="width: 6%;"></div></div>
+                </button>
+            </div>
+
+            <div class="srv-notice-bar">
+                <div class="srv-notice-divider"></div>
+                <div id="server-status-pill" class="srv-notice-text">Conectando ao servidor MuMercedao Season 22...</div>
+            </div>
+        </div>
+
+        <!-- STAGE 3: Authentic MU Online Dragon Login Box (login_back.png 329x245) -->
+        <div id="login-box" class="mu-dragon-login hidden">
+            <div id="login-server-name" class="dragon-srv-label">MuMercedao-1 (Normal)</div>
+
+            <div class="dragon-tabs">
+                <button type="button" class="dragon-tab active" data-mode="login">Entrar</button>
+                <button type="button" class="dragon-tab" data-mode="register">Criar Conta</button>
+            </div>
+
+            <form id="auth-form" class="dragon-form">
+                <div class="dragon-field">
+                    <label for="auth-user">ID</label>
+                    <input type="text" id="auth-user" placeholder="Usuário" autocomplete="username" required>
+                </div>
+                <div class="dragon-field">
+                    <label for="auth-pass">Senha</label>
+                    <input type="password" id="auth-pass" placeholder="Senha" autocomplete="current-password" required>
+                </div>
+                <div id="auth-error" class="dragon-error"></div>
+
+                <div class="dragon-actions">
+                    <button type="submit" id="auth-submit" class="mu-sprite-ok" title="Conectar (OK)"></button>
+                    <button type="button" id="btn-back-servers" class="mu-sprite-cancel" title="Voltar aos Servidores"></button>
+                </div>
             </form>
         </div>
 
-        <div class="auth-panel hidden" id="char-select-box">
+        <!-- STAGE 4: Character Select & Create -->
+        <div class="mu-char-panel hidden" id="char-select-box">
             <div class="panel-header-row">
                 <div>
                     <h2 class="gold-text">Seleção de Personagem</h2>
                     <div id="account-welcome" class="muted-text"></div>
                 </div>
-                <button id="btn-logout" class="btn-dark-sm">Sair</button>
+                <button id="btn-logout" class="mu-sprite-btn-sm">Desconectar</button>
             </div>
             <div id="char-list" class="char-list"></div>
 
-            <div class="divider"><span>ou criar novo herói</span></div>
+            <div class="divider"><span>ou criar novo herói (Season 22)</span></div>
             <form id="create-char-form" class="create-char-form">
                 <input type="text" id="new-char-name" placeholder="Nome do herói (3-14 letras)" required>
                 <div id="class-grid" class="class-grid"></div>
                 <div id="create-error" class="error-msg"></div>
-                <button type="submit" class="btn-gold">Criar Personagem</button>
+                <div class="char-create-actions">
+                    <button type="submit" class="mu-sprite-btn-big"><span>Criar Herói</span></button>
+                </div>
             </form>
         </div>
+
+        <!-- Classic Bottom-Left Menu & Audio Controls on Login Screen -->
+        <div class="login-corner-btns">
+            <button id="btn-login-menu" class="mu-sprite-menu" title="Alternar Música de Login"></button>
+            <button id="btn-login-credits" class="mu-sprite-credit" title="Sobre o Servidor"></button>
+        </div>
+        <div class="login-version-tag">MuMercedao · Season 22.1.1.0 Web 3D</div>
     </div>
 
     <!-- In-Game HUD -->
@@ -117,7 +184,6 @@
         </div>
 
         <!-- Floating Windows -->
-        <!-- Character Stats (C) -->
         <div id="win-stats" class="mu-window hidden">
             <div class="win-title">
                 <span>⚔️ Personagem (C)</span>
@@ -146,7 +212,6 @@
             </div>
         </div>
 
-        <!-- Inventory & Equipment (I) -->
         <div id="win-inv" class="mu-window hidden">
             <div class="win-title">
                 <span>🎒 Inventário & Equipamentos (I)</span>
@@ -163,7 +228,6 @@
             </div>
         </div>
 
-        <!-- NPC Shop Window -->
         <div id="win-shop" class="mu-window hidden">
             <div class="win-title">
                 <span id="shop-title">🛒 Loja NPC</span>
@@ -179,7 +243,6 @@
 
         <!-- Bottom Classic MU HUD Bar -->
         <div id="bottom-bar">
-            <!-- Red HP Globe -->
             <div class="globe-wrap">
                 <div class="globe globe-hp">
                     <div id="hp-fill" class="globe-liquid"></div>
@@ -188,7 +251,6 @@
                 <span class="globe-label">HP</span>
             </div>
 
-            <!-- Center Controls -->
             <div class="center-console">
                 <div class="console-row">
                     <div class="quick-pots">
@@ -213,14 +275,12 @@
                     </div>
                 </div>
 
-                <!-- EXP Bar -->
                 <div class="exp-bar-wrap">
                     <div id="exp-fill" class="exp-fill"></div>
                     <span id="exp-text">Lv.1 · EXP 0%</span>
                 </div>
             </div>
 
-            <!-- Blue MP Globe -->
             <div class="globe-wrap">
                 <div class="globe globe-mp">
                     <div id="mp-fill" class="globe-liquid"></div>
@@ -231,6 +291,6 @@
         </div>
     </div>
 
-    <script type="module" src="js/main.js?v=5"></script>
+    <script type="module" src="js/main.js?v=7"></script>
 </body>
 </html>
