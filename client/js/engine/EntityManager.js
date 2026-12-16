@@ -345,8 +345,8 @@ export class EntityManager {
             } catch {}
         };
 
-        await attachItem('weapon', ent.rHandBone, 1.0, [0, 0, Math.PI / 2], [0, 0, 0]);
-        await attachItem('shield', ent.lHandBone, 1.0, [0, 0, -Math.PI / 2], [0, 0, 0]);
+        await attachItem('weapon', ent.rHandBone, 1.0, [0, -Math.PI / 2, 0], [0, 0, 0]);
+        await attachItem('shield', ent.lHandBone, 1.0, [0, Math.PI / 2, 0], [0, 0, 0]);
         await attachItem('wing', ent.backBone, 1.05, [0, 0, 0], [0, 12, -18]);
     }
 

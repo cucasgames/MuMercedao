@@ -347,8 +347,8 @@ export class CharSelectStage {
             } catch {}
         };
 
-        await attach('weapon', rHand, [0, 0, Math.PI / 2], [0, 0, 0]);
-        await attach('shield', lHand, [0, 0, -Math.PI / 2], [0, 0, 0]);
+        await attach('weapon', rHand, [0, -Math.PI / 2, 0], [0, 0, 0]);
+        await attach('shield', lHand, [0, Math.PI / 2, 0], [0, 0, 0]);
         await attach('wing', back, [0, 0, 0], [0, 12, -18]);
 
         // Shadow & click collider
