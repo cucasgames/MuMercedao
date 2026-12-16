@@ -267,20 +267,108 @@ input { user-select: text; }
     display: flex; justify-content: center; gap: 18px; margin-top: 2px;
 }
 
-/* STAGE 4: Character Select Panel */
-.mu-char-panel {
-    position: relative; z-index: 3;
-    width: 540px; max-width: 94vw; padding: 22px 26px;
-    background: linear-gradient(180deg, rgba(22, 23, 30, 0.94), rgba(10, 11, 16, 0.96));
-    border: 1px solid rgba(212, 169, 78, 0.65); border-radius: 8px;
-    box-shadow: 0 24px 65px rgba(0, 0, 0, 0.9), inset 0 0 24px rgba(212, 169, 78, 0.08);
+/* STAGE 4: Authentic 3D Character Select Sanctuary UI */
+#cs-labels-layer { position: fixed; inset: 0; pointer-events: none; z-index: 41; overflow: hidden; }
+.cs-hero-badge {
+    position: absolute; top: 0; left: 0; pointer-events: auto; cursor: pointer;
+    text-align: center; padding: 5px 12px; min-width: 122px;
+    background: rgba(10, 12, 18, 0.84);
+    border: 1px solid rgba(180, 160, 120, 0.52); border-radius: 5px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.8);
+    transition: border-color 0.15s, background 0.15s;
 }
-#create-char-form input {
-    width: 100%; padding: 9px 12px; background: #0c0e16; color: #fff;
-    border: 1px solid #484234; border-radius: 5px; font-size: 13px;
+.cs-hero-badge:hover { border-color: #ffe08a; background: rgba(28, 22, 14, 0.92); }
+.cs-hero-badge.selected {
+    border-color: #ffd740; background: rgba(44, 32, 14, 0.94);
+    box-shadow: 0 0 18px rgba(255, 215, 64, 0.45);
 }
-#create-char-form input:focus { outline: none; border-color: var(--gold); }
-.char-create-actions { display: flex; justify-content: center; margin-top: 6px; }
+.cs-badge-name { font-size: 13px; font-weight: 800; color: #ffe599; text-shadow: 0 1px 3px #000; }
+.cs-badge-meta { font-size: 10px; color: #c7cddb; margin-top: 2px; }
+
+#auth-screen.stage-chars { pointer-events: none; }
+#auth-screen.stage-chars .auth-vignette { background: radial-gradient(circle at 50% 48%, rgba(0,0,0,0), rgba(3,4,8,0.58)); }
+#auth-screen.stage-chars .login-corner-btns { display: none; }
+
+.mu-cs-overlay {
+    position: fixed; inset: 0; z-index: 42; pointer-events: none;
+    display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+    padding: 18px 20px 22px;
+}
+.cs-id-banner {
+    position: relative; width: 346px; height: 38px; pointer-events: auto;
+    background: url('../assets/ui/cha_id.png') center center / 100% 100% no-repeat;
+    display: flex; align-items: center; padding-left: 84px; padding-right: 42px;
+    filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.85));
+}
+.cs-id-text {
+    font-size: 13px; font-weight: 700; color: #ffe599; text-shadow: 0 1px 2px #000;
+    letter-spacing: 0.5px;
+}
+.cs-empty-hint {
+    pointer-events: auto; padding: 12px 20px; border-radius: 7px;
+    background: rgba(12, 14, 22, 0.88); border: 1px solid rgba(212, 169, 78, 0.55);
+    color: #f0e2c0; font-size: 13px; text-align: center;
+}
+
+.cs-bottom-dock {
+    pointer-events: auto; display: flex; flex-direction: column; align-items: center; gap: 8px;
+    padding: 10px 22px 12px;
+    background: linear-gradient(180deg, rgba(18, 17, 22, 0.90), rgba(8, 9, 14, 0.95));
+    border: 1px solid rgba(212, 169, 78, 0.55); border-radius: 9px;
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.88);
+}
+.cs-selected-info {
+    font-size: 12px; color: #e8d8b0; text-shadow: 0 1px 2px #000; font-weight: 600;
+}
+.cs-btn-row { display: flex; align-items: center; gap: 14px; }
+
+/* Official MU 4-State Connect / Create / Delete Sprites (54x120 -> 4 x 54x30) */
+.mu-sprite-connect, .mu-sprite-create, .mu-sprite-delete {
+    width: 68px; height: 38px; border: none; padding: 0; cursor: pointer;
+    background-size: 68px 152px; background-repeat: no-repeat; background-position: 0 0;
+}
+.mu-sprite-connect { background-image: url('../assets/ui/b_connect.png'); }
+.mu-sprite-create  { background-image: url('../assets/ui/b_create.png'); }
+.mu-sprite-delete  { background-image: url('../assets/ui/b_delete.png'); }
+.mu-sprite-connect:hover:not(:disabled),
+.mu-sprite-create:hover:not(:disabled),
+.mu-sprite-delete:hover:not(:disabled) { background-position: 0 -38px; }
+.mu-sprite-connect:active:not(:disabled),
+.mu-sprite-create:active:not(:disabled),
+.mu-sprite-delete:active:not(:disabled) { background-position: 0 -76px; }
+.mu-sprite-connect:disabled,
+.mu-sprite-create:disabled,
+.mu-sprite-delete:disabled { background-position: 0 -114px; cursor: not-allowed; opacity: 0.85; }
+
+/* Right-Side Character Create Modal */
+.cs-create-modal {
+    position: fixed; right: 34px; top: 50%; transform: translateY(-50%);
+    width: 340px; max-width: 92vw; pointer-events: auto;
+    padding: 18px 20px;
+    background: linear-gradient(180deg, rgba(22, 22, 29, 0.95), rgba(10, 11, 16, 0.97));
+    border: 1px solid rgba(224, 180, 88, 0.72); border-radius: 8px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.92), inset 0 0 22px rgba(212, 169, 78, 0.08);
+}
+.cs-create-title {
+    text-align: center; font-size: 15px; font-weight: 800; color: #ffe08a;
+    margin-bottom: 10px; text-shadow: 0 1px 3px #000;
+}
+.cs-class-desc {
+    font-size: 11px; color: #c4cbdc; text-align: center; min-height: 28px;
+    margin: 6px 0 10px; padding: 6px 8px; background: rgba(0, 0, 0, 0.35); border-radius: 4px;
+}
+.cs-create-form { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.cs-name-label { font-size: 11px; color: #d8c79c; font-weight: 700; }
+.cs-name-input-wrap {
+    width: 210px; height: 28px;
+    background: url('../assets/ui/newui_cha_textbox02.png') center center / 100% 100% no-repeat;
+    display: flex; align-items: center; padding: 0 10px;
+}
+.cs-name-input-wrap input {
+    width: 100%; background: transparent; border: none; color: #fff;
+    font-size: 12px; font-weight: 600; text-align: center;
+}
+.cs-name-input-wrap input:focus { outline: none; }
 .error-msg { color: #ff6b6b; font-size: 12px; min-height: 16px; margin: 5px 0; text-align: center; }
 
 .login-corner-btns {

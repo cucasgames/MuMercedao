@@ -210,6 +210,14 @@ class Database:
             raise ValueError("Já existe um personagem com esse nome.")
         return self.get_character(cur.lastrowid, account_id)
 
+    def delete_character(self, char_id: int, account_id: int) -> bool:
+        cur = self.conn.execute(
+            "DELETE FROM characters WHERE id = ? AND account_id = ?",
+            (char_id, account_id),
+        )
+        self.conn.commit()
+        return cur.rowcount > 0
+
     def save_character(self, c: Dict[str, Any]) -> None:
         self.conn.execute(
             """

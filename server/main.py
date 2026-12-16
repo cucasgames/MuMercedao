@@ -84,6 +84,11 @@ class CreateCharBody(BaseModel):
     classId: int
 
 
+class DeleteCharBody(BaseModel):
+    token: str
+    charId: int
+
+
 @app.get("/api/status")
 def api_status() -> Dict[str, Any]:
     return {
@@ -131,6 +136,19 @@ def api_create_char(body: CreateCharBody) -> Dict[str, Any]:
         return {"character": char}
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc))
+
+
+@app.post("/api/characters/delete")
+def api_delete_char(body: DeleteCharBody) -> Dict[str, Any]:
+    acc = db.get_account_by_token(body.token)
+    if not acc:
+        raise HTTPException(status_code=401, detail="Sessão expirada.")
+    if body.charId in world.players:
+        raise HTTPException(status_code=400, detail="Personagem está online no momento.")
+    ok = db.delete_character(body.charId, acc["id"])
+    if not ok:
+        raise HTTPException(status_code=404, detail="Personagem não encontrado.")
+    return {"deleted": True}
 
 
 @app.websocket("/ws")

@@ -1,7 +1,8 @@
 import * as THREE from '../vendor/three.module.js';
 import { LorenciaTerrain, TERRAIN_SIZE } from './engine/TerrainBuilder.js';
-import { EntityManager } from './engine/EntityManager.js?v=6';
-import { AudioManager } from './engine/AudioManager.js?v=6';
+import { EntityManager } from './engine/EntityManager.js?v=8';
+import { AudioManager } from './engine/AudioManager.js?v=8';
+import { CharSelectStage } from './engine/CharSelectStage.js?v=8';
 
 const $ = (id) => document.getElementById(id);
 
@@ -11,6 +12,9 @@ class MuWebClient {
         this.gameDb = null;
         this.terrain = null;
         this.entities = null;
+        this.charStage = null;
+        this.selectedStageChar = null;
+        this.accountChars = [];
 
         // Three.js core
         this.scene = null;
@@ -77,10 +81,15 @@ class MuWebClient {
     }
 
     showAuthStage(stage) {
+        $('auth-screen').classList.toggle('stage-chars', stage === 'chars');
         $('server-select-box').classList.toggle('hidden', stage !== 'servers');
         $('login-box').classList.toggle('hidden', stage !== 'login');
         $('char-select-box').classList.toggle('hidden', stage !== 'chars');
         $('mu-logo-header').classList.toggle('hidden', stage === 'chars');
+        if (stage !== 'chars' && this.charStage?.active) {
+            this.charStage.hide();
+            $('char-create-modal')?.classList.add('hidden');
+        }
     }
 
     initThree() {
@@ -125,11 +134,16 @@ class MuWebClient {
             requestAnimationFrame(animate);
             const dt = Math.min(0.05, (now - last) / 1000);
             last = now;
-            if (this.terrain) this.terrain.update(now * 0.001);
-            if (this.entities) {
-                this.entities.update(dt, this.camera, this.selectedMonsterId);
+            const sec = now * 0.001;
+            if (this.charStage?.active) {
+                this.charStage.update(dt, sec, this.camera);
+            } else {
+                if (this.terrain) this.terrain.update(sec);
+                if (this.entities) {
+                    this.entities.update(dt, this.camera, this.selectedMonsterId);
+                }
+                this.updateCamera(sec);
             }
-            this.updateCamera(now * 0.001);
             this.renderer.render(this.scene, this.camera);
         };
         requestAnimationFrame(animate);
@@ -153,6 +167,15 @@ class MuWebClient {
         setProg(50, 'Carregando esqueleto de personagens e NPCs...');
         this.entities = new EntityManager(this.scene, this.terrain, this.gameDb, $('labels-layer'));
         await this.entities.init();
+
+        this.charStage = new CharSelectStage(
+            this.scene,
+            this.entities,
+            this.gameDb,
+            $('cs-labels-layer'),
+            (ch) => this.onSelectStageChar(ch),
+            (charId) => this.enterWorld(charId),
+        );
 
         setProg(65, 'Montando casas, árvores e pontes 3D de Lorencia...');
         const objGroup = await this.terrain.loadObjects((done, total) => {
@@ -198,7 +221,31 @@ class MuWebClient {
             this.camZoom = Math.max(0.55, Math.min(1.85, this.camZoom + (e.deltaY > 0 ? 0.08 : -0.08)));
         }, { passive: true });
 
+        canvas.addEventListener('dblclick', (e) => {
+            if (!this.charStage?.active || this.charStage.previewMode) return;
+            const rect = canvas.getBoundingClientRect();
+            const ndc = new THREE.Vector2(
+                ((e.clientX - rect.left) / rect.width) * 2 - 1,
+                -((e.clientY - rect.top) / rect.height) * 2 + 1,
+            );
+            this.raycaster.setFromCamera(ndc, this.camera);
+            this.charStage.handleCanvasClick(this.raycaster, true);
+        });
+
         canvas.addEventListener('mousedown', (e) => {
+            // Handle 3D click on Character Select heroes!
+            if (this.charStage?.active && !this.charStage.previewMode && e.button === 0) {
+                const rect = canvas.getBoundingClientRect();
+                const ndc = new THREE.Vector2(
+                    ((e.clientX - rect.left) / rect.width) * 2 - 1,
+                    -((e.clientY - rect.top) / rect.height) * 2 + 1,
+                );
+                this.raycaster.setFromCamera(ndc, this.camera);
+                if (this.charStage.handleCanvasClick(this.raycaster, false)) {
+                    this.audio.play('click', 0.4);
+                }
+                return;
+            }
             if (!this.selfChar || !this.ws || this.ws.readyState !== 1) return;
             this.audio.startBgm();
 
@@ -346,8 +393,50 @@ class MuWebClient {
             this.showAuthStage('servers');
         });
 
+        $('btn-cs-connect')?.addEventListener('click', () => {
+            if (!this.selectedStageChar) return;
+            this.enterWorld(this.selectedStageChar.id);
+        });
+
+        $('btn-cs-create')?.addEventListener('click', () => {
+            this.audio.play('click', 0.4);
+            $('create-error').textContent = '';
+            $('new-char-name').value = '';
+            $('char-create-modal').classList.remove('hidden');
+            $('cs-empty-hint').classList.add('hidden');
+            this.charStage?.showCreatePreview(this.selectedClassId);
+            setTimeout(() => $('new-char-name').focus(), 60);
+        });
+
+        $('btn-cancel-create')?.addEventListener('click', () => {
+            this.audio.play('click', 0.35);
+            $('char-create-modal').classList.add('hidden');
+            this.charStage?.exitCreatePreview();
+            if (!this.accountChars.length) $('cs-empty-hint').classList.remove('hidden');
+        });
+
+        $('btn-cs-delete')?.addEventListener('click', async () => {
+            if (!this.selectedStageChar) return;
+            const target = this.selectedStageChar;
+            if (!confirm(`Tem certeza que deseja deletar o personagem "${target.name}" (Lv.${target.level})?`)) return;
+            this.audio.play('click', 0.4);
+            try {
+                const res = await fetch('/api/characters/delete', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ token: this.token, charId: target.id }),
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.detail || 'Erro ao deletar');
+                await this.loadCharacterSelect();
+            } catch (err) {
+                alert(err.message);
+            }
+        });
+
         $('create-char-form').addEventListener('submit', async (e) => {
             e.preventDefault();
+            this.audio.play('click', 0.4);
             $('create-error').textContent = '';
             const name = $('new-char-name').value.trim();
             try {
@@ -359,7 +448,9 @@ class MuWebClient {
                 const data = await res.json();
                 if (!res.ok) throw new Error(data.detail || 'Erro ao criar personagem');
                 $('new-char-name').value = '';
-                await this.loadCharacterSelect();
+                $('char-create-modal').classList.add('hidden');
+                this.charStage?.exitCreatePreview();
+                await this.loadCharacterSelect(data.character?.id);
             } catch (err) {
                 $('create-error').textContent = err.message;
             }
@@ -451,40 +542,56 @@ class MuWebClient {
             div.innerHTML = `<strong>${cls.name}</strong><small>${cls.short}</small>`;
             div.title = cls.desc;
             div.addEventListener('click', () => {
+                this.audio.play('click', 0.35);
                 this.selectedClassId = cls.id;
                 grid.querySelectorAll('.class-opt').forEach(el => el.classList.remove('selected'));
                 div.classList.add('selected');
+                if ($('class-desc')) $('class-desc').textContent = cls.desc || '';
+                if (this.charStage?.previewMode) {
+                    this.charStage.showCreatePreview(cls.id);
+                }
             });
             grid.appendChild(div);
         }
+        const curCls = this.gameDb.classes[String(this.selectedClassId)];
+        if ($('class-desc') && curCls) $('class-desc').textContent = curCls.desc || '';
     }
 
-    async loadCharacterSelect() {
+    onSelectStageChar(ch) {
+        this.selectedStageChar = ch;
+        const connectBtn = $('btn-cs-connect');
+        const deleteBtn = $('btn-cs-delete');
+        const info = $('cs-selected-info');
+        if (!ch) {
+            if (connectBtn) connectBtn.disabled = true;
+            if (deleteBtn) deleteBtn.disabled = true;
+            if (info) info.textContent = 'Nenhum personagem selecionado · Clique em Create';
+            return;
+        }
+        if (connectBtn) connectBtn.disabled = false;
+        if (deleteBtn) deleteBtn.disabled = false;
+        const cls = this.gameDb.classes[String(ch.classId)] || { name: 'Hero' };
+        if (info) {
+            info.textContent = `${ch.name} · ${cls.name} · Lv.${ch.level} (${ch.resets}R) · STR ${ch.str} · AGI ${ch.agi} · VIT ${ch.vit} · ENE ${ch.ene} · ${(ch.zen || 0).toLocaleString()} Zen`;
+        }
+    }
+
+    async loadCharacterSelect(focusCharId = null) {
         try {
             const res = await fetch(`/api/characters?token=${encodeURIComponent(this.token)}`);
             if (!res.ok) return false;
             const data = await res.json();
-            $('account-welcome').textContent = `Conta: ${data.account.username}`;
-            const list = $('char-list');
-            list.innerHTML = '';
-            if (!data.characters.length) {
-                list.innerHTML = '<div class="muted-text" style="text-align:center;padding:12px;">Nenhum personagem ainda — crie seu primeiro herói abaixo!</div>';
-            }
-            for (const ch of data.characters) {
-                const cls = this.gameDb.classes[String(ch.classId)] || { name: 'Hero' };
-                const card = document.createElement('div');
-                card.className = 'char-card';
-                card.innerHTML = `
-                    <div>
-                        <div class="gold-text bold">${ch.name}</div>
-                        <div class="muted-text">${cls.name} · Nível ${ch.level} · ${ch.resets} Resets · ${ch.zen.toLocaleString()} Zen</div>
-                    </div>
-                    <button class="btn-gold-sm">Jogar</button>
-                `;
-                card.addEventListener('click', () => this.enterWorld(ch.id));
-                list.appendChild(card);
-            }
+            this.accountChars = data.characters || [];
+            $('account-welcome').textContent = data.account.username;
+            $('cs-empty-hint').classList.toggle('hidden', this.accountChars.length > 0);
+            if ($('btn-cs-create')) $('btn-cs-create').disabled = this.accountChars.length >= 5;
+            $('char-create-modal').classList.add('hidden');
+
             this.showAuthStage('chars');
+            if (this.charStage) {
+                if (focusCharId) this.charStage.selectedCharId = focusCharId;
+                await this.charStage.show(this.accountChars);
+            }
             return true;
         } catch {
             return false;
@@ -496,6 +603,7 @@ class MuWebClient {
     enterWorld(charId) {
         this.audio.play('click', 0.45);
         this.audio.playBgm('lorencia');
+        this.charStage?.hide();
         const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
         const url = `${proto}//${location.host}/ws?token=${encodeURIComponent(this.token)}&charId=${charId}`;
         this.ws = new WebSocket(url);

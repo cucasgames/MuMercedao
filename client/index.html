@@ -4,13 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MuMercedao — Season 22 Web 3D</title>
-    <link rel="stylesheet" href="css/style.css?v=7">
+    <link rel="stylesheet" href="css/style.css?v=8">
 </head>
 <body>
     <!-- 3D Viewport -->
     <div id="viewport-wrap">
         <canvas id="game-canvas"></canvas>
         <div id="labels-layer"></div>
+        <div id="cs-labels-layer" class="hidden"></div>
     </div>
 
     <!-- STAGE 1: Authentic MU Season 22 Loading Screen -->
@@ -103,26 +104,46 @@
             </form>
         </div>
 
-        <!-- STAGE 4: Character Select & Create -->
-        <div class="mu-char-panel hidden" id="char-select-box">
-            <div class="panel-header-row">
-                <div>
-                    <h2 class="gold-text">Seleção de Personagem</h2>
-                    <div id="account-welcome" class="muted-text"></div>
-                </div>
-                <button id="btn-logout" class="mu-sprite-btn-sm">Desconectar</button>
+        <!-- STAGE 4: Authentic 3D MU Online Character Select Overlay -->
+        <div class="mu-cs-overlay hidden" id="char-select-box">
+            <!-- Top Center Authentic ID Banner (cha_id.png 346x38) -->
+            <div class="cs-id-banner">
+                <span id="account-welcome" class="cs-id-text"></span>
             </div>
-            <div id="char-list" class="char-list"></div>
 
-            <div class="divider"><span>ou criar novo herói (Season 22)</span></div>
-            <form id="create-char-form" class="create-char-form">
-                <input type="text" id="new-char-name" placeholder="Nome do herói (3-14 letras)" required>
+            <!-- Empty Account Hint (shown only if 0 characters) -->
+            <div id="cs-empty-hint" class="cs-empty-hint hidden">
+                Nenhum personagem criado nesta conta — clique em <strong>Create</strong> abaixo para criar seu primeiro herói!
+            </div>
+
+            <!-- Right-Side Create Character Dialog (while live 3D class preview rotates on the left!) -->
+            <div id="char-create-modal" class="cs-create-modal hidden">
+                <div class="cs-create-title">⚔️ Criar Novo Personagem</div>
                 <div id="class-grid" class="class-grid"></div>
-                <div id="create-error" class="error-msg"></div>
-                <div class="char-create-actions">
-                    <button type="submit" class="mu-sprite-btn-big"><span>Criar Herói</span></button>
+                <div id="class-desc" class="cs-class-desc"></div>
+                <form id="create-char-form" class="cs-create-form">
+                    <label class="cs-name-label">Nome do Personagem</label>
+                    <div class="cs-name-input-wrap">
+                        <input type="text" id="new-char-name" placeholder="3-14 letras/números" maxlength="14" required>
+                    </div>
+                    <div id="create-error" class="dragon-error"></div>
+                    <div class="dragon-actions">
+                        <button type="submit" class="mu-sprite-ok" title="Criar Personagem (OK)"></button>
+                        <button type="button" id="btn-cancel-create" class="mu-sprite-cancel" title="Cancelar"></button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Bottom Classic MU Character Select Control Dock -->
+            <div class="cs-bottom-dock">
+                <div id="cs-selected-info" class="cs-selected-info">Selecione um personagem</div>
+                <div class="cs-btn-row">
+                    <button id="btn-cs-connect" class="mu-sprite-connect" title="Entrar em Lorencia (Connect)" disabled></button>
+                    <button id="btn-cs-create" class="mu-sprite-create" title="Criar Personagem (Create)"></button>
+                    <button id="btn-cs-delete" class="mu-sprite-delete" title="Deletar Personagem (Delete)" disabled></button>
+                    <button id="btn-logout" class="mu-sprite-menu" title="Voltar aos Servidores (Menu)"></button>
                 </div>
-            </form>
+            </div>
         </div>
 
         <!-- Classic Bottom-Left Menu & Audio Controls on Login Screen -->
@@ -291,6 +312,6 @@
         </div>
     </div>
 
-    <script type="module" src="js/main.js?v=7"></script>
+    <script type="module" src="js/main.js?v=8"></script>
 </body>
 </html>
