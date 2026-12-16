@@ -22,6 +22,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from mu_crypto import (
     bux_convert,
     decrypt_bmd_to_plain,
+    decrypt_modulus_cryptor,
     map_file_decrypt,
     parse_bmd_metadata,
 )
@@ -240,11 +241,27 @@ def convert_world1() -> dict:
     w1_out.mkdir(parents=True, exist_ok=True)
     OUT_SERVER.mkdir(parents=True, exist_ok=True)
 
-    att_dec = bux_convert(map_file_decrypt(find_ci_multi(w1_dirs, "EncTerrain1.att").read_bytes()))
-    att_grid = att_dec[4 : 4 + 65536]
+    # Official unencrypted IGCN Server ATT (exact 256x256 8-bit walkability + safezone!)
+    srv_att_path = S22_SERVER / "Map" / "Terrains" / "00_Lorencia.att"
+    if srv_att_path.exists():
+        srv_att_raw = srv_att_path.read_bytes()
+        att_grid = srv_att_raw[len(srv_att_raw) - 65536 :]
+    else:
+        raw_att = find_ci_multi(w1_dirs, "EncTerrain1.att").read_bytes()
+        if raw_att[:4] == b"ATT\x01":
+            att_dec = bux_convert(decrypt_modulus_cryptor(raw_att[4:]))
+            # 16-bit entries -> take low byte (flags 0x01=Safe, 0x04=NoMove, 0x08=NoGround)
+            att_grid = bytes(att_dec[4 + i * 2] for i in range(65536))
+        else:
+            att_dec = bux_convert(map_file_decrypt(raw_att))
+            att_grid = att_dec[4 : 4 + 65536]
     (OUT_SERVER / "world1_att.bin").write_bytes(att_grid)
 
-    map_dec = map_file_decrypt(find_ci_multi(w1_dirs, "EncTerrain1.map").read_bytes())
+    raw_map = find_ci_multi(w1_dirs, "EncTerrain1.map").read_bytes()
+    if raw_map[:4] == b"MAP\x01":
+        map_dec = decrypt_modulus_cryptor(raw_map[4:])
+    else:
+        map_dec = map_file_decrypt(raw_map)
     layer1 = map_dec[2 : 2 + 65536]
     layer2 = map_dec[2 + 65536 : 2 + 131072]
     alpha = map_dec[2 + 131072 : 2 + 196608]
