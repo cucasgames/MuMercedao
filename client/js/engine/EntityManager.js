@@ -7,11 +7,12 @@ import {
     bakeStaticBMD,
 } from './BMDLoader.js';
 
-// Exact mathematically-verified Season 22 player.bmd action indices (standing pelvisZ ~97-107, zero mount/horse poses):
+// Visually verified Season 22 player.bmd action indices:
 // 1=StopMale, 2=StopFemale, 4=StopSword, 10=StopWand,
-// 50=WalkMale, 51=WalkFemale, 52=WalkSword,
-// 88=Run (standing), 113=SwordSlash1, 117=SwordSlash2, 155=SpellCastHand, 163=Staff/BowAttack
-const PLAYER_ACTION_IDS = [1, 2, 4, 10, 50, 51, 52, 88, 113, 117, 155, 163];
+// 50=WalkMale, 51=WalkFemale, 59=WalkSword,
+// 79=Run, 80=RunSword,
+// 113=SwordSlash1, 117=SwordSlash2, 155=WizardSpellCast, 163=StaffCast
+const PLAYER_ACTION_IDS = [1, 2, 4, 10, 50, 51, 59, 79, 80, 113, 117, 155, 163];
 
 function findBoneByKeyword(bones, keywords, fallbackIdx = 0) {
     for (const kw of keywords) {
@@ -216,8 +217,8 @@ export class EntityManager {
             const act = mixer.clipAction(clip);
             // Authentic MU Online cadence: calm idle, natural walk/run, snappy attack
             if (aid <= 10) act.timeScale = 0.65;
-            else if (aid >= 50 && aid <= 52) act.timeScale = 0.88;
-            else if (aid === 88) act.timeScale = 0.96;
+            else if (aid === 50 || aid === 51 || aid === 59) act.timeScale = 0.85;
+            else if (aid === 79 || aid === 80) act.timeScale = 0.95;
             else act.timeScale = 1.2;
             actions.set(aid, act);
         }
@@ -644,8 +645,8 @@ export class EntityManager {
             const hasWeapon = !!(ent.data.equipment && ent.data.equipment.weapon);
             const isCaster = ent.data.classId === 0 || ent.data.classId === 2 || ent.data.classId === 5;
             if (ent.state === 'walk') {
-                if (inSafe) this._playPlayerAction(ent, isFem ? 51 : (hasWeapon ? 52 : 50));
-                else this._playPlayerAction(ent, 88);
+                if (inSafe) this._playPlayerAction(ent, isFem ? 51 : (hasWeapon ? 59 : 50));
+                else this._playPlayerAction(ent, hasWeapon ? 80 : 79);
             } else if (ent.state === 'attack') {
                 this._playPlayerAction(ent, isCaster ? 163 : 113);
             } else if (ent.state === 'skill') {
