@@ -7,11 +7,11 @@ import {
     bakeStaticBMD,
 } from './BMDLoader.js';
 
-// Exact verified Season 22 player.bmd action indices:
+// Exact mathematically-verified Season 22 player.bmd action indices (standing pelvisZ ~97-107, zero mount/horse poses):
 // 1=StopMale, 2=StopFemale, 4=StopSword, 10=StopWand,
 // 50=WalkMale, 51=WalkFemale, 52=WalkSword,
-// 88=Run, 89=RunSword, 111=AttackFist, 112=AttackSword1, 113=AttackSword2
-const PLAYER_ACTION_IDS = [1, 2, 4, 10, 50, 51, 52, 88, 89, 111, 112, 113];
+// 88=Run (standing), 113=SwordSlash1, 117=SwordSlash2, 155=SpellCastHand, 163=Staff/BowAttack
+const PLAYER_ACTION_IDS = [1, 2, 4, 10, 50, 51, 52, 88, 113, 117, 155, 163];
 
 function findBoneByKeyword(bones, keywords, fallbackIdx = 0) {
     for (const kw of keywords) {
@@ -74,7 +74,7 @@ export class EntityManager {
             fetch('assets/textures/item_manifest.json').then(r => r.json()),
             fetch('assets/textures/monster_manifest.json').then(r => r.json()),
             fetch('assets/textures/npc_manifest.json').then(r => r.json()),
-            fetchBMD('assets/models/player/player.bmd', { maxActions: 120 }),
+            fetchBMD('assets/models/player/player.bmd', { maxActions: 170 }),
         ]);
         this.playerManifest = pm;
         this.itemManifest = im;
@@ -217,8 +217,8 @@ export class EntityManager {
             // Authentic MU Online cadence: calm idle, natural walk/run, snappy attack
             if (aid <= 10) act.timeScale = 0.65;
             else if (aid >= 50 && aid <= 52) act.timeScale = 0.88;
-            else if (aid === 88 || aid === 89) act.timeScale = 0.96;
-            else act.timeScale = 1.25;
+            else if (aid === 88) act.timeScale = 0.96;
+            else act.timeScale = 1.2;
             actions.set(aid, act);
         }
 
@@ -642,13 +642,14 @@ export class EntityManager {
             const isFem = ent.data.classId === 2 || ent.data.classId === 5;
             const inSafe = this.terrain.isSafeZone(ent.curX, ent.curY);
             const hasWeapon = !!(ent.data.equipment && ent.data.equipment.weapon);
+            const isCaster = ent.data.classId === 0 || ent.data.classId === 2 || ent.data.classId === 5;
             if (ent.state === 'walk') {
                 if (inSafe) this._playPlayerAction(ent, isFem ? 51 : (hasWeapon ? 52 : 50));
-                else this._playPlayerAction(ent, hasWeapon ? 89 : 88);
+                else this._playPlayerAction(ent, 88);
             } else if (ent.state === 'attack') {
-                this._playPlayerAction(ent, hasWeapon ? 112 : 111);
+                this._playPlayerAction(ent, isCaster ? 163 : 113);
             } else if (ent.state === 'skill') {
-                this._playPlayerAction(ent, 113);
+                this._playPlayerAction(ent, isCaster ? 155 : 117);
             } else {
                 if (inSafe) this._playPlayerAction(ent, isFem ? 2 : 1);
                 else if (ent.data.classId === 0 || ent.data.classId === 5) this._playPlayerAction(ent, 10);
