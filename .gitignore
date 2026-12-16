@@ -1,0 +1,16 @@
+# Python & Virtualenv
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Runtime SQLite database (never overwrite VPS player progress!)
+server/*.db
+server/*.db-journal
+server/*.db-wal
+*.db
+
+# Temp / OS
+.DS_Store
+Thumbs.db
+*.tar.gz

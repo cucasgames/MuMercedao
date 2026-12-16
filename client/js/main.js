@@ -1,0 +1,853 @@
+import * as THREE from '../vendor/three.module.js';
+import { LorenciaTerrain, TERRAIN_SIZE } from './engine/TerrainBuilder.js';
+import { EntityManager } from './engine/EntityManager.js';
+import { AudioManager } from './engine/AudioManager.js';
+
+const $ = (id) => document.getElementById(id);
+
+class MuWebClient {
+    constructor() {
+        this.audio = new AudioManager();
+        this.gameDb = null;
+        this.terrain = null;
+        this.entities = null;
+
+        // Three.js core
+        this.scene = null;
+        this.camera = null;
+        this.renderer = null;
+        this.raycaster = new THREE.Raycaster();
+        this.camZoom = 1.0;
+        this.camYaw = 0.25;
+        this.isOrbiting = false;
+        this.lastMouseX = 0;
+
+        // Auth & Session
+        this.authMode = 'login';
+        this.token = localStorage.getItem('muweb_token') || '';
+        this.username = localStorage.getItem('muweb_user') || '';
+        this.selectedClassId = 1; // Dark Knight default
+        this.ws = null;
+        this.selfChar = null;
+        this.selectedMonsterId = null;
+        this.currentShopId = null;
+        this.lastPlayers = [];
+        this.lastMonsters = [];
+        this.worldReady = false;
+        this.minimapBg = null;
+
+        this.bindUI();
+        this.boot();
+    }
+
+    async boot() {
+        // Fetch server status & game DB
+        try {
+            const [st, db] = await Promise.all([
+                fetch('/api/status').then(r => r.json()),
+                fetch('assets/data/game_db.json').then(r => r.json()),
+            ]);
+            this.gameDb = db;
+            $('server-status-pill').textContent = `🟢 Online · Lorencia · ${st.online} jogador(es) · EXP ${st.rates.exp}x`;
+            this.renderClassGrid();
+        } catch (err) {
+            $('server-status-pill').textContent = '🔴 Servidor offline';
+        }
+
+        // Start 3D preview scene in background immediately!
+        this.initThree();
+        await this.loadLorenciaWorld();
+
+        // Check saved token
+        if (this.token) {
+            const ok = await this.loadCharacterSelect();
+            if (!ok) {
+                localStorage.removeItem('muweb_token');
+                this.token = '';
+            }
+        }
+    }
+
+    initThree() {
+        const canvas = $('game-canvas');
+        this.scene = new THREE.Scene();
+        this.scene.background = new THREE.Color(0x11151d);
+        this.scene.fog = new THREE.FogExp2(0x131822, 0.00013);
+
+        this.camera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerHeight, 25, 22000);
+
+        this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+        this.renderer.setSize(window.innerWidth, window.innerHeight);
+        this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        this.renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+        // Warm medieval MU lighting
+        const ambient = new THREE.AmbientLight(0xeef2ff, 0.72);
+        this.scene.add(ambient);
+
+        const hemi = new THREE.HemisphereLight(0xffeec8, 0x4a4236, 1.15);
+        this.scene.add(hemi);
+
+        const sun = new THREE.DirectionalLight(0xfff4dc, 1.45);
+        sun.position.set(14000, 18000, 12000);
+        this.scene.add(sun);
+
+        const fill = new THREE.DirectionalLight(0x6b88cc, 0.45);
+        fill.position.set(-8000, 9000, -10000);
+        this.scene.add(fill);
+
+        window.addEventListener('resize', () => {
+            this.camera.aspect = window.innerWidth / window.innerHeight;
+            this.camera.updateProjectionMatrix();
+            this.renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        this.bindCanvasInput(canvas);
+
+        // Start render loop
+        let last = performance.now();
+        const animate = (now) => {
+            requestAnimationFrame(animate);
+            const dt = Math.min(0.05, (now - last) / 1000);
+            last = now;
+            if (this.terrain) this.terrain.update(now * 0.001);
+            if (this.entities) {
+                this.entities.update(dt, this.camera, this.selectedMonsterId);
+            }
+            this.updateCamera(now * 0.001);
+            this.renderer.render(this.scene, this.camera);
+        };
+        requestAnimationFrame(animate);
+    }
+
+    async loadLorenciaWorld() {
+        const setProg = (pct, msg) => {
+            $('loading-bar-fill').style.width = `${pct}%`;
+            $('loading-status').textContent = msg;
+        };
+        $('loading-overlay').classList.remove('hidden');
+        setProg(10, 'Baixando mapa de Lorencia (World1)...');
+
+        const terrainJson = await fetch('assets/maps/world1/terrain.json').then(r => r.json());
+        this.terrain = new LorenciaTerrain(terrainJson);
+        setProg(30, 'Construindo terreno e luzes de Lorencia...');
+        const mesh = await this.terrain.buildMesh();
+        this.scene.add(mesh);
+        this.buildMinimapBase();
+
+        setProg(50, 'Carregando esqueleto de personagens e NPCs...');
+        this.entities = new EntityManager(this.scene, this.terrain, this.gameDb, $('labels-layer'));
+        await this.entities.init();
+
+        setProg(65, 'Montando casas, árvores e pontes 3D de Lorencia...');
+        const objGroup = await this.terrain.loadObjects((done, total) => {
+            setProg(65 + Math.round((done / Math.max(1, total)) * 33), `Objetos 3D de Lorencia (${done}/${total})...`);
+        });
+        this.scene.add(objGroup);
+
+        this.worldReady = true;
+        setProg(100, 'Pronto!');
+        setTimeout(() => $('loading-overlay').classList.add('hidden'), 250);
+    }
+
+    updateCamera(t) {
+        if (!this.terrain) return;
+        let focus = null;
+        if (this.selfChar && this.entities) {
+            const selfEnt = this.entities.players.get(this.selfChar.id);
+            if (selfEnt) focus = selfEnt.root.position;
+        }
+        if (!focus) {
+            // Scenic Lorencia town square orbit on Login Screen!
+            const center = this.terrain.tileToWorld(133, 128, 70);
+            const ang = t * 0.14;
+            this.camera.position.set(center.x + Math.sin(ang) * 1400, center.y + 920, center.z + Math.cos(ang) * 1400);
+            this.camera.lookAt(center);
+            return;
+        }
+
+        const dist = 1280 * this.camZoom;
+        const height = 1040 * this.camZoom;
+        const cx = focus.x + Math.sin(this.camYaw) * dist;
+        const cz = focus.z + Math.cos(this.camYaw) * dist;
+        this.camera.position.lerp(new THREE.Vector3(cx, focus.y + height, cz), 0.18);
+        this.camera.lookAt(focus.x, focus.y + 85, focus.z);
+    }
+
+    // ---------------- Canvas Input ----------------
+
+    bindCanvasInput(canvas) {
+        canvas.addEventListener('contextmenu', e => e.preventDefault());
+
+        canvas.addEventListener('wheel', (e) => {
+            if (!this.selfChar) return;
+            this.camZoom = Math.max(0.55, Math.min(1.85, this.camZoom + (e.deltaY > 0 ? 0.08 : -0.08)));
+        }, { passive: true });
+
+        canvas.addEventListener('mousedown', (e) => {
+            if (!this.selfChar || !this.ws || this.ws.readyState !== 1) return;
+            this.audio.startBgm();
+
+            if (e.button === 2) {
+                this.isOrbiting = true;
+                this.lastMouseX = e.clientX;
+                return;
+            }
+            if (e.button !== 0) return;
+
+            const rect = canvas.getBoundingClientRect();
+            const ndc = new THREE.Vector2(
+                ((e.clientX - rect.left) / rect.width) * 2 - 1,
+                -((e.clientY - rect.top) / rect.height) * 2 + 1,
+            );
+            this.raycaster.setFromCamera(ndc, this.camera);
+
+            // 1. Check monsters, NPCs, drops
+            const hits = this.raycaster.intersectObjects(this.entities.getPickables(), false);
+            if (hits.length > 0) {
+                const ud = hits[0].object.userData;
+                if (ud.kind === 'monster') {
+                    this.selectedMonsterId = ud.id;
+                    this.send({ type: 'attack', monsterId: ud.id, skillId: this.selfChar.activeSkillId });
+                    return;
+                }
+                if (ud.kind === 'npc') {
+                    this.onClickNpc(ud.npc);
+                    return;
+                }
+                if (ud.kind === 'drop') {
+                    this.send({ type: 'pickup', dropId: ud.id });
+                    return;
+                }
+            }
+
+            // 2. Otherwise click-to-move on terrain
+            if (this.terrain?.mesh) {
+                const thits = this.raycaster.intersectObject(this.terrain.mesh, false);
+                if (thits.length > 0) {
+                    const pt = thits[0].point;
+                    const tile = this.terrain.worldToTile(pt.x, pt.z);
+                    this.selectedMonsterId = null;
+                    this.entities.showMoveMarker(tile.x, tile.y);
+                    this.send({ type: 'move', x: tile.x, y: tile.y });
+                }
+            }
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            if (!this.isOrbiting) return;
+            const dx = e.clientX - this.lastMouseX;
+            this.lastMouseX = e.clientX;
+            this.camYaw -= dx * 0.0065;
+        });
+        window.addEventListener('mouseup', () => { this.isOrbiting = false; });
+    }
+
+    onClickNpc(npc) {
+        this.audio.play('click', 0.4);
+        if (npc.role === 'shop' && npc.shopId) {
+            this.openShop(npc.shopId);
+        } else {
+            this.send({ type: 'npc_interact', npcId: npc.id });
+        }
+    }
+
+    // ---------------- Auth & Character Select ----------------
+
+    bindUI() {
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                this.authMode = btn.dataset.mode;
+                $('auth-submit').textContent = this.authMode === 'login' ? 'Entrar no Continente' : 'Criar Conta e Jogar';
+                $('auth-error').textContent = '';
+            });
+        });
+
+        $('auth-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            $('auth-error').textContent = '';
+            const username = $('auth-user').value.trim();
+            const password = $('auth-pass').value;
+            const endpoint = this.authMode === 'login' ? '/api/login' : '/api/register';
+            try {
+                const res = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password }),
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.detail || 'Erro na autenticação');
+                this.token = data.token;
+                this.username = data.username;
+                localStorage.setItem('muweb_token', this.token);
+                localStorage.setItem('muweb_user', this.username);
+                await this.loadCharacterSelect();
+            } catch (err) {
+                $('auth-error').textContent = err.message;
+            }
+        });
+
+        $('btn-logout').addEventListener('click', () => {
+            localStorage.removeItem('muweb_token');
+            this.token = '';
+            $('char-select-box').classList.add('hidden');
+            $('login-box').classList.remove('hidden');
+        });
+
+        $('create-char-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            $('create-error').textContent = '';
+            const name = $('new-char-name').value.trim();
+            try {
+                const res = await fetch('/api/characters/create', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ token: this.token, name, classId: this.selectedClassId }),
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.detail || 'Erro ao criar personagem');
+                $('new-char-name').value = '';
+                await this.loadCharacterSelect();
+            } catch (err) {
+                $('create-error').textContent = err.message;
+            }
+        });
+
+        // HUD controls
+        $('btn-autohunt').addEventListener('click', () => {
+            this.audio.play('click', 0.35);
+            this.send({ type: 'toggle_autohunt' });
+        });
+        $('warp-select').addEventListener('change', (e) => {
+            const v = e.target.value;
+            if (v) {
+                this.send({ type: 'warp', dest: v });
+                e.target.value = '';
+            }
+        });
+        $('btn-audio').addEventListener('click', () => {
+            const muted = this.audio.toggleMute();
+            $('btn-audio').textContent = muted ? '🔇' : '🔊';
+        });
+        $('btn-minimap').addEventListener('click', () => {
+            $('minimap-panel').classList.toggle('hidden');
+        });
+        $('btn-switch-char').addEventListener('click', () => this.disconnectToCharSelect());
+
+        $('btn-open-stats').addEventListener('click', () => $('win-stats').classList.toggle('hidden'));
+        $('btn-open-inv').addEventListener('click', () => $('win-inv').classList.toggle('hidden'));
+        $('btn-buff-quick').addEventListener('click', () => this.send({ type: 'npc_interact', npcId: 257 }));
+        $('btn-do-reset').addEventListener('click', () => this.send({ type: 'reset' }));
+        $('btn-pot-hp').addEventListener('click', () => this.drinkPotion('hp'));
+        $('btn-pot-mp').addEventListener('click', () => this.drinkPotion('mp'));
+
+        document.querySelectorAll('.win-close').forEach(btn => {
+            btn.addEventListener('click', () => $(btn.dataset.close).classList.add('hidden'));
+        });
+
+        $('chat-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const inp = $('chat-input');
+            const text = inp.value.trim();
+            if (text) {
+                this.send({ type: 'chat', text });
+                inp.value = '';
+            }
+            inp.blur();
+        });
+
+        // Minimap click-to-walk
+        $('minimap-canvas').addEventListener('click', (e) => {
+            if (!this.selfChar) return;
+            const rect = e.target.getBoundingClientRect();
+            const tx = Math.floor(((e.clientX - rect.left) / rect.width) * 256);
+            const ty = Math.floor((1 - (e.clientY - rect.top) / rect.height) * 256);
+            this.selectedMonsterId = null;
+            this.send({ type: 'move', x: tx, y: ty });
+            this.entities?.showMoveMarker(tx, ty);
+        });
+
+        // Keyboard shortcuts
+        window.addEventListener('keydown', (e) => {
+            if (!this.selfChar || document.activeElement?.tagName === 'INPUT') return;
+            const k = e.key.toLowerCase();
+            if (k === 'c') $('win-stats').classList.toggle('hidden');
+            else if (k === 'i' || k === 'v') $('win-inv').classList.toggle('hidden');
+            else if (k === 'h') this.send({ type: 'toggle_autohunt' });
+            else if (k === 'q') this.drinkPotion('hp');
+            else if (k === 'w') this.drinkPotion('mp');
+            else if (k === 'tab') { e.preventDefault(); $('minimap-panel').classList.toggle('hidden'); }
+            else if (k === 'enter') { e.preventDefault(); $('chat-input').focus(); }
+            else if (k >= '1' && k <= '5') {
+                const idx = parseInt(k, 10) - 1;
+                const sid = this.selfChar.skills?.[idx];
+                if (sid !== undefined) this.selectSkill(sid);
+            } else if (k === 'escape') {
+                $('win-stats').classList.add('hidden');
+                $('win-inv').classList.add('hidden');
+                $('win-shop').classList.add('hidden');
+            }
+        });
+    }
+
+    renderClassGrid() {
+        const grid = $('class-grid');
+        grid.innerHTML = '';
+        for (const cls of Object.values(this.gameDb.classes)) {
+            const div = document.createElement('div');
+            div.className = `class-opt ${cls.id === this.selectedClassId ? 'selected' : ''}`;
+            div.innerHTML = `<strong>${cls.name}</strong><small>${cls.short}</small>`;
+            div.title = cls.desc;
+            div.addEventListener('click', () => {
+                this.selectedClassId = cls.id;
+                grid.querySelectorAll('.class-opt').forEach(el => el.classList.remove('selected'));
+                div.classList.add('selected');
+            });
+            grid.appendChild(div);
+        }
+    }
+
+    async loadCharacterSelect() {
+        try {
+            const res = await fetch(`/api/characters?token=${encodeURIComponent(this.token)}`);
+            if (!res.ok) return false;
+            const data = await res.json();
+            $('account-welcome').textContent = `Conta: ${data.account.username}`;
+            const list = $('char-list');
+            list.innerHTML = '';
+            if (!data.characters.length) {
+                list.innerHTML = '<div class="muted-text" style="text-align:center;padding:12px;">Nenhum personagem ainda — crie seu primeiro herói abaixo!</div>';
+            }
+            for (const ch of data.characters) {
+                const cls = this.gameDb.classes[String(ch.classId)] || { name: 'Hero' };
+                const card = document.createElement('div');
+                card.className = 'char-card';
+                card.innerHTML = `
+                    <div>
+                        <div class="gold-text bold">${ch.name}</div>
+                        <div class="muted-text">${cls.name} · Nível ${ch.level} · ${ch.resets} Resets · ${ch.zen.toLocaleString()} Zen</div>
+                    </div>
+                    <button class="btn-gold-sm">Jogar</button>
+                `;
+                card.addEventListener('click', () => this.enterWorld(ch.id));
+                list.appendChild(card);
+            }
+            $('login-box').classList.add('hidden');
+            $('char-select-box').classList.remove('hidden');
+            return true;
+        } catch {
+            return false;
+        }
+    }
+
+    // ---------------- WebSocket Gameplay ----------------
+
+    enterWorld(charId) {
+        this.audio.startBgm();
+        const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
+        const url = `${proto}//${location.host}/ws?token=${encodeURIComponent(this.token)}&charId=${charId}`;
+        this.ws = new WebSocket(url);
+
+        this.ws.onopen = () => {
+            $('auth-screen').classList.add('hidden');
+            $('hud').classList.remove('hidden');
+        };
+
+        this.ws.onmessage = (evt) => {
+            const msg = JSON.parse(evt.data);
+            this.onServerMessage(msg);
+        };
+
+        this.ws.onclose = () => {
+            if (this.selfChar) {
+                this.showToast('⚠️ Conexão perdida com o servidor.');
+            }
+        };
+    }
+
+    disconnectToCharSelect() {
+        this.selfChar = null;
+        if (this.ws) {
+            this.ws.close();
+            this.ws = null;
+        }
+        $('hud').classList.add('hidden');
+        $('win-stats').classList.add('hidden');
+        $('win-inv').classList.add('hidden');
+        $('win-shop').classList.add('hidden');
+        $('auth-screen').classList.remove('hidden');
+        this.loadCharacterSelect();
+    }
+
+    send(payload) {
+        if (this.ws && this.ws.readyState === 1) {
+            this.ws.send(JSON.stringify(payload));
+        }
+    }
+
+    onServerMessage(msg) {
+        if (msg.type === 'self_update') {
+            this.selfChar = msg.char;
+            if (msg.toast) this.showToast(msg.toast);
+            if (msg.sfx) this.audio.play(msg.sfx, 0.45);
+            this.renderFullHud();
+            return;
+        }
+
+        if (msg.type === 'state') {
+            this.lastPlayers = msg.players || [];
+            this.lastMonsters = msg.monsters || [];
+            const selfSnap = this.selfChar ? this.lastPlayers.find(p => p.id === this.selfChar.id) : null;
+            if (selfSnap && this.selfChar) {
+                Object.assign(this.selfChar, {
+                    x: selfSnap.x, y: selfSnap.y, hp: selfSnap.hp, maxHp: selfSnap.maxHp,
+                    mp: selfSnap.mp, maxMp: selfSnap.maxMp, exp: selfSnap.exp, expNext: selfSnap.expNext,
+                    level: selfSnap.level, resets: selfSnap.resets, zen: selfSnap.zen,
+                    points: selfSnap.points, buffSec: selfSnap.buffSec, autoHunt: selfSnap.autoHunt,
+                });
+                this.updateLiveBars();
+            }
+            if (this.entities && this.selfChar) {
+                this.entities.syncPlayers(this.lastPlayers, this.selfChar.id);
+                this.entities.syncMonsters(this.lastMonsters, this.selfChar.x, this.selfChar.y);
+                this.entities.syncDrops(msg.drops || [], this.selfChar.x, this.selfChar.y);
+            }
+            $('hud-online').textContent = `👥 ${this.lastPlayers.length} Online`;
+            this.drawMinimap();
+            return;
+        }
+
+        if (msg.type === 'combat_fx') {
+            this.entities?.handleCombatFx(msg, this.audio);
+            return;
+        }
+
+        if (msg.type === 'chat') {
+            this.appendChat(msg);
+            if (msg.charId && !msg.system) {
+                this.entities?.addSpeechBubble(msg.charId, msg.text);
+            }
+            return;
+        }
+
+        if (msg.type === 'autohunt_state') {
+            if (this.selfChar) {
+                this.selfChar.autoHunt = msg.enabled;
+                this.updateHelperButton();
+                this.showToast(msg.enabled ? '⚡ MU Helper ATIVADO (Caça & Coleta automática)' : 'MU Helper desativado');
+            }
+            return;
+        }
+
+        if (msg.type === 'toast') {
+            this.showToast(msg.text);
+        }
+    }
+
+    // ---------------- HUD Rendering ----------------
+
+    updateLiveBars() {
+        const c = this.selfChar;
+        if (!c) return;
+        const hpPct = Math.max(0, Math.min(100, (c.hp / Math.max(1, c.maxHp)) * 100));
+        const mpPct = Math.max(0, Math.min(100, (c.mp / Math.max(1, c.maxMp)) * 100));
+        const expPct = Math.max(0, Math.min(100, (c.exp / Math.max(1, c.expNext || 100)) * 100));
+
+        $('hp-fill').style.height = `${hpPct}%`;
+        $('hp-text').textContent = `${c.hp}/${c.maxHp}`;
+        $('mp-fill').style.height = `${mpPct}%`;
+        $('mp-text').textContent = `${c.mp}/${c.maxMp}`;
+        $('exp-fill').style.width = `${expPct}%`;
+        $('exp-text').textContent = `Lv.${c.level} (${c.resets}R) · EXP ${expPct.toFixed(1)}%`;
+
+        const tx = Math.round(c.x), ty = Math.round(c.y);
+        $('hud-coords').textContent = `(${tx}, ${ty})`;
+        const safe = this.terrain?.isSafeZone(tx, ty);
+        const zEl = $('hud-zone');
+        zEl.textContent = safe ? 'SAFE ZONE' : 'ÁREA DE CAÇA';
+        zEl.className = safe ? 'badge-safe' : 'badge-safe danger';
+
+        $('points-dot').classList.toggle('hidden', !(c.points > 0));
+        this.updateHelperButton();
+    }
+
+    updateHelperButton() {
+        const on = !!this.selfChar?.autoHunt;
+        $('btn-autohunt').classList.toggle('active', on);
+        $('autohunt-label').textContent = on ? 'ON' : 'OFF';
+    }
+
+    renderFullHud() {
+        this.updateLiveBars();
+        this.renderSkillBar();
+        this.renderStatsWindow();
+        this.renderInventoryWindow();
+        if (this.currentShopId && !$('win-shop').classList.contains('hidden')) {
+            this.renderShopSellList();
+        }
+    }
+
+    renderSkillBar() {
+        const c = this.selfChar;
+        if (!c) return;
+        // Count potions
+        let hpPots = 0, mpPots = 0;
+        for (const it of c.inventory || []) {
+            if (['14:0', '14:1', '14:2', '14:3'].includes(it.key)) hpPots += it.qty || 1;
+            if (['14:4', '14:5', '14:6'].includes(it.key)) mpPots += it.qty || 1;
+        }
+        $('pot-hp-count').textContent = hpPots;
+        $('pot-mp-count').textContent = mpPots;
+
+        const bar = $('skill-bar');
+        bar.innerHTML = '';
+        (c.skills || []).forEach((sid, i) => {
+            const sk = this.gameDb.skills[String(sid)];
+            if (!sk) return;
+            const btn = document.createElement('button');
+            btn.className = `skill-btn ${c.activeSkillId === sid ? 'active' : ''}`;
+            btn.innerHTML = `<span class="sk-key">${i + 1}</span><span>${sk.name}</span>`;
+            btn.title = `${sk.name} (MP: ${sk.mp})`;
+            btn.addEventListener('click', () => this.selectSkill(sid));
+            bar.appendChild(btn);
+        });
+    }
+
+    selectSkill(sid) {
+        if (!this.selfChar) return;
+        this.selfChar.activeSkillId = sid;
+        this.send({ type: 'set_skill', skillId: sid });
+        this.renderSkillBar();
+    }
+
+    drinkPotion(kind) {
+        if (!this.selfChar) return;
+        const keys = kind === 'hp' ? ['14:3', '14:2', '14:1', '14:0'] : ['14:6', '14:5', '14:4'];
+        for (const k of keys) {
+            const found = (this.selfChar.inventory || []).find(it => it.key === k);
+            if (found) {
+                this.send({ type: 'use_item', uid: found.uid });
+                return;
+            }
+        }
+        this.showToast(kind === 'hp' ? 'Sem poções de HP! Compre na Lumen.' : 'Sem poções de MP! Compre na Lumen.');
+    }
+
+    renderStatsWindow() {
+        const c = this.selfChar;
+        if (!c) return;
+        const cls = this.gameDb.classes[String(c.classId)] || { name: 'Hero' };
+        $('stat-name').textContent = c.name;
+        $('stat-class').textContent = cls.name;
+        $('stat-level').textContent = c.level;
+        $('stat-resets').textContent = c.resets;
+        $('stat-points').textContent = c.points;
+        $('stat-dmg').textContent = `${c.dmgMin || 0} - ${c.dmgMax || 0}`;
+        $('stat-def').textContent = c.defense || 0;
+        $('stat-hp').textContent = `${c.hp}/${c.maxHp}`;
+        $('stat-mp').textContent = `${c.mp}/${c.maxMp}`;
+
+        const rows = $('stat-rows');
+        rows.innerHTML = '';
+        const defs = [
+            ['str', 'Força (STR)'],
+            ['agi', 'Agilidade (AGI)'],
+            ['vit', 'Vitalidade (VIT)'],
+            ['ene', 'Energia (ENE)'],
+            ['cmd', 'Comando (CMD)'],
+        ];
+        for (const [key, label] of defs) {
+            const row = document.createElement('div');
+            row.className = 'stat-row';
+            row.innerHTML = `
+                <span>${label}: <strong>${c[key]}</strong></span>
+                <div class="stat-add-group">
+                    <button class="btn-stat" data-s="${key}" data-a="1" ${c.points < 1 ? 'disabled' : ''}>+1</button>
+                    <button class="btn-stat" data-s="${key}" data-a="5" ${c.points < 5 ? 'disabled' : ''}>+5</button>
+                    <button class="btn-stat" data-s="${key}" data-a="25" ${c.points < 25 ? 'disabled' : ''}>+25</button>
+                </div>
+            `;
+            row.querySelectorAll('.btn-stat').forEach(b => {
+                b.addEventListener('click', () => {
+                    this.send({ type: 'add_stat', stat: b.dataset.s, amount: parseInt(b.dataset.a, 10) });
+                });
+            });
+            rows.appendChild(row);
+        }
+    }
+
+    renderInventoryWindow() {
+        const c = this.selfChar;
+        if (!c) return;
+        $('inv-zen').textContent = (c.zen || 0).toLocaleString();
+
+        const slots = [
+            ['weapon', 'Arma'], ['shield', 'Escudo'], ['helm', 'Elmo'], ['armor', 'Armadura'],
+            ['pants', 'Calça'], ['gloves', 'Luva'], ['boots', 'Bota'], ['wing', 'Asa'],
+        ];
+        const eqGrid = $('equip-grid');
+        eqGrid.innerHTML = '';
+        for (const [slot, label] of slots) {
+            const eq = c.equipment?.[slot];
+            const idef = eq ? this.gameDb.items[eq.key] : null;
+            const div = document.createElement('div');
+            div.className = 'eq-slot';
+            if (eq && idef) {
+                const lvl = eq.level ? ` +${eq.level}` : '';
+                div.innerHTML = `
+                    <span class="slot-lbl">${label}</span>
+                    ${idef.icon ? `<img src="${idef.icon}" alt="">` : '<span>⚔️</span>'}
+                    <span class="it-nm">${idef.name}${lvl}</span>
+                `;
+                div.title = `${idef.name}${lvl} (Clique para desequipar)`;
+                div.addEventListener('click', () => this.send({ type: 'unequip', slot }));
+            } else {
+                div.innerHTML = `<span class="slot-lbl">${label}</span><span class="muted-text">—</span>`;
+            }
+            eqGrid.appendChild(div);
+        }
+
+        const invGrid = $('inv-grid');
+        invGrid.innerHTML = '';
+        for (const it of c.inventory || []) {
+            const idef = this.gameDb.items[it.key];
+            if (!idef) continue;
+            const isJewel = ['14:13', '14:14', '14:16'].includes(it.key);
+            const lvl = it.level ? ` +${it.level}` : '';
+            const div = document.createElement('div');
+            div.className = `inv-item ${isJewel ? 'jewel' : ''}`;
+            div.innerHTML = `
+                ${(it.qty || 1) > 1 ? `<span class="inv-qty">x${it.qty}</span>` : ''}
+                ${idef.icon ? `<img src="${idef.icon}" alt="">` : '<span>📦</span>'}
+                <div class="inv-nm">${idef.name}${lvl}</div>
+            `;
+            div.title = idef.desc || `${idef.name}${lvl} · Dano ${idef.dmgMin}-${idef.dmgMax} · Def ${idef.defense}`;
+            div.addEventListener('click', () => this.send({ type: 'use_item', uid: it.uid }));
+            invGrid.appendChild(div);
+        }
+    }
+
+    openShop(shopId) {
+        const shop = this.gameDb.shops[shopId];
+        if (!shop) return;
+        this.currentShopId = shopId;
+        $('shop-title').textContent = `🛒 ${shop.name}`;
+        const list = $('shop-items');
+        list.innerHTML = '';
+        for (const key of shop.items) {
+            const idef = this.gameDb.items[key];
+            if (!idef) continue;
+            const row = document.createElement('div');
+            row.className = 'shop-row';
+            row.innerHTML = `
+                ${idef.icon ? `<img src="${idef.icon}" alt="">` : '<span>🗡️</span>'}
+                <div class="shop-info">
+                    <div class="sn">${idef.name}</div>
+                    <div class="sp">${idef.price.toLocaleString()} Zen</div>
+                </div>
+            `;
+            row.addEventListener('click', () => {
+                this.send({ type: 'shop_buy', shopId, itemKey: key });
+            });
+            list.appendChild(row);
+        }
+        this.renderShopSellList();
+        $('win-shop').classList.remove('hidden');
+    }
+
+    renderShopSellList() {
+        const box = $('shop-sell-list');
+        box.innerHTML = '';
+        for (const it of this.selfChar?.inventory || []) {
+            const idef = this.gameDb.items[it.key];
+            if (!idef) continue;
+            const chip = document.createElement('button');
+            chip.className = 'sell-chip';
+            chip.textContent = `${idef.name}${it.level ? ` +${it.level}` : ''}${(it.qty || 1) > 1 ? ` x${it.qty}` : ''}`;
+            chip.addEventListener('click', () => this.send({ type: 'shop_sell', uid: it.uid }));
+            box.appendChild(chip);
+        }
+    }
+
+    // ---------------- Chat & Toast ----------------
+
+    appendChat(msg) {
+        const box = $('chat-messages');
+        const line = document.createElement('div');
+        line.className = 'chat-line';
+        if (msg.system) {
+            line.innerHTML = `<span class="chat-sys">${this.escapeHtml(msg.text)}</span>`;
+        } else {
+            line.innerHTML = `<span class="chat-name">${this.escapeHtml(msg.name)}:</span> ${this.escapeHtml(msg.text)}`;
+        }
+        box.appendChild(line);
+        while (box.children.length > 60) box.firstChild.remove();
+        box.scrollTop = box.scrollHeight;
+    }
+
+    showToast(text) {
+        const c = $('toast-container');
+        const t = document.createElement('div');
+        t.className = 'toast';
+        t.textContent = text;
+        c.appendChild(t);
+        setTimeout(() => t.remove(), 3400);
+    }
+
+    escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+    }
+
+    // ---------------- Minimap ----------------
+
+    buildMinimapBase() {
+        const off = document.createElement('canvas');
+        off.width = 256;
+        off.height = 256;
+        const ctx = off.getContext('2d');
+        const img = ctx.createImageData(256, 256);
+        for (let y = 0; y < 256; y++) {
+            for (let x = 0; x < 256; x++) {
+                const a = this.terrain.att[y * 256 + x];
+                const py = 255 - y;
+                const i = (py * 256 + x) * 4;
+                if (a & 0x0C) { img.data[i] = 18; img.data[i + 1] = 22; img.data[i + 2] = 30; }
+                else if (a & 0x01) { img.data[i] = 74; img.data[i + 1] = 66; img.data[i + 2] = 52; }
+                else { img.data[i] = 36; img.data[i + 1] = 56; img.data[i + 2] = 34; }
+                img.data[i + 3] = 255;
+            }
+        }
+        ctx.putImageData(img, 0, 0);
+        this.minimapBg = off;
+    }
+
+    drawMinimap() {
+        if (!this.minimapBg || $('minimap-panel').classList.contains('hidden')) return;
+        const canvas = $('minimap-canvas');
+        const ctx = canvas.getContext('2d');
+        const s = canvas.width / 256;
+        ctx.drawImage(this.minimapBg, 0, 0, canvas.width, canvas.height);
+
+        // Monsters (red)
+        ctx.fillStyle = '#ff5252';
+        for (const m of this.lastMonsters) {
+            ctx.fillRect(m[2] * s - 1, (255 - m[3]) * s - 1, 2.5, 2.5);
+        }
+        // NPCs (yellow)
+        ctx.fillStyle = '#ffd54f';
+        for (const n of this.gameDb.lorenciaNpcs || []) {
+            ctx.fillRect(n.x * s - 1.5, (255 - n.y) * s - 1.5, 3.5, 3.5);
+        }
+        // Friends (cyan) & Self (bright green)
+        for (const p of this.lastPlayers) {
+            ctx.fillStyle = (this.selfChar && p.id === this.selfChar.id) ? '#69f0ae' : '#40c4ff';
+            ctx.beginPath();
+            ctx.arc(p.x * s, (255 - p.y) * s, p.id === this.selfChar?.id ? 3.5 : 3, 0, Math.PI * 2);
+            ctx.fill();
+        }
+    }
+}
+
+window.muClient = new MuWebClient();

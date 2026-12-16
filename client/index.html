@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MuMercedes 3D — Lorencia Web Multiplayer</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- 3D Viewport -->
+    <div id="viewport-wrap">
+        <canvas id="game-canvas"></canvas>
+        <div id="labels-layer"></div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="hidden">
+        <div class="loading-card">
+            <div class="mu-logo-title">MUMERCEDES 3D</div>
+            <div id="loading-status">Carregando Lorencia 3D...</div>
+            <div class="loading-bar-bg"><div id="loading-bar-fill"></div></div>
+        </div>
+    </div>
+
+    <!-- Auth / Character Select Overlay -->
+    <div id="auth-screen">
+        <div class="auth-backdrop"></div>
+        <div class="auth-panel" id="login-box">
+            <div class="mu-crest">⚔️</div>
+            <h1 class="mu-logo-title">MUMERCEDES 3D</h1>
+            <p class="mu-subtitle">MU Online Web Multiplayer · Lorencia 3D + MU Helper</p>
+            <div id="server-status-pill" class="status-pill">Conectando ao servidor...</div>
+
+            <div class="auth-tabs">
+                <button class="tab-btn active" data-mode="login">Entrar</button>
+                <button class="tab-btn" data-mode="register">Criar Conta</button>
+            </div>
+
+            <form id="auth-form">
+                <label>Usuário</label>
+                <input type="text" id="auth-user" placeholder="Seu login (3-16 letras)" autocomplete="username" required>
+                <label>Senha</label>
+                <input type="password" id="auth-pass" placeholder="Sua senha" autocomplete="current-password" required>
+                <div id="auth-error" class="error-msg"></div>
+                <button type="submit" id="auth-submit" class="btn-gold">Entrar no Continente</button>
+            </form>
+        </div>
+
+        <div class="auth-panel hidden" id="char-select-box">
+            <div class="panel-header-row">
+                <div>
+                    <h2 class="gold-text">Seleção de Personagem</h2>
+                    <div id="account-welcome" class="muted-text"></div>
+                </div>
+                <button id="btn-logout" class="btn-dark-sm">Sair</button>
+            </div>
+            <div id="char-list" class="char-list"></div>
+
+            <div class="divider"><span>ou criar novo herói</span></div>
+            <form id="create-char-form" class="create-char-form">
+                <input type="text" id="new-char-name" placeholder="Nome do herói (3-14 letras)" required>
+                <div id="class-grid" class="class-grid"></div>
+                <div id="create-error" class="error-msg"></div>
+                <button type="submit" class="btn-gold">Criar Personagem</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- In-Game HUD -->
+    <div id="hud" class="hidden">
+        <!-- Top Bar -->
+        <div id="top-bar">
+            <div class="top-group">
+                <span class="badge-map">🗺️ Lorencia</span>
+                <span id="hud-coords" class="badge-coords">(133, 128)</span>
+                <span id="hud-zone" class="badge-safe">SAFE ZONE</span>
+                <span id="hud-online" class="badge-online">👥 1 Online</span>
+            </div>
+
+            <div class="top-group">
+                <button id="btn-autohunt" class="btn-helper" title="Ligar/Desligar MU Helper (H)">
+                    ⚡ MU Helper: <strong id="autohunt-label">OFF</strong>
+                </button>
+                <select id="warp-select" class="hud-select" title="Teleporte rápido em Lorencia">
+                    <option value="">🌀 Mover para...</option>
+                    <option value="safe">🏰 Cidade (Safe Zone)</option>
+                    <option value="aranhas">🕷️ Portão Leste (Aranhas / Budge)</option>
+                    <option value="touros">🐂 Portão Sul (Bull Fighters / Hounds)</option>
+                    <option value="esqueletos">💀 Cemitério (Lich / Giants / Skeletons)</option>
+                    <option value="boss">🐉 Campo Dourado (Golden Boss)</option>
+                </select>
+                <button id="btn-audio" class="btn-icon" title="Som/Música">🔊</button>
+                <button id="btn-minimap" class="btn-icon" title="Minimapa (Tab)">🗺️</button>
+                <button id="btn-switch-char" class="btn-icon" title="Trocar Personagem">🚪</button>
+            </div>
+        </div>
+
+        <!-- Toast Notifications -->
+        <div id="toast-container"></div>
+
+        <!-- Chat Box (Bottom Left) -->
+        <div id="chat-panel">
+            <div id="chat-messages"></div>
+            <form id="chat-form">
+                <input type="text" id="chat-input" placeholder="Fale com os amigos ou digite /move, /reset, /online..." maxlength="160">
+                <button type="submit">Enviar</button>
+            </form>
+        </div>
+
+        <!-- Minimap (Top Right) -->
+        <div id="minimap-panel">
+            <div class="mini-header">
+                <span>Mapa: Lorencia</span>
+                <span class="mini-hint">Clique p/ andar</span>
+            </div>
+            <canvas id="minimap-canvas" width="180" height="180"></canvas>
+        </div>
+
+        <!-- Floating Windows -->
+        <!-- Character Stats (C) -->
+        <div id="win-stats" class="mu-window hidden">
+            <div class="win-title">
+                <span>⚔️ Personagem (C)</span>
+                <button class="win-close" data-close="win-stats">✕</button>
+            </div>
+            <div class="win-body">
+                <div class="char-summary">
+                    <div id="stat-name" class="gold-text bold"></div>
+                    <div id="stat-class" class="muted-text"></div>
+                    <div class="stat-pills">
+                        <span>Nível: <strong id="stat-level">1</strong></span>
+                        <span>Resets: <strong id="stat-resets">0</strong></span>
+                        <span>Pontos: <strong id="stat-points" class="gold-text">0</strong></span>
+                    </div>
+                </div>
+                <div class="stat-derived">
+                    <div>Dano: <strong id="stat-dmg">0 - 0</strong></div>
+                    <div>Defesa: <strong id="stat-def">0</strong></div>
+                    <div>HP: <strong id="stat-hp">0/0</strong></div>
+                    <div>MP: <strong id="stat-mp">0/0</strong></div>
+                </div>
+                <div id="stat-rows" class="stat-rows"></div>
+                <div class="win-footer-actions">
+                    <button id="btn-do-reset" class="btn-gold-sm">🔥 Fazer Reset (Lv.50+)</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Inventory & Equipment (I) -->
+        <div id="win-inv" class="mu-window hidden">
+            <div class="win-title">
+                <span>🎒 Inventário & Equipamentos (I)</span>
+                <button class="win-close" data-close="win-inv">✕</button>
+            </div>
+            <div class="win-body">
+                <div class="inv-hint">Clique no item para Equipar, Beber Poção ou Aprimorar arma com Joia (Bless/Soul)</div>
+                <div class="equip-grid" id="equip-grid"></div>
+                <div class="zen-bar">
+                    <span>💰 Zen:</span>
+                    <strong id="inv-zen" class="gold-text">0</strong>
+                </div>
+                <div class="inv-grid" id="inv-grid"></div>
+            </div>
+        </div>
+
+        <!-- NPC Shop Window -->
+        <div id="win-shop" class="mu-window hidden">
+            <div class="win-title">
+                <span id="shop-title">🛒 Loja NPC</span>
+                <button class="win-close" data-close="win-shop">✕</button>
+            </div>
+            <div class="win-body">
+                <div class="inv-hint">Clique em um item da loja para comprar · Ou venda itens do inventário abaixo</div>
+                <div id="shop-items" class="shop-list"></div>
+                <div class="divider"><span>Vender do Inventário (35% Zen)</span></div>
+                <div id="shop-sell-list" class="shop-sell-grid"></div>
+            </div>
+        </div>
+
+        <!-- Bottom Classic MU HUD Bar -->
+        <div id="bottom-bar">
+            <!-- Red HP Globe -->
+            <div class="globe-wrap">
+                <div class="globe globe-hp">
+                    <div id="hp-fill" class="globe-liquid"></div>
+                    <div id="hp-text" class="globe-text">100/100</div>
+                </div>
+                <span class="globe-label">HP</span>
+            </div>
+
+            <!-- Center Controls -->
+            <div class="center-console">
+                <div class="console-row">
+                    <div class="quick-pots">
+                        <button id="btn-pot-hp" class="slot-btn pot-hp" title="Usar Poção de Vida (Q)">
+                            <span>Q</span>
+                            <small id="pot-hp-count">0</small>
+                        </button>
+                        <button id="btn-pot-mp" class="slot-btn pot-mp" title="Usar Poção de Mana (W)">
+                            <span>W</span>
+                            <small id="pot-mp-count">0</small>
+                        </button>
+                    </div>
+
+                    <div id="skill-bar" class="skill-bar"></div>
+
+                    <div class="menu-btns">
+                        <button id="btn-open-stats" class="hud-btn" title="Status do Personagem (C)">
+                            C <small id="points-dot" class="dot hidden">!</small>
+                        </button>
+                        <button id="btn-open-inv" class="hud-btn" title="Inventário (I)">I</button>
+                        <button id="btn-buff-quick" class="hud-btn" title="Buff Shadow Phantom">/buff</button>
+                    </div>
+                </div>
+
+                <!-- EXP Bar -->
+                <div class="exp-bar-wrap">
+                    <div id="exp-fill" class="exp-fill"></div>
+                    <span id="exp-text">Lv.1 · EXP 0%</span>
+                </div>
+            </div>
+
+            <!-- Blue MP Globe -->
+            <div class="globe-wrap">
+                <div class="globe globe-mp">
+                    <div id="mp-fill" class="globe-liquid"></div>
+                    <div id="mp-text" class="globe-text">60/60</div>
+                </div>
+                <span class="globe-label">MP</span>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
