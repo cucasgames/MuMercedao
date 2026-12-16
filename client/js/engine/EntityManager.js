@@ -646,9 +646,14 @@ export class EntityManager {
             const isCaster = ent.data.classId === 0 || ent.data.classId === 2 || ent.data.classId === 5;
             const hasWings = !!(ent.data.equipment && ent.data.equipment.wing);
             if (ent.state === 'walk') {
-                if (inSafe) this._playPlayerAction(ent, isFem ? 51 : 50);
-                else if (hasWings) this._playPlayerAction(ent, 79);
-                else this._playPlayerAction(ent, isFem ? 51 : (hasWeapon ? 52 : 50));
+                if (!inSafe && hasWings) {
+                    this._playPlayerAction(ent, 79);
+                } else {
+                    const walkId = isFem ? 51 : 50;
+                    const act = ent.actions.get(walkId);
+                    if (act) act.timeScale = inSafe ? 0.78 : 1.08;
+                    this._playPlayerAction(ent, walkId);
+                }
             } else if (ent.state === 'attack') {
                 this._playPlayerAction(ent, isCaster ? 163 : 113);
             } else if (ent.state === 'skill') {
