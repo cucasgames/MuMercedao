@@ -330,7 +330,7 @@ export class CharSelectStage {
             if (!idef || !idef.model) return;
             try {
                 const bmd = await fetchBMD(idef.model, { bindPoseOnly: true });
-                const parts = bakeStaticBMD(bmd, 'assets/textures/item', this.entities.itemManifest);
+                const parts = bakeStaticBMD(bmd, 'assets/textures/item', this.entities.itemManifest, { yUp: false });
                 const g = new THREE.Group();
                 const glow = makeGlow(equipped.level || 0);
                 for (const part of parts) {
@@ -347,9 +347,9 @@ export class CharSelectStage {
             } catch {}
         };
 
-        await attach('weapon', rHand, [Math.PI / 2, 0, 0], [0, 0, 0]);
-        await attach('shield', lHand, [Math.PI / 2, 0, 0], [0, 0, 0]);
-        await attach('wing', back, [Math.PI / 2, 0, Math.PI], [0, -18, 12]);
+        await attach('weapon', rHand, [0, 0, Math.PI / 2], [0, 0, 0]);
+        await attach('shield', lHand, [0, 0, -Math.PI / 2], [0, 0, 0]);
+        await attach('wing', back, [0, 0, 0], [0, 12, -18]);
 
         // Shadow & click collider
         const shadow = new THREE.Mesh(

@@ -325,7 +325,7 @@ export class EntityManager {
             if (!idef || !idef.model) return;
             try {
                 const bmd = await fetchBMD(idef.model, { bindPoseOnly: true });
-                const parts = bakeStaticBMD(bmd, 'assets/textures/item', this.itemManifest);
+                const parts = bakeStaticBMD(bmd, 'assets/textures/item', this.itemManifest, { yUp: false });
                 const holder = new THREE.Group();
                 const glow = makeGlowEmissive(equipped.level || 0);
                 for (const part of parts) {
@@ -345,9 +345,9 @@ export class EntityManager {
             } catch {}
         };
 
-        await attachItem('weapon', ent.rHandBone, 1.0, [Math.PI / 2, 0, 0], [0, 0, 0]);
-        await attachItem('shield', ent.lHandBone, 1.0, [Math.PI / 2, 0, 0], [0, 0, 0]);
-        await attachItem('wing', ent.backBone, 1.05, [Math.PI / 2, 0, Math.PI], [0, -18, 12]);
+        await attachItem('weapon', ent.rHandBone, 1.0, [0, 0, Math.PI / 2], [0, 0, 0]);
+        await attachItem('shield', ent.lHandBone, 1.0, [0, 0, -Math.PI / 2], [0, 0, 0]);
+        await attachItem('wing', ent.backBone, 1.05, [0, 0, 0], [0, 12, -18]);
     }
 
     _playPlayerAction(ent, actionId) {

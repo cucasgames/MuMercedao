@@ -366,7 +366,7 @@ export function createSkinnedMeshesForSkeleton(bmd, skeleton, boneOffset, texBas
 /**
  * Bake a BMD model's bind pose into plain static BufferGeometries (for fast InstancedMesh scenery).
  */
-export function bakeStaticBMD(bmd, texBaseDir, manifest) {
+export function bakeStaticBMD(bmd, texBaseDir, manifest, { yUp = true } = {}) {
     // Compute world matrices for each bone in bind pose (action 0, frame 0)
     const boneCount = bmd.bones.length;
     const localMats = new Array(boneCount);
@@ -400,7 +400,8 @@ export function bakeStaticBMD(bmd, texBaseDir, manifest) {
     };
     for (let i = 0; i < boneCount; i++) computeWorld(i);
 
-    const rotFix = new THREE.Matrix4().makeRotationX(-Math.PI / 2);
+    // yUp=false keeps native MU Z-up space (for items attached directly to skeleton bones)
+    const rotFix = yUp ? new THREE.Matrix4().makeRotationX(-Math.PI / 2) : new THREE.Matrix4();
     const parts = [];
     const vTmp = new THREE.Vector3();
     const nTmp = new THREE.Vector3();
