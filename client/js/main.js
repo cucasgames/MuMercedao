@@ -7,7 +7,7 @@ import { CharSelectStage } from './engine/CharSelectStage.js?v=14';
 const PLAY_CAMERA_YAW = Math.PI / 4;
 const PLAY_CAMERA_PITCH = THREE.MathUtils.degToRad(48.5);
 const PLAY_CAMERA_RADIUS = Math.hypot(1280, 1040 - 85);
-const PLAY_CAMERA_FOCUS_HEIGHT = 85;
+const PLAY_CAMERA_FOCUS_HEIGHT = 35;
 
 const POTION_KEYS = {
     hp: ['14:3', '14:2', '14:1', '14:0'],

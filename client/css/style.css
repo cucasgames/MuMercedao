@@ -540,7 +540,7 @@ input { user-select: text; }
     background: rgba(9, 11, 17, 0.80); border: 1px solid rgba(212, 169, 78, 0.35); border-radius: 7px;
     display: flex; flex-direction: column; overflow: hidden;
 }
-#chat-messages { height: 128px; overflow-y: auto; padding: 6px 8px; font-size: 12px; line-height: 1.4; }
+#chat-messages { height: clamp(52px, 12vh, 104px); overflow-y: auto; padding: 6px 8px; font-size: 12px; line-height: 1.4; }
 .chat-line { margin-bottom: 3px; word-break: break-word; }
 .chat-sys { color: #ffd54f; }
 .chat-name { color: #80d8ff; font-weight: 700; }
