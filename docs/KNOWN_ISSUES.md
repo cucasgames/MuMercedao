@@ -21,14 +21,22 @@
 - **Onde ocorre**: tela atual de Seleção de Personagem (`CharSelectStage.js`).
 - **Status**: será eliminado automaticamente na **Etapa 2/3** ao reconstruir `CharSelectStage.js` sobre `World94` com controle explícito de câmera entre modo Seleção e modo Criação (retrato).
 
-### 1.5 Animações de andar/correr/atacar do `player.bmd` Season 22
-- **Onde ocorre**: in-game (`EntityManager.js`).
-- **Situação**: temporariamente usando `#50/#51` (walk/run), `#79` (asas), `#113/#117` (melee), `#155/#163` (caster). O proprietário pediu explicitamente para deixar o mapeamento fino das animações para depois das telas e correções visuais principais.
+### 1.5 Animações do `player.bmd` Season 22 (Revisão pendente)
+- **Onde ocorre**: in-game (`EntityManager.js`) e Seleção de Personagem (`CharSelectStage.js`).
+- **Situação**: temporariamente usando `#50/#51` (walk/run), `#79` (asas), `#113/#117` (melee), `#155/#163` (caster), mas ainda há ações incorretas/inconsistentes.
+- **Solução proposta**: revisar e mapear completamente o `player.bmd` S22 (417 ações): `Idle`, `Walk` (Safe Zone / sem bota `+5`), `Run` (com bota `+5`), `Fly` (com asas) e ataques por categoria de arma (espada 1M/2M, cajado, arco/besta, cetro).
 
-### 1.6 Attachments de escudo, cajado, arco e asas
-- **Situação**: espadas foram validadas e corrigidas (`E -Y90`), mas escudos (mão esquerda), cajados, arcos/bestas e asas ainda precisam de ajuste fino por categoria em `EntityManager.js`.
+### 1.6 Empunhadura das armas & Attachments (Ainda precisa corrigir)
+- **Onde ocorre**: mão direita/esquerda e costas do personagem (`EntityManager.js` e `CharSelectStage.js`).
+- **Situação**: apesar do ajuste anterior para `E (-Y90)`, o proprietário confirmou que **a empunhadura ainda precisa ser corrigida/refinada**, além de ajustar individualmente escudos (mão esquerda), cajados, arcos/bestas e asas nos ossos corretos do esqueleto S22.
+- **Solução proposta**: inspecionar o ponto de pivô/offset de posição + rotação no osso da mão (`r hand` / `l hand`) e criar uma tabela `ATTACH_OFFSETS` por tipo de arma/escudo/asa validada visualmente em 360°.
 
-### 1.7 Erro do navegador embutido Antigravity ao fechar a aba
+### 1.7 Câmera in-game (Avaliar fixar a câmera)
+- **Onde ocorre**: `client/js/main.js` (`updateCamera` e controle de clique direito).
+- **Situação**: o proprietário sugeriu **avaliar fixar a câmera** no ângulo isométrico clássico do MU (ou manter travada por padrão com opção de liberar), evitando que o jogador perca o enquadramento clássico.
+- **Solução proposta**: calibrar o ângulo/distância/FOV clássicos do MU e travar a rotação por padrão (ou oferecer um botão/atalho simples para alternar Câmera Fixa / Câmera Livre).
+
+### 1.8 Erro do navegador embutido Antigravity ao fechar a aba
 - **Sintoma**: `Uncaught Exception: TypeError: Cannot read properties of undefined (reading 'isDestroyed') at WcvBrowserRegistry.isTabEffectivelyAudible`.
 - **Causa**: bug interno do Electron/WebView do aplicativo Antigravity quando uma aba tocando áudio é fechada. Não ocorre em Chrome, Edge ou Firefox normais.
 - **Mitigação aplicada**: `AudioManager.stopAll()` em `pagehide` e `beforeunload` (`3090433`). Falta confirmar se a mitigação eliminou 100% o popup no Antigravity.

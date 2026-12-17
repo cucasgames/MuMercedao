@@ -42,7 +42,11 @@ Os assets **já estão convertidos e versionados no repositório** (`client/asse
 ### Passo C — Etapas Seguintes (conforme `docs/ROADMAP.md`)
 - **Etapa 3**: Criação de Personagem (câmera retrato/busto, lista vertical vermelha de classes, tabela `STR/AGI/STA/ENG`, reset correto da câmera ao cancelar).
 - **Etapa 4**: HUD in-game estilo Season 22 usando sprites reais de `Data/Interface`.
-- **Etapa 5**: Ajustes finos (`manlower01.bmd` 404, filtro de distância nos labels de NPCs, blending de bandeiras, visual `+0..+15` + Excellent rainbow + Botas `+5`).
+- **Etapa 5**: Ajustes finos e correções pendentes (ver `docs/KNOWN_ISSUES.md`):
+  - **Corrigir empunhadura das armas** (e attachments de escudo, cajado, arco e asas).
+  - **Avaliar fixar a câmera** no ângulo clássico do MU (ou opção travada por padrão).
+  - **Revisar animações** do `player.bmd` S22 (`Idle`, `Walk`, `Run`, `Fly`, ataques).
+  - Corrigir `manlower01.bmd` 404, filtro de distância nos labels de NPCs, blending de bandeiras e visual `+0..+15` + Excellent rainbow + Botas `+5`.
 
 ---
 
