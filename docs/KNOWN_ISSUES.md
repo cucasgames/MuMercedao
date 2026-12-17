@@ -1,5 +1,7 @@
 # Bugs Conhecidos & Soluções — Mu Mercedes
 
+> Após a publicação 9a0025f, clientes com aba antiga precisam recarregar o jogo para usar o novo protocolo de lojas.
+
 > A posição da arma guardada usa ajustes visuais por categoria. A combinação com asas e armas grandes ainda pode apresentar sobreposição.
 
 > O alcance de três casas acomoda o balcão da Lumen e é uma escolha do web. Preços permanecem estimados. Oito ofertas sem ícone. Skill e durabilidade das ofertas ficam registradas, sem novas mecânicas. Pad Helm e pose do Skull Staff ajustados especificamente para Dark Wizard, ainda sem validação com asas.

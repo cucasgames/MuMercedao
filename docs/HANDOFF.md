@@ -1,5 +1,7 @@
 # Handoff — Ponto Exato de Continuidade (Mu Mercedes)
 
+> Produção em 9a0025f, tag deploy/lorencia-9a0025f. Backup anterior em /opt/mu-releases/public-9a0025f/before.tar.gz com before.sha256. Serviço ativo, banco preservado, 12 testes na VPS e 13 arquivos públicos conferidos. Próxima etapa é coletar o retorno dos jogadores.
+
 > 9a0025f inclui a troca de arma de 07830fe. Validado na VPS isolada em Lorencia e no cemitério. Produção continua em 408272b.
 
 > Branch fix/mago-s22 inclui lojas 9d1cf52 e mago c275749, ainda sem publicação pública. VPS isolada validada com banco de teste e equipamentos equivalentes aos do Cucas. Produção em 408272b. Publicar cliente e servidor juntos quando autorizado.

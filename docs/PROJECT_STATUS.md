@@ -1,5 +1,7 @@
 # Status do Projeto — Mu Mercedes
 
+> Publicados em 9a0025f o HUD, AG/SD, câmera e iluminação, animações, lojas, rosto do mago e troca automática das armas em zona segura.
+
 > Arma presa à coluna dentro da zona segura e à mão fora dela. Testados Skull Staff com Small Shield e Short Sword. Seleção mantém a pose com arma.
 
 > VPS isolada validada com os 12 testes de servidor, abertura das três lojas e compra e venda na Lumen pelo navegador. Pad Helm e Skull Staff testados com Small Shield na seleção e em Lorencia.

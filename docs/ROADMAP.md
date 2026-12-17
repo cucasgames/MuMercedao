@@ -1,5 +1,7 @@
 # 🗺️ Roadmap & Progresso — MuMercedao 3D
 
+> Versão 9a0025f publicada. Próxima rodada de validação em jogo inclui combinações com asas e outras armas.
+
 > Validar encaixes de armas nas costas com asas, arcos e armas longas.
 
 > Concluídos o acesso às três lojas e o teste das 107 ofertas. Restam confirmar preços, opções, efeitos dos novos pergaminhos, ícones ausentes e outras combinações de elmo e cajado.
