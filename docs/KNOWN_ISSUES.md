@@ -1,5 +1,7 @@
 # Bugs Conhecidos & Soluções — Mu Mercedes
 
+> Carregamento por etapas — A referência de enquadramento foi conferida no bar, tile (124, 132), com janela de 800 × 628. O alvo vertical foi reduzido e o chat ficou mais compacto. Os assets podem sair do cache conforme o espaço do navegador e as preferências do usuário.
+
 > Rodada de dados do servidor — O servidor web ainda usa a configuração atual de progressão inicial, dano e recarga para o conjunto de skills suportado. O catálogo completo do IGCN, AG, árvores de habilidade e requisitos de equipamento ainda não são universais. A disponibilidade natural do pergaminho Chain Lightning depende de monstros do nível adequado.
 
 > Atualização de 17/12/2026 — O estado em produção agora inclui os ajustes de câmera, rótulos e transparência em Lorencia e o novo HUD. Ainda faltam confirmar o enquadramento lado a lado com o cliente original e implementar AG, SD e atribuição E/R.

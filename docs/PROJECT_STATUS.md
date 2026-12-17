@@ -1,5 +1,7 @@
 # Status do Projeto — Mu Mercedes
 
+> Carregamento por etapas — Na branch feat/carregamento-por-etapas, Lorencia e seus manifestos são carregados no Connect. O minimapa é montado na primeira abertura. A VPS pública já anuncia cache de sete dias nos assets e respondeu 304 à revalidação do modelo base de 4,56 MB.
+
 > Rodada de dados do servidor — A branch feat/skills-igcn importa 11 habilidades selecionadas do catálogo IGCN. A primeira entrega cobre seleção autoritativa, Heal, Drain Life e Chain Lightning, pergaminhos e feedback de mana no HUD.
 
 > Atualização de 17/12/2026 — A seleção World94, as correções de Lorencia e o HUD com sprites S22 estão publicados em 7a1d6d1. E/R aparecem sem item atribuído. AG e SD aguardam dados e mecânicas no servidor.

@@ -1,5 +1,7 @@
 # 🗺️ Roadmap & Progresso — MuMercedao 3D
 
+> Carregamento por etapas — Carregamento separado por tela validado na VPS de teste. Para a expansão, medir downloads por mapa e considerar URLs versionadas por conteúdo para assets que mudam de versão.
+
 > Rodada de dados do servidor — Priorizar dados de Lorencia. Cruzar posições de NPCs, catálogos e abas das lojas com o XML. A primeira rodada de skills está em feat/skills-igcn.
 
 > Atualização de 17/12/2026 — Seleção World94 com oito slots, correções de Lorencia e primeira versão do HUD em produção. Próximos ajustes do HUD incluem atribuição de E/R e implementação de AG/SD.

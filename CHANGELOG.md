@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Separados os carregamentos de login, seleção e Lorencia. O minimapa inicia fechado e é desenhado sob demanda. O enquadramento no bar e a altura do chat foram ajustados.
+
 - Seleção de skills confirmada pelo servidor. Corrigidos Drain Life e Chain Lightning e habilitado o aprendizado por pergaminhos dessas duas skills. Heal respeita mana e recarga, e o HUD indica falta de mana.
 
 ## [deploy/world94-hud-7a1d6d1] — 2026-12-17

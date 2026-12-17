@@ -143,3 +143,7 @@ Subpastas principais dentro de `Cliente Test Season 22\Data\`:
 - **Serviços**: `muweb.service` (Uvicorn em `127.0.0.1:8090`) atrás de `nginx` na porta `80` (proxy reverso HTTP + WebSocket `/ws`, gzip e cache de 7 dias em `/assets/`).
 - **Persistência**: `/opt/mu-mercedes-data/mu_web.db` (fora de `/opt/mu-mercedes/`).
 - **Cache-busting**: alterações em JS/CSS exigem incrementar `?v=N` em `client/index.html` e nos imports ES modules alterados.
+
+### Carregamento por etapa
+
+O login pede o cenário World95 e a API de status. Depois da autenticação, o cliente carrega o catálogo, os modelos de personagem e World94. Ao conectar, carrega World1, NPCs e os manifestos de jogo. O áudio começa sob demanda. O minimapa só é desenhado após abrir. A cena de Lorencia fica na memória durante a sessão. Entre visitas, o navegador pode reutilizar os assets conforme o cache HTTP. Na VPS, os assets têm expiração de sete dias e revalidação por ETag.
