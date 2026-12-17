@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Empunhadura da Short Sword ajustada nos dois cenários. Ataques do jogador e dos monstros sincronizados com os eventos do servidor. Caminhada dos monstros usa a ação 2 e ataque usa a 3.
+
 - Câmera de Lorencia mais afastada, chamas com textura S22 nas pontes, HUD mais baixo, mensagens recentes sem reabrir o campo de chat e medidores AG/SD confirmados pelo servidor.
 
 ## [deploy/chat-skills-loading-408272b] — 2026-12-17

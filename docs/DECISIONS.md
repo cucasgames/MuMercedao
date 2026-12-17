@@ -23,7 +23,7 @@ Registro de todas as decisões aprovadas e abordagens descartadas para que nenhu
 | **Stack Backend** | **Python 3.11 + FastAPI + Uvicorn + SQLite** | Simples, rápido de manter e roda com baixo consumo na VPS OCI (2 vCPU / 4 GB RAM) |
 | **Cenário 3D de Login** | **`World95` / `Object95`** (Navio no Mar) + `Camera_Angle_Position.bmd` | É o cenário oficial S22 exato dos prints de referência |
 | **Cenário 3D de Char Select** | **`World94` / `Object94`** (Floresta Roxa com Cachoeiras) + `Camera_Angle_Position.bmd` | É o cenário oficial S22 exato dos prints de referência |
-| **Empunhadura de Espadas** | `bakeStaticBMD(..., { yUp: false })` + rotação **`E (-Y90)`** (`[0, -Math.PI/2, 0]`) | Validado visualmente em grade comparativa e escolhido pelo proprietário |
+| **Empunhadura de Espadas** | `bakeStaticBMD(..., { yUp: false })` + rotação **`E (-Y90)`** com ajuste local Z +90° na seção 0 | Revisão solicitada após a espada aparecer de lado. Validada com a Short Sword e o set Dragon |
 | **Telhados de Construções** | Fade-out suave por cluster (`housewall05.bmd`, `housewall06.bmd`) | Comportamento fiel ao MU original ao entrar no Bar da Lumen e construções entráveis |
 | **Proxy na VPS** | **Nginx** na porta 80 → `muweb` em `127.0.0.1:8090` | Substituiu um Caddy antigo que ocupava as portas 80/443 |
 | **Referência de Shaders de Itens** | Seguir referência real do MU (`+3/+4` vermelho, `+5/+6` azul + botas `+5` correm, `+7..+15` chrome/glow, Excellent rainbow somado ao glow) usando `Chrome*`, `Shiny*`, `Rainbow00.OZJ` do S22 | Validado pelo proprietário; confirmar detalhes de `+11..+15` e auras antes de implementar |

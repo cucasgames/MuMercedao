@@ -97,7 +97,7 @@ Subpastas principais dentro de `Cliente Test Season 22\Data\`:
      - `fetchBMD(url, { bindPoseOnly, maxActions })` lê o `BMD\x0A` direto no navegador.
      - **Personagens/Monstros animados (`SkinnedMesh`)**: `buildSkeletonAndClips()` + `createSkinnedMeshesForSkeleton()`. Como os vértices do MU ficam no espaço local do osso, **sempre** usar `boneInverses` identidade (`new THREE.Matrix4()`) ao dar `sm.bind(skeleton, new THREE.Matrix4())`.
      - **Objetos estáticos de mapa**: `bakeStaticBMD(bmd, texDir, manifest)` (converte para Y-up por padrão).
-     - **Armas/Escudos/Asas anexadas a ossos do personagem**: `bakeStaticBMD(bmd, texDir, manifest, { yUp: false })` porque o osso do esqueleto já está em Z-up nativo do MU. Espadas usam rotação `[0, -Math.PI / 2, 0]` (`E -Y90`).
+     - **Armas/Escudos/Asas anexadas a ossos do personagem**: `bakeStaticBMD(bmd, texDir, manifest, { yUp: false })` porque o osso do esqueleto já está em Z-up nativo do MU. Espadas usam rotação `[0, -Math.PI / 2, Math.PI / 2]` (`E -Y90`).
 
 2. **Posicionamento de Objetos no Mapa (`EncTerrain*.obj`)**:
    - **Decodificação**: `decrypt_modulus_cryptor(raw[4:])` se começar com `b"OBJ\x01"`, caso contrário `map_file_decrypt(raw)`.

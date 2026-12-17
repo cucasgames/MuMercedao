@@ -1,5 +1,7 @@
 # 🗺️ Roadmap & Progresso — MuMercedao 3D
 
+> Validado o ataque básico do Dark Knight com Dragon contra Bull Fighter na VPS. Próximos testes incluem ataques por classe, habilidades com outras armas e morte. Manter os cálculos no servidor.
+
 ## Lorencia jogável de ponta a ponta
 
 - Conferir posições de NPCs e portões com os XMLs e validar acesso, alcance de interação e colisão em caminhos reais.

@@ -1,5 +1,7 @@
 # Status do Projeto — Mu Mercedes
 
+> Espadas da seção 0 recebem correção local na seleção e em Lorencia. O evento combat_fx dispara uma reprodução por golpe. O servidor informa o atacante e o intervalo. O teste de animação com os dez tipos de monstro do catálogo confirmou caminhada, movimento dos ossos durante o ataque e retorno à espera.
+
 > Revisão de Lorencia — Validado em instância de teste da VPS o HUD compacto com AG e SD, câmera ajustada, luz quente na ponte e prévia temporária do chat. AG é consumido conforme BPUsage e recupera no ciclo do jogo. SD calcula limite e recupera na zona segura.
 
 > Publicação 408272b — Publicados em 408272b o chat recolhido, o minimapa sob demanda, o carregamento por etapas, o enquadramento ajustado e as mudanças de Heal, Drain Life e Chain Lightning. O banco persistente permanece fora do pacote.

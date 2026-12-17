@@ -1,5 +1,7 @@
 # Bugs Conhecidos & Soluções — Mu Mercedes
 
+> 594abbf corrige o golpe interrompido do jogador e a caminhada usada como ataque dos monstros. A primeira animação pode faltar se o evento chegar antes do carregamento do modelo. A orientação foi conferida na Short Sword. Faltam as demais espadas e armas de duas mãos. O navegador pediu /favicon.ico duas vezes e recebeu 404.
+
 > Revisão de Lorencia — AG e SD vivem na sessão. O SD ainda não absorve dano por falta de PvP. As chamas da ponte usam Fire02 do cliente S22 e posições ajustadas ao modelo Bridge01. A próxima rodada de Lorencia inclui validação de lojas, spawns, combate e progressão.
 
 > Carregamento por etapas — A referência de enquadramento foi conferida no bar, tile (124, 132), com janela de 800 × 628. O alvo vertical foi reduzido e o chat ficou mais compacto. Os assets podem sair do cache conforme o espaço do navegador e as preferências do usuário.

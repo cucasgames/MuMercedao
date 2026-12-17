@@ -1,5 +1,7 @@
 # Handoff — Ponto Exato de Continuidade (Mu Mercedes)
 
+> 594abbf na branch fix/lorencia-combate inclui a revisão 54abbc9. Oito testes passaram localmente e na VPS isolada. Dark Knight com as cinco peças Dragon e Short Sword enfrentou Bull Fighter em (123, 79) pelo WebSocket. Produção segue em 408272b. Publicar cliente e servidor juntos quando autorizado.
+
 > Revisão de Lorencia — A branch feat/lorencia-hud ajusta a câmera, acrescenta chamas na ponte, compacta o HUD e mostra mensagens recentes com o campo fechado. AG e SD são calculados no servidor. Testados na VPS com banco isolado e na ponte em (163, 127). A rodada ainda aguarda publicação. A próxima fase é fechar o ciclo de Lorencia conforme a lista no ROADMAP.md.
 
 > Publicação 408272b — Produção em 408272b, tag deploy/chat-skills-loading-408272b. Backup anterior em /opt/mu-releases/public-408272b/before.tar.gz com before.sha256. Validados na VPS o chat oculto, a abertura e o envio com Enter, o histórico, o fechamento com Esc e o recolhimento após cinco segundos fora do foco. Foram publicados também as skills de Summoner e o carregamento por etapas.
