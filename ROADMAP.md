@@ -88,6 +88,11 @@ Itens identificados nos testes visuais no navegador e na comparação com o clie
    - **💡 Como implementar**:
      - Manter uma tabela `ATTACH_OFFSETS` em `EntityManager.js` indexada por categoria de item (`sword`, `axe`, `mace`, `spear`, `bow`, `crossbow`, `staff`, `shield`, `wing`) com `{ boneIdx, rot, pos, scale }` para ajuste cirúrgico sem quebrar as espadas (`[0, -Math.PI/2, 0]`).
 
+8. **Telas no estilo do MU de referência (marca Mu Mercedes)**: cenário 3D do navio (World74, com câmera do `CWScript74.cws`) na seleção de servidor e no login, mais painel de notícias; floresta roxa (World75) na seleção de personagem, com pedestal e lista de slots à direita; criação com câmera de retrato, lista vertical de classes e status iniciais; HUD com os sprites reais do S22.
+   - **💡 Como implementar**: os cenários já foram convertidos por `tools/build_scenes.py` (`assets/maps/login` e `assets/maps/charselect`). Falta deixar o diretório de texturas configurável em `TerrainBuilder.js` (`objectTextureDir`) e carregar o cenário certo em cada tela.
+
+9. **Erro do Antigravity ao fechar a aba** (`isTabEffectivelyAudible` / `isDestroyed`): bug do navegador embutido quando a aba é fechada tocando áudio. Proteção já colocada: `AudioManager.stopAll()` em `pagehide`/`beforeunload`. Confirmar se resolveu.
+
 ---
 
 ## 📋 Agendado — Próximas Fases

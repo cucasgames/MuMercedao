@@ -20,6 +20,17 @@ export class AudioManager {
             zen: 'assets/audio/sfx_zen.wav',
             click: 'assets/audio/sfx_click.wav',
         };
+        // Silence everything when the tab is closing/hidden so the host browser
+        // doesn't see a still-"audible" tab while it is being destroyed.
+        const stopAll = () => this.stopAll();
+        window.addEventListener('pagehide', stopAll);
+        window.addEventListener('beforeunload', stopAll);
+    }
+
+    stopAll() {
+        for (const a of Object.values(this.tracks)) {
+            try { a.pause(); a.removeAttribute('src'); a.load(); } catch {}
+        }
     }
 
     playBgm(trackName = 'lorencia') {

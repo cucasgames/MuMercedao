@@ -1,7 +1,7 @@
 import * as THREE from '../vendor/three.module.js';
 import { LorenciaTerrain, TERRAIN_SIZE } from './engine/TerrainBuilder.js?v=11';
 import { EntityManager } from './engine/EntityManager.js?v=10';
-import { AudioManager } from './engine/AudioManager.js?v=10';
+import { AudioManager } from './engine/AudioManager.js?v=11';
 import { CharSelectStage } from './engine/CharSelectStage.js?v=10';
 
 const $ = (id) => document.getElementById(id);
