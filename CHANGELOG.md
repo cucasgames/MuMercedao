@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- O chat inicia recolhido. Enter abre o campo, Enter envia e recolhe, e Esc fecha. O painel também se recolhe após cinco segundos fora do foco.
+
 - Separados os carregamentos de login, seleção e Lorencia. O minimapa inicia fechado e é desenhado sob demanda. O enquadramento no bar e a altura do chat foram ajustados.
 
 - Seleção de skills confirmada pelo servidor. Corrigidos Drain Life e Chain Lightning e habilitado o aprendizado por pergaminhos dessas duas skills. Heal respeita mana e recarga, e o HUD indica falta de mana.

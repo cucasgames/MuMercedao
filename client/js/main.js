@@ -14,6 +14,7 @@ const POTION_KEYS = {
     mp: ['14:6', '14:5', '14:4'],
 };
 const HUD_SKILL_SLOTS = 5;
+const CHAT_HIDE_DELAY_MS = 5000;
 
 const $ = (id) => document.getElementById(id);
 
@@ -52,6 +53,7 @@ class MuWebClient {
         this.lastPlayers = [];
         this.lastMonsters = [];
         this.minimapBg = null;
+        this.chatHideTimer = null;
 
         this.bindUI();
         this.boot();
@@ -559,7 +561,21 @@ class MuWebClient {
                 this.send({ type: 'chat', text });
                 inp.value = '';
             }
-            inp.blur();
+            this.setChatOpen(false);
+        });
+
+        const chat = $('chat-panel');
+        chat.addEventListener('keydown', (event) => {
+            if (event.key !== 'Escape' || event.isComposing) return;
+            event.preventDefault();
+            event.stopPropagation();
+            this.setChatOpen(false);
+        });
+        chat.addEventListener('focusin', () => this.clearChatHideTimer());
+        chat.addEventListener('focusout', (event) => {
+            if (chat.classList.contains('hidden') || chat.contains(event.relatedTarget)) return;
+            this.clearChatHideTimer();
+            this.chatHideTimer = window.setTimeout(() => this.setChatOpen(false), CHAT_HIDE_DELAY_MS);
         });
 
         // Minimap click-to-walk
@@ -583,7 +599,7 @@ class MuWebClient {
             else if (k === 'q') this.drinkPotion('hp');
             else if (k === 'w') this.drinkPotion('mp');
             else if (k === 'tab') { e.preventDefault(); this.toggleMinimap(); }
-            else if (k === 'enter') { e.preventDefault(); $('chat-input').focus(); }
+            else if (k === 'enter' && !e.isComposing) { e.preventDefault(); this.setChatOpen(true); }
             else if (k >= '1' && k <= String(HUD_SKILL_SLOTS)) {
                 const idx = parseInt(k, 10) - 1;
                 const sid = this.selfChar.skills?.[idx];
@@ -772,6 +788,8 @@ class MuWebClient {
 
     disconnectToCharSelect() {
         this.setMinimapVisible(false);
+        this.setChatOpen(false);
+        $('chat-input').value = '';
         this.selfChar = null;
         if (this.ws) {
             this.ws.close();
@@ -1121,6 +1139,22 @@ class MuWebClient {
     }
 
     // ---------------- Chat & Toast ----------------
+
+    clearChatHideTimer() {
+        window.clearTimeout(this.chatHideTimer);
+        this.chatHideTimer = null;
+    }
+
+    setChatOpen(open) {
+        this.clearChatHideTimer();
+        $('chat-panel').classList.toggle('hidden', !open);
+        if (open) {
+            $('chat-input').focus();
+            $('chat-messages').scrollTop = $('chat-messages').scrollHeight;
+        } else if ($('chat-panel').contains(document.activeElement)) {
+            document.activeElement.blur();
+        }
+    }
 
     appendChat(msg) {
         const box = $('chat-messages');
