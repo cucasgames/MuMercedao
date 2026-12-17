@@ -44,7 +44,7 @@ export class EntityManager {
 
         this.players = new Map();   // charId -> entity
         this.monsters = new Map();  // instanceId -> entity
-        this.npcs = new Map();      // npcId -> entity
+        this.npcs = new Map();      // spawnIndex -> entity
         this.drops = new Map();     // dropId -> entity
         this.vfx = [];
         this.floatingTexts = [];
@@ -98,7 +98,7 @@ export class EntityManager {
 
     async spawnNpcs() {
         const npcList = this.gameDb.lorenciaNpcs || [];
-        for (const npc of npcList) {
+        for (const [spawnIndex, npc] of npcList.entries()) {
             const root = new THREE.Group();
             const pos = this.terrain.tileToWorld(npc.x, npc.y, 0);
             root.position.copy(pos);
@@ -121,7 +121,8 @@ export class EntityManager {
 
             const labelEl = this._createLabel('npc', npc.name, npc.role === 'shop' ? 'Loja' : (npc.role === 'buffer' ? 'Buff Grátis' : 'Reset'));
             const ent = { id: npc.id, data: npc, root, col, mixer: null, labelEl };
-            this.npcs.set(npc.id, ent);
+            labelEl.style.display = 'none';
+            this.npcs.set(spawnIndex, ent);
             this.pickablesDirty = true;
 
             this._loadNpcMesh(ent);
