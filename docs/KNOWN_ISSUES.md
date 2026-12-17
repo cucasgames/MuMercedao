@@ -26,6 +26,8 @@
 
 > 17/12/2026 — A seleção de canal altera o nome no login. O servidor ainda mantém um mundo único com taxas globais.
 
+> Corrigido ataque de dentro da cidade. Em Y 127, X 164 ainda é seguro. O terreno libera combate a partir de X 173.
+
 ## 1. Bugs Ativos (Ainda em Aberto)
 
 A seleção provisória exibe oito posições em um menu. A apresentação visual dos slots conforme a referência ainda está pendente.

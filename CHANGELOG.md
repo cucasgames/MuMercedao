@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Combate bloqueado na zona segura e saída do Helper ajustada ao portão leste.
+
 ## [deploy/lorencia-9a0025f] — 2026-12-17
 
 - Arma nas costas em zona segura e na mão ao sair, usando o atributo de terreno de Lorencia.
