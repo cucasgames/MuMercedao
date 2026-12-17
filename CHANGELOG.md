@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [deploy/chat-skills-loading-408272b] — 2026-12-17
+
 - O chat inicia recolhido. Enter abre o campo, Enter envia e recolhe, e Esc fecha. O painel também se recolhe após cinco segundos fora do foco.
 
 - Separados os carregamentos de login, seleção e Lorencia. O minimapa inicia fechado e é desenhado sob demanda. O enquadramento no bar e a altura do chat foram ajustados.

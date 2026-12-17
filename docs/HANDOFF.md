@@ -1,5 +1,7 @@
 # Handoff — Ponto Exato de Continuidade (Mu Mercedes)
 
+> Publicação 408272b — Produção em 408272b, tag deploy/chat-skills-loading-408272b. Backup anterior em /opt/mu-releases/public-408272b/before.tar.gz com before.sha256. Validados na VPS o chat oculto, a abertura e o envio com Enter, o histórico, o fechamento com Esc e o recolhimento após cinco segundos fora do foco. Foram publicados também as skills de Summoner e o carregamento por etapas.
+
 > Carregamento por etapas — O carregamento por etapas e o minimapa fechado por padrão estão na branch feat/carregamento-por-etapas, criada sobre feat/skills-igcn. Na VPS de teste foi validado que o login carrega World95, a seleção pede World94 e o mapa de Lorencia só é solicitado no Connect. Botão e Tab controlam o minimapa e a reentrada na mesma sessão reutiliza a cena. O pacote ainda aguarda publicação.
 
 > Rodada de dados do servidor — Skills em feat/skills-igcn. O inventário de fontes IGCN está em SERVER_DATA.md. Os cinco testes passaram localmente e na VPS. No navegador da instância isolada, a Summoner aprendeu Chain Lightning no inventário e selecionou o terceiro slot após confirmação do servidor. Falta revisar lojas, posições e conversão dos NPCs restantes de Lorencia. Publicação das skills pendente.

@@ -1,5 +1,7 @@
 # 🗺️ Roadmap & Progresso — MuMercedao 3D
 
+> Publicação 408272b — Chat recolhido, recursos 3D carregados por etapa e primeira rodada de skills publicados. A revisão visual do próximo servidor de referência e a comparação dos NPCs e lojas são as próximas tarefas.
+
 > Carregamento por etapas — Carregamento separado por tela validado na VPS de teste. Para a expansão, medir downloads por mapa e considerar URLs versionadas por conteúdo para assets que mudam de versão.
 
 > Rodada de dados do servidor — Priorizar dados de Lorencia. Cruzar posições de NPCs, catálogos e abas das lojas com o XML. A primeira rodada de skills está em feat/skills-igcn.
