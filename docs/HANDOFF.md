@@ -1,5 +1,7 @@
 # Handoff — Ponto Exato de Continuidade (Mu Mercedes)
 
+> Atualização de 17/12/2026 — Produção em 6363b7d (tag deploy/slots-6363b7d). Teste funcional na VPS com banco temporário e conferência pública após o deploy. Backup verificado dos cinco arquivos substituídos em /opt/mu-releases/slots-6363b7d/before.tar.gz. Próxima tarefa visual — montar a seleção de oito slots conforme a referência.
+
 > Atualização de 17/12/2026 — Produção em ad2202b (tag deploy/navio-ad2202b). A cópia before.tar.gz preserva o cliente parcial anterior, não uma versão estável. Para recuperar o navio validado, conferir e extrair ad2202b.tar em diretório separado e sincronizar apenas client/ sem exclusões. Na branch feat/world94, testar o herói no pedestal com CharacterWorld.js antes de ligar o cenário a CharSelectStage.js. O proprietário escolheu oito slots. O limite foi implementado e testado em banco temporário. A seleção atual usa um menu de personagens com oito posições. A apresentação do print e a ligação do cenário continuam pendentes. As notas do Antigravity abaixo são históricas.
 
 > 17/12/2026 — Base 1d553f0. Login validado localmente. Backup da VPS em /opt/mu-releases/navio-1d553f0/before.tar.gz com before.sha256. Próxima etapa local — World94. O limite histórico de cinco foi substituído por oito.

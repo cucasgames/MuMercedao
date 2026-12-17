@@ -1,5 +1,7 @@
 # Status do Projeto — Mu Mercedes
 
+> Atualização de 17/12/2026 — O limite de oito personagens foi publicado em 6363b7d. O teste na VPS aceitou oito criações, rejeitou a nona sob concorrência e reutilizou uma vaga após exclusão. O endereço público serve os arquivos do pacote.
+
 > Atualização de 17/12/2026 — Etapa 1 publicada em ad2202b. Conferidos os 81 arquivos do pacote na VPS e os cinco arquivos de interface por HTTP. Navegador integrado bloqueou o IP público. Teste visual local. World94 renderizado isoladamente, ainda sem troca da tela de seleção.
 
 > 17/12/2026 — Verificados localmente o enquadramento do navio, a popa, o rodapé e a volta por Cancel. A VPS recebeu parte da Etapa 1 antes da transferência.
