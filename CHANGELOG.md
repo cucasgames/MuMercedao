@@ -1,0 +1,42 @@
+# Changelog — Mu Mercedes
+
+Todas as alterações notáveis do projeto são documentadas neste arquivo.
+
+## [0.2.0] — 2026-12-17 (Em desenvolvimento / Handoff)
+
+### Adicionado
+- **Etapa 1 — Tela de Login & Seleção de Servidor estilo MU S22 (`65405af`)**:
+  - Conversor `tools/build_scenes.py` para exportar os cenários 3D reais **World95** (Navio no Mar — Login) e **World94** (Floresta Roxa com Cachoeiras — Seleção de Personagem), incluindo descriptografia do `Camera_Angle_Position.bmd` (`MAP\x01`).
+  - Suporte a texturas aditivas (`*_r` → `THREE.AdditiveBlending`) e ocultação automática de caixas auxiliares invisíveis (`BosBB.OZJ`) em `BMDLoader.js`.
+  - Suporte a múltiplos cenários (`objectTextureDir` + `rootGroup`) em `TerrainBuilder.js`.
+  - Novo visual de **Seleção de Servidor** e **Login** com marca **Mu Mercedes**, botões vermelhos lado a lado (3 canais: Normal PvP, Idle Non-PvP e VIP), painel **SERVER NEWS** e caixa de login limpa.
+- **Fade-out automático de telhados (`bce7cd3`)**: telhados das construções entráveis de Lorencia (`housewall05.bmd` / `housewall06.bmd` — Bar da Lumen e Casa de Lorencia Oeste) ficam transparentes suavemente ao entrar no interior.
+- **Proteção de áudio ao fechar aba (`3090433`)**: `AudioManager.stopAll()` nos eventos `pagehide`/`beforeunload` para mitigar crash do navegador embutido.
+- **Documentação completa de Handoff**: `AGENTS.md`, `CHANGELOG.md`, `.env.example` e suite `docs/` (`ARCHITECTURE`, `GAME_DESIGN`, `PROJECT_STATUS`, `ROADMAP`, `KNOWN_ISSUES`, `DECISIONS`, `HANDOFF`).
+
+### Corrigido
+- Sobreposição do texto de versão (`Ver S22`) sobre o botão `Credit` no rodapé da tela de login.
+- Filtragem de registros `NaN` no cabeçalho de `EncTerrain94.obj` e `EncTerrain95.obj` em `build_scenes.py`.
+
+---
+
+## [0.1.5] — 2026-12-16
+
+### Adicionado
+- **Tela de Seleção de Personagens 3D (`62839f1`)**: palco isolado (`CharSelectStage.js`) com até 5 heróis equipados, fogueira 3D, holofote, seleção por clique/duplo-clique, preview 3D de criação de classe e exclusão de personagem (`/api/characters/delete`).
+- **Fluxo de 4 etapas com sprites S22 (`a0c0048`)**: Loading Screen S22, Seleção de Servidor, Caixa de Login e Seleção de Personagem usando sprites reais convertidos de `Data/Interface` e `Data/Logo`.
+
+### Corrigido
+- **Empunhadura de armas (`5906440`, `15029cd`)**: corrigida dupla conversão Y-up em `bakeStaticBMD(..., { yUp: false })` e aplicada rotação `E (-Y90)` (`[0, -Math.PI/2, 0]`) aprovada pelo proprietário.
+- **Animações iniciais S22 (`5a92f69` → `2d853ee`)**: removidos índices de montaria; uso temporário de `#50/#51` (walk/run), `#79` (asas), `#113/#117` (melee) e `#155/#163` (caster).
+
+---
+
+## [0.1.0] — 2026-12-16
+
+### Adicionado
+- **MVP Completo Mu Mercedes Web 3D (`64f919e`, `ec0e791`)**:
+  - Pipeline Python completo (`tools/mu_crypto.py`, `tools/mu_sboxes.py`, `tools/build_assets.py`) para decodificar `.bmd` (`0x0A`, `0x0C`, `0x0E` ModulusCryptor com 8 cifras, `0x0F` LEA-256), `ATT\x01`/`MAP\x01`, `.OZJ`, `.OZT`, `.OZB` e XMLs oficiais do **IGCN Season 22.1.1.0**.
+  - Motor 3D Three.js (`BMDLoader.js`, `TerrainBuilder.js`, `EntityManager.js`, `AudioManager.js`) renderizando Lorencia (`World1`) com 2.833 objetos instanciados, lightmap, água animada e 6 classes jogáveis.
+  - Servidor autoritativo multiplayer (`FastAPI` + `WebSocket 10Hz` + `SQLite`) com pathfinding A* em `world1_att.bin`, fórmulas `CalcCharacter.lua`, curva clássica `(L+9)*L²*10`, combate, skills, drops, NPCs, lojas, `/buff`, `/reset`, `/move` e **MU Helper (Auto-Hunt)**.
+  - Scripts de deploy e provisionamento para VPS Linux (`deploy/install_vps.sh`, `deploy/deploy_from_windows.ps1`, `Dockerfile`, `docker-compose.yml`).

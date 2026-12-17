@@ -1,0 +1,63 @@
+# Handoff — Ponto Exato de Continuidade (Mu Mercedes)
+
+> **Data do handoff:** 2026-12-17  
+> **Motivo da pausa:** limite de cota da sessão atual; proprietário solicitou congelar novas features e preparar transferência completa via GitHub.
+
+---
+
+## 1. Onde Exatamente Paramos
+
+Estávamos executando o plano de **5 etapas** para deixar as telas do **Mu Mercedes** no estilo dos prints de referência enviados pelo proprietário:
+
+1. **Etapa 1 (Concluída localmente, commit `65405af` — falta deploy na VPS e 1 checagem visual rápida)**:
+   - Convertemos os dois cenários 3D oficiais do cliente Season 22 com `tools/build_scenes.py`:
+     - `World95` → `client/assets/maps/login/` (Navio no Mar — Login)
+     - `World94` → `client/assets/maps/charselect/` (Floresta Roxa com Cachoeiras — Seleção de Personagem)
+   - Implementamos a nova tela de **Seleção de Servidor** e **Login** (`Mu Mercedes`, 3 canais, painel `SERVER NEWS`, caixa de login limpa) sobre o cenário 3D do Navio (`World95`).
+   - Testamos no navegador local (`http://127.0.0.1:8080`): 0 erros de console, 0 falhas HTTP.
+   - Em seguida aplicamos **3 ajustes finos** (`65405af`):
+     1. Elevação da câmera do navio (`cy = cp.Z - 240 ≈ 1594`) para esconder a quilha submersa e mostrar melhor o convés/mastros.
+     2. Ocultação da caixa auxiliar invisível `BosBB.OZJ` em `BMDLoader.js` (que aparecia como cubo cinza perto da popa).
+     3. Remoção de regra CSS duplicada que fazia `Ver S22` sobrepor o botão `Credit`.
+   - O `scp` para a VPS foi cancelado pelo usuário no meio para fazermos este handoff — portanto **a VPS (`http://143.95.5.203`) ainda NÃO recebeu a Etapa 1**.
+
+---
+
+## 2. Próxima Tarefa Recomendada (Passo a Passo para o Próximo Agente)
+
+### Passo A — Validar e Subir a Etapa 1 na VPS (5 min)
+1. Rodar `python server/main.py` e abrir `http://127.0.0.1:8080`.
+2. Conferir visualmente se os 3 ajustes finais do commit `65405af` ficaram bons (câmera do navio sem quilha exposta, sem cubo cinza na popa, `Ver S22` sem sobrepor `Credit`).
+3. Subir para a VPS (sem apagar o banco `/opt/mu-mercedes-data/mu_web.db`!) enviando os novos assets (`assets/maps/login`, `assets/models/object95`, `assets/textures/object95`) e arquivos client atualizados (`index.html`, `css/style.css`, `js/main.js`, `js/engine/BMDLoader.js`, `js/engine/TerrainBuilder.js`).
+
+### Passo B — Etapa 2: Seleção de Personagem na Floresta Roxa (`World94`)
+Os assets **já estão convertidos e versionados no repositório** (`client/assets/maps/charselect/terrain.json`, `models/object94/`, `textures/object94/`):
+1. Carregar `assets/maps/charselect/terrain.json` via `LorenciaTerrain` em `CharSelectStage.js` (ou `main.js`).
+2. Usar o `cameraConfig` descriptografado de `World94`:
+   - Posição exata do herói no pedestal: `HERO POSITION = (14229.3, 12360.4, 158.4)` → Three.js `(14229.3, 158.4, 25600 - 12360.4)`.
+   - Posição da câmera: `CAMERA POSITION = (15215.1, 12186.5, 529.4)` → Three.js `(15215.1, 529.4, 25600 - 12186.5)`, `FOV = 35`.
+3. Mostrar **1 personagem por vez** no pedestal central e colocar a **lista vertical de slots à direita** (classe, nome, nível e slots vazios `"Basic character slot"` — perguntar ao dono se prefere 5 ou 8 slots).
+4. Posicionar `Create` e `Menu` no canto inferior esquerdo, `Connect` e `Delete` no canto inferior direito, e barra de dicas rotativas em amarelo no rodapé.
+
+### Passo C — Etapas Seguintes (conforme `docs/ROADMAP.md`)
+- **Etapa 3**: Criação de Personagem (câmera retrato/busto, lista vertical vermelha de classes, tabela `STR/AGI/STA/ENG`, reset correto da câmera ao cancelar).
+- **Etapa 4**: HUD in-game estilo Season 22 usando sprites reais de `Data/Interface`.
+- **Etapa 5**: Ajustes finos (`manlower01.bmd` 404, filtro de distância nos labels de NPCs, blending de bandeiras, visual `+0..+15` + Excellent rainbow + Botas `+5`).
+
+---
+
+## 3. Arquivos Externos Necessários (Fora do Git)
+
+O jogo roda **100% autônomo** apenas com o conteúdo deste repositório Git (os assets web já estão convertidos em `client/assets/` e `server/data/`).  
+Somente se precisar converter **novos mapas, modelos, sprites de interface ou XMLs**, será necessária a pasta externa na máquina do proprietário:
+- `C:\Projetos\MuMercedes\IGCN\IGC.Server Suite-FULL-22.1.1.0 T2\`
+
+---
+
+## 4. Lembrete de Regras para o Próximo Agente
+
+Consulte `AGENTS.md` — especialmente:
+- Sempre incrementar `?v=N` nos imports JS/CSS ao editar arquivos do cliente.
+- Nunca commitar `.env`, `.db` ou chaves SSH.
+- Nunca apagar `/opt/mu-mercedes-data/mu_web.db` na VPS.
+- Atualizar `CHANGELOG.md`, `docs/PROJECT_STATUS.md` e `docs/HANDOFF.md` ao encerrar cada sessão.

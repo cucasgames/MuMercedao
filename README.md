@@ -1,109 +1,85 @@
-# ⚔️ MuMercedao 3D (MuMercedes Web Multiplayer)
+# ⚔️ Mu Mercedes — MU Online Season 22 Web 3D
 
-Versão **3D Web Multiplayer** de **MU Online (Season 22 / IGCN)** rodando direto no navegador com **Three.js + WebGL**, servidor autoritativo **Python (FastAPI + WebSocket + SQLite)** e **MU Helper (Auto-Hunt / Idle)** integrado.
+Versão **3D Web Multiplayer + Idle (MU Helper)** inspirada no **MU Online (Season 22 / IGCN)**, rodando direto no navegador com **Three.js + WebGL** e servidor autoritativo **Python (FastAPI + WebSocket + SQLite)**.
 
-> **Servidor Ao Vivo (VPS São Paulo):** `http://143.95.5.203`
-> **Roadmap & Progresso:** veja [ROADMAP.md](ROADMAP.md)
-
----
-
-## 🏗️ Arquitetura do Projeto
-
-```text
-mu-web/
-├── tools/
-│   ├── mu_crypto.py          # Decodificador MU: BMD 0x0A/0x0C/0x0E (8 cifras Modulus) / 0x0F (LEA-256), MapFileDecrypt, BuxConvert
-│   ├── mu_sboxes.py          # Tabelas S-Box CAST5 e MARS para ModulusCryptor
-│   └── build_assets.py       # Pipeline 100% Season 22 (Cliente Full + Client Patch + XMLs IGCN -> Web Assets & game_db.json)
-├── server/
-│   ├── main.py               # FastAPI + WebSocket 10Hz + Static Server
-│   ├── world.py              # Simulação autoritativa: A* pathfinding, colisão/Safe Zone, IA de monstros, combate (CalcCharacter.lua), drops, NPCs, Reset e MU Helper
-│   ├── db.py                 # Persistência SQLite (contas PBKDF2, sessões, personagens, inventário, equipamentos, skills)
-│   ├── config.py             # Rates configuráveis (EXP, DROP, ZEN, RESET_LEVEL, porta)
-│   └── data/                 # world1_att.bin e game_db.json importados dos XMLs do IGCN Season 22
-├── client/
-│   ├── index.html            # Interface clássica do MU Online
-│   ├── css/style.css         # Tema obsidian & ouro, globos líquidos HP/MP, janelas e minimapa
-│   ├── vendor/               # Three.js r170 local (sem dependência de CDN)
-│   ├── assets/               # Modelos .bmd decodificados, texturas .jpg/.png, mapa World1, ícones e áudios S22
-│   └── js/
-│       ├── main.js           # Boot 3D, Login/Seleção, Câmera isométrica, Raycasting, WebSocket e HUD
-│       └── engine/
-│           ├── BMDLoader.js      # Parser BMD em Three.js (SkinnedMesh, identidade bind-matrix, loop suave e root-motion lock)
-│           ├── TerrainBuilder.js # Shader multi-tile de Lorencia + TerrainLight.OZB + 2.833 objetos 3D instanciados
-│           ├── EntityManager.js  # Players, equipamentos 3D dinâmicos, monstros, NPCs, drops, VFX e labels 2D
-│           └── AudioManager.js   # Trilha original de Lorencia + SFX (Joias, Level Up, Poção, Espada, Zen)
-├── deploy/
-│   ├── deploy_from_windows.ps1 # Deploy 1-clique do Windows para a VPS (com preservação de banco ou -CleanDb)
-│   ├── install_vps.sh          # Provisionamento Linux: venv, systemd 24/7, Nginx (porta 80 + WS + gzip) e UFW
-│   ├── Dockerfile              # Container Docker opcional
-│   └── docker-compose.yml      # Orquestração Docker opcional
-├── README.md
-├── ROADMAP.md
-└── requirements.txt
-```
+> **Versão atual:** `0.2.0-dev`  
+> **Servidor de produção (VPS São Paulo):** `http://143.95.5.203`  
+> **Para agentes de IA:** comece lendo [AGENTS.md](AGENTS.md) e [docs/HANDOFF.md](docs/HANDOFF.md).
 
 ---
 
-## 🚀 Como Rodar Localmente (Windows / Linux)
+## 📚 Documentação do Projeto
+
+| Documento | Conteúdo |
+|---|---|
+| [AGENTS.md](AGENTS.md) | Regras permanentes e fluxo de trabalho para agentes de IA |
+| [CHANGELOG.md](CHANGELOG.md) | Histórico real de versões e alterações |
+| [docs/HANDOFF.md](docs/HANDOFF.md) | Ponto exato em que o projeto parou e próxima tarefa imediata |
+| [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md) | O que está concluído, parcial e pendente (sem suposições) |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Arquitetura, tecnologias, coordenadas e protocolo WebSocket |
+| [docs/GAME_DESIGN.md](docs/GAME_DESIGN.md) | Mecânicas, fórmulas e regras de design aprovadas |
+| [docs/ROADMAP.md](docs/ROADMAP.md) | Próximas etapas priorizadas + planos técnicos |
+| [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md) | Bugs conhecidos, causas e soluções propostas |
+| [docs/DECISIONS.md](docs/DECISIONS.md) | Decisões do proprietário e abordagens descartadas |
+
+---
+
+## 📋 Requisitos
+
+- **Para rodar o jogo (usando assets já convertidos no repositório):**
+  - Python `3.11+`
+  - Dependências Python em [requirements.txt](requirements.txt) (`fastapi`, `uvicorn[standard]`, `pillow`)
+  - Navegador moderno com suporte a WebGL (Chrome, Edge, Firefox)
+  - *Não requer Node.js* (Three.js r170 está embutido em `client/vendor/three.module.js`)
+- **Para re-converter assets do cliente MU (opcional):**
+  - Pasta externa `IGCN/IGC.Server Suite-FULL-22.1.1.0 T2/` no diretório pai (`../IGCN/...`), contendo o Cliente Full Season 22 e os XMLs do servidor IGCN (não incluída no Git por tamanho e licença).
+
+---
+
+## 🚀 Instalação e Execução Local
 
 ```powershell
 # 1. Instalar dependências Python
 pip install -r requirements.txt
 
-# 2. (Opcional) Re-converter assets do Cliente Full Season 22 + XMLs IGCN
-python tools/build_assets.py
+# 2. (Opcional) Configurar variáveis de ambiente
+copy .env.example .env
 
-# 3. Iniciar o servidor
+# 3. Iniciar o servidor local
 python server/main.py
 ```
-Acesse: `http://127.0.0.1:8080`
 
----
+Abra no navegador: `http://127.0.0.1:8080`
 
-## 🌐 Deploy na VPS (1 Comando)
-
-O banco SQLite de produção fica isolado em `/opt/mu-mercedes-data/mu_web.db`, então atualizar o código nunca apaga contas ou personagens:
+### Re-converter assets (somente se tiver a pasta externa `IGCN`)
 
 ```powershell
-# Atualização normal (preserva contas e personagens dos amigos)
-powershell -ExecutionPolicy Bypass -File C:\Projetos\MuMercedes\mu-web\deploy\deploy_from_windows.ps1
-
-# Instalação limpa zerando também o banco de dados
-powershell -ExecutionPolicy Bypass -File C:\Projetos\MuMercedes\mu-web\deploy\deploy_from_windows.ps1 -CleanDb
-```
-
-### Comandos úteis na VPS (`root@143.95.5.203`, porta SSH `22022`)
-```bash
-systemctl status muweb nginx          # Ver status dos serviços
-journalctl -u muweb -f                # Acompanhar logs em tempo real
-systemctl restart muweb               # Reiniciar o servidor de jogo
+python tools/build_assets.py   # Lorencia (World1), player/itens/monstros/NPCs e XMLs IGCN
+python tools/build_scenes.py   # Cenários 3D de Login (World95) e Seleção de Personagem (World94)
 ```
 
 ---
 
-## ⚙️ Configuração de Rates (`server/config.py` ou variáveis de ambiente)
+## 🌐 Deploy na VPS
 
-| Variável | Padrão | Descrição |
-|---|---|---|
-| `MUWEB_EXP_RATE` | `12.0` | Multiplicador de experiência (sobre a curva clássica `(L+9)*L²*10`) |
-| `MUWEB_DROP_RATE` | `0.42` | Chance base de drop de item/poção/joia por monstro |
-| `MUWEB_ZEN_RATE` | `4.0` | Multiplicador de Zen dropado |
-| `MUWEB_RESET_LEVEL` | `50` | Nível mínimo para executar `/reset` |
-| `MUWEB_RESET_BONUS_POINTS` | `120` | Pontos extras permanentes por Reset |
+O banco SQLite de produção fica isolado em `/opt/mu-mercedes-data/mu_web.db`, preservando contas e personagens entre atualizações:
+
+```powershell
+# Atualização padrão (preserva o banco de dados)
+powershell -ExecutionPolicy Bypass -File deploy\deploy_from_windows.ps1
+
+# Instalação limpa (apaga o banco de produção — usar com cuidado)
+powershell -ExecutionPolicy Bypass -File deploy\deploy_from_windows.ps1 -CleanDb
+```
 
 ---
 
-## 🎮 Controles e Comandos no Jogo
+## 🎮 Controles no Jogo
 
-- **Clique Esquerdo**: andar pelo mapa, atacar monstro, falar com NPC ou coletar drop no chão
-- **Clique Direito + Arrastar / Scroll**: girar câmera isométrica e ajustar zoom
-- **`H`**: ligar/desligar **MU Helper** (caça, coleta e poções automáticas)
-- **`Q` / `W`**: usar poção de HP / Mana
-- **`1` – `5`**: selecionar/usar skill
-- **`C`**: abrir janela de Status e distribuir pontos (`STR / AGI / VIT / ENE / CMD`)
-- **`I`**: abrir Inventário e Equipamentos (clique para equipar, beber poção ou usar Joia de Bless/Soul)
-- **`Tab`**: mostrar/esconder Minimapa (clique no minimapa para andar até lá)
-- **Chat (`Enter`)**: conversar com amigos (gera balão sobre o boneco) ou comandos:
-  - `/move safe` · `/move aranhas` · `/move touros` · `/move esqueletos` · `/move boss`
-  - `/buff` · `/reset` · `/online`
+- **Clique Esquerdo**: andar, atacar monstro, falar com NPC ou pegar drop
+- **Clique Direito + Arrastar / Scroll**: girar câmera e zoom
+- **`H`**: ligar/desligar **MU Helper** (Auto-Hunt)
+- **`Q` / `W`**: poção de HP / Mana
+- **`1`–`5`**: selecionar skill
+- **`C`** / **`I`** / **`Tab`**: Status / Inventário / Minimapa
+- **Chat (`Enter`)**: `/move safe`, `/move aranhas`, `/move touros`, `/move esqueletos`, `/move boss`, `/buff`, `/reset`, `/online`

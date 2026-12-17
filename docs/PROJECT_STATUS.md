@@ -1,0 +1,47 @@
+# Status do Projeto — Mu Mercedes
+
+> **Última atualização:** 2026-12-17  
+> **Versão:** `0.2.0-dev`  
+> **Compromisso de precisão:** este documento separa estritamente o que **já existe no código** do que está **em andamento** ou **apenas planejado**.
+
+---
+
+## ✅ Implementado e Funcionando (Local e VPS)
+
+- **Pipeline de Conversão Season 22 (`tools/`)**:
+  - Decodificação de `.bmd` (`0x0A`, `0x0C`, `0x0E` com todas as 8 cifras do ModulusCryptor, `0x0F` LEA-256), `ATT\x01`, `MAP\x01`, `.OZJ`, `.OZT`, `.OZB`.
+  - Conversão completa de **Lorencia (`World1`)**: 10 tiles, 107 modelos 3D únicos, 2.833 objetos posicionados, heightmap e lightmap.
+  - Conversão de `player.bmd` S22 (60 ossos, 417 ações), 105 peças de sets/corpos das 6 classes, 84 armas/escudos/asas, 10 monstros de Lorencia, 24 peças de NPCs, áudio S22 e 730 ícones.
+  - Importação dos XMLs oficiais IGCN (`ItemList.xml`, `MonsterList.xml`, `MonsterSpawn.xml`, `SkillList.xml`, lojas `Hanzo`, `Lumen`, `Pasi` e `00_Lorencia.att`).
+- **Servidor Multiplayer Autoritativo (`server/`)**:
+  - FastAPI + WebSocket 10 Hz + SQLite (`PBKDF2-SHA256`), criação/listagem/exclusão de personagens.
+  - Pathfinding A*, Safe Zone, combate (`CalcCharacter.lua`), curva clássica de EXP, skills, drops, NPCs, lojas, `/buff`, `/reset`, `/move`, chat com balões e MU Helper básico.
+  - VPS OCI São Paulo (`http://143.95.5.203`) rodando 24/7 com `muweb` (`systemd`) + `nginx` + banco persistente em `/opt/mu-mercedes-data/mu_web.db`.
+- **Motor 3D & Gameplay (`client/`)**:
+  - Terreno Lorencia com shader multi-tile, água animada e `InstancedMesh`.
+  - Troca dinâmica de equipamentos 3D, empunhadura de espadas corrigida (`E -Y90`).
+  - **Fade-out automático de telhados** ao entrar no Bar da Lumen e casa de Lorencia Oeste (`TerrainBuilder.js`).
+  - Proteção `AudioManager.stopAll()` ao fechar aba (`pagehide`/`beforeunload`).
+
+---
+
+## 🟡 Implementado Localmente (Pendente Deploy Completo na VPS)
+
+- **Etapa 1 — Cena 3D do Navio (`World95`) & Nova Tela de Servidor/Login (`65405af`)**:
+  - `World95` (44 objetos, 16 modelos, `Camera_Angle_Position.bmd`) e `World94` (234 objetos, 32 modelos, `Camera_Angle_Position.bmd`) já foram convertidos para `client/assets/maps/{login,charselect}/` e `client/assets/{models,textures}/object{94,95}/`.
+  - Tela de **Seleção de Servidor** e **Login** com marca **Mu Mercedes**, botões vermelhos lado a lado, painel **SERVER NEWS** e caixa de login limpa validada localmente no navegador (0 erros de console, 0 falhas HTTP).
+  - **Atenção**: o comando `scp` para enviar a Etapa 1 para a VPS foi interrompido pelo proprietário para priorizar o handoff no GitHub; portanto, a **VPS ainda está na versão anterior (`3090433`)** até rodar o próximo deploy!
+  - Também foram aplicados 3 ajustes finais após o print da Etapa 1 (altura da câmera do navio para `cy ≈ 1594`, ocultação da caixa auxiliar `BosBB.OZJ` e correção de sobreposição do `Ver S22` sobre `Credit`) que ainda precisam de 1 verificação visual rápida antes do deploy.
+
+---
+
+## 🔲 Ainda Não Implementado (Planejado)
+
+- **Etapa 2**: Tela de **Seleção de Personagem** usando o cenário 3D real da **Floresta Roxa (`World94`)** (já convertido em disco!), com 1 herói no pedestal central e lista vertical de slots à direita.
+- **Etapa 3**: Tela de **Criação de Personagem** com câmera de retrato (busto), lista vertical vermelha de classes e painel de status iniciais (`STR/AGI/STA/ENG`).
+- **Etapa 4**: HUD in-game no estilo **Season 22** usando sprites reais de `Data/Interface` (globos com caveira/dragão, slots `Q W E R` / `1–5`, barras AG/SD).
+- **Etapa 5 (Ajustes Finos)**:
+  - Visual de upgrade `+0` a `+15` + Excellent rainbow + Botas `+5` para correr + aura de full set.
+  - Mapeamento fino das animações do `player.bmd` S22 (adiado a pedido do proprietário).
+  - Correção do `404` de `manlower01.bmd`, filtragem de labels de NPCs distantes e blending de bandeiras/tochas em Lorencia.
+- **Fase 2 & 3**: Progresso offline Idle real, MU Helper configurável, Chaos Machine, Party/Baú/Trade/Guild, Multi-Mapas 3D (`Devias`, `Noria`, `Dungeon`, etc.), Eventos, HTTPS e Mobile.

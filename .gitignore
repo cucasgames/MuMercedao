@@ -4,13 +4,24 @@ __pycache__/
 .venv/
 venv/
 
+# Environment & Secrets (never commit!)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+
 # Runtime SQLite database (never overwrite VPS player progress!)
 server/*.db
 server/*.db-journal
 server/*.db-wal
 *.db
 
-# Temp / OS
+# Logs, Temp & OS
+*.log
+*.tmp
+*.tar.gz
 .DS_Store
 Thumbs.db
-*.tar.gz
