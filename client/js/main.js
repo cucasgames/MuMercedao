@@ -198,7 +198,7 @@ class MuWebClient {
     }
 
     async prepareCharacterSelect() {
-        this.gameDb ??= await this.getAssetJson('assets/data/game_db.json?v=5');
+        this.gameDb ??= await this.getAssetJson('assets/data/game_db.json?v=6');
         const entities = new EntityManager(this.scene, null, this.gameDb, $('labels-layer'));
         await entities.loadCharacterAssets();
         this.entities = entities;
@@ -386,6 +386,7 @@ class MuWebClient {
         if (target.classList.contains('hidden') && window.innerWidth < 560) {
             $(panel === 'inv' ? 'win-stats' : 'win-inv').classList.add('hidden');
         }
+        $('ring-choice').classList.add('hidden');
         target.classList.toggle('hidden');
         if (!target.classList.contains('hidden')) this.updateLiveBars();
     }
@@ -1096,9 +1097,13 @@ class MuWebClient {
         $('inv-zen').textContent = (c.zen || 0).toLocaleString();
 
         const slots = [
+            ['helper', 'Auxiliar'], ['pendant', 'Pingente'],
+            ['ring1', 'Anel esquerdo'], ['ring2', 'Anel direito'],
             ['weapon', 'Arma'], ['shield', 'Escudo'], ['helm', 'Elmo'], ['armor', 'Armadura'],
             ['pants', 'Calça'], ['gloves', 'Luva'], ['boots', 'Bota'], ['wing', 'Asa'],
         ];
+        const choice = $('ring-choice');
+        choice.classList.add('hidden');
         const eqGrid = $('equip-grid');
         eqGrid.innerHTML = '';
         for (const [slot, label] of slots) {
@@ -1107,7 +1112,9 @@ class MuWebClient {
             const div = document.createElement('div');
             div.className = 'eq-slot';
             div.style.gridArea = slot;
-            div.style.backgroundImage = 'url(assets/ui/panels/' + slot + '.png)';
+            const sprite = slot.startsWith('ring') ? 'ring' : slot;
+            div.dataset.sprite = sprite;
+            div.style.backgroundImage = 'url(assets/ui/panels/' + sprite + '.png)';
             div.title = label;
             if (eq && idef) {
                 const lvl = eq.level ? ` +${eq.level}` : '';
@@ -1137,7 +1144,26 @@ class MuWebClient {
             div.title = learnedSkill
                 ? `Aprender ${learnedSkill.name} · Nv. ${learnedSkill.reqLvl} · ${learnedSkill.reqEne} de Energia`
                 : idef.desc || `${idef.name}${lvl} · Dano ${idef.dmgMin}-${idef.dmgMax} · Def ${idef.defense}`;
-            div.addEventListener('click', () => this.send({ type: 'use_item', uid: it.uid }));
+            div.addEventListener('click', () => {
+                choice.classList.add('hidden');
+                const use = targetSlot => this.send({ type: 'use_item', uid: it.uid, targetSlot });
+                if (idef.slot !== 'ring' || !c.equipment.ring1 || !c.equipment.ring2) {
+                    use();
+                    return;
+                }
+                choice.replaceChildren('Substituir por ' + idef.name + '?');
+                for (const [target, side] of [['ring1', 'Esquerda'], ['ring2', 'Direita'], [null, 'Cancelar']]) {
+                    const button = document.createElement('button');
+                    button.className = 'btn-stat';
+                    button.textContent = target ? side + ' · ' + this.gameDb.items[c.equipment[target].key].name : side;
+                    button.onclick = () => {
+                        choice.classList.add('hidden');
+                        if (target) use(target);
+                    };
+                    choice.appendChild(button);
+                }
+                choice.classList.remove('hidden');
+            });
             invGrid.appendChild(div);
         }
     }

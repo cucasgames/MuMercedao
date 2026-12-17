@@ -514,6 +514,8 @@ class GameWorld:
                 c["inventory"].append(eq)
                 sess.dirty = True
                 return self.build_self_payload(sess)
+            if eq:
+                return {"type": "toast", "text": "Inventário cheio!"}
             return None
 
         if action in ("shop_buy", "shop_sell"):
@@ -687,12 +689,13 @@ class GameWorld:
                 self._consume_one(c, idx)
                 return self.build_self_payload(sess, sfx="potion")
             if k in ("14:13", "14:14", "14:16"):  # Jewel of Bless / Soul / Life
-                slot = target_slot or "weapon"
+                gear_slots = ("weapon", "shield", "helm", "armor", "pants", "gloves", "boots", "wing")
+                slot = target_slot if target_slot in gear_slots else "weapon"
                 eq = c["equipment"].get(slot)
                 if not eq:
                     # Fallback to first equipped piece
                     for sname, eitem in c["equipment"].items():
-                        if eitem:
+                        if eitem and sname in gear_slots:
                             slot, eq = sname, eitem
                             break
                 if not eq:
@@ -718,7 +721,15 @@ class GameWorld:
 
         # Equipable item (enforce authentic IGCN ItemList.xml class & stat requirements!)
         slot = idef["slot"]
-        if slot in ("weapon", "shield", "helm", "armor", "pants", "gloves", "boots", "wing"):
+        if slot == "ring":
+            rings = ("ring1", "ring2")
+            if target_slot is None:
+                target_slot = next((k for k in rings if not c["equipment"].get(k)), None)
+            if target_slot not in rings:
+                return {"type": "toast", "text": "Escolha qual anel substituir."}
+            slot = target_slot
+        if slot in ("weapon", "shield", "helm", "armor", "pants", "gloves", "boots", "wing",
+                    "ring1", "ring2", "pendant", "helper"):
             allowed = idef.get("classes") or []
             if allowed and c["classId"] not in allowed:
                 return {"type": "toast", "text": f"Sua classe não pode equipar {idef['name']}."}

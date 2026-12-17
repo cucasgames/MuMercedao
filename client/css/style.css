@@ -827,14 +827,20 @@ input { user-select: text; }
 #win-stats .stat-derived { font-size: 11px; gap: 3px; }
 #stat-detail { grid-column: 1/-1; }
 #equip-grid {
-    display: grid; grid-template: ". helm wing" 46px "weapon armor shield" 66px "gloves pants boots" 46px / 1fr 1fr 1fr;
+    display: grid;
+    grid-template: "helper . helm wing wing" 46px
+                   "weapon pendant armor . shield" 66px
+                   "gloves ring1 pants ring2 boots" 46px / 48px 32px 48px 32px 48px;
+    justify-content: center;
     margin: 0 auto 9px; gap: 4px; align-items: center; justify-items: center;
 }
 #equip-grid .eq-slot {
     width: 48px; height: 100%; min-height: 0; border: none; background: transparent center / 100% 100% no-repeat;
     padding: 4px; font-size: 10px; overflow: hidden;
 }
-#equip-grid .eq-slot:last-child { width: 74px; }
+#equip-grid [data-sprite="wing"] { width: 74px; }
+#equip-grid :is([data-sprite="ring"],[data-sprite="pendant"]) { width: 32px; height: 32px; }
+#ring-choice { display: grid; gap: 3px; margin: 0 0 6px; text-align: center; color: #ffce65; }
 #equip-grid .eq-slot:hover { filter: brightness(1.6); }
 #inv-grid {
     display: grid; grid-template-columns: repeat(8,minmax(0,1fr)); grid-template-rows: repeat(8,24px);

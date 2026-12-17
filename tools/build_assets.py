@@ -679,6 +679,8 @@ def import_igcn_s22_database() -> dict:
                 continue
             key = f"{sec}:{idx}"
             slot = "misc" if sec == 12 and idx > 45 else slot_names.get(sec, "misc")
+            if sec == 13:
+                slot = {8: "helper", 9: "pendant", 10: "ring", 11: "ring"}.get(_int(a, "Slot", -1), slot)
             drop_lvl = _int(a, "DropLevel", 1)
             dmg_min = _int(a, "DamageMin", 0)
             dmg_max = _int(a, "DamageMax", 0)

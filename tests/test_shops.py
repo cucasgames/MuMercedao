@@ -34,6 +34,32 @@ class ShopTests(unittest.TestCase):
             self.assertTrue(self.world.is_walkable(round(self.char["x"]), round(self.char["y"])))
         self.assertEqual(self.world.build_snapshot()["players"][0]["shopId"], shop)
 
+    def test_accessory_slots_swap_and_persistence(self):
+        c = self.char
+        c["inventory"] = []
+        for key in ("13:8", "13:9", "13:21", "13:12", "13:0"):
+            self.world._add_item_to_inventory(c, key, 0, 1)
+        ice, poison, fire, pendant, angel = c["inventory"]
+        self.assertIn("Requer", self.act("use_item", uid=ice["uid"])["text"])
+        c["level"] = 50
+        for item in (ice, poison, pendant, angel):
+            self.act("use_item", uid=item["uid"])
+        eq = c["equipment"]
+        self.assertEqual((eq["ring1"], eq["ring2"], eq["pendant"], eq["helper"]), (ice, poison, pendant, angel))
+        for slot in (None, "weapon", "pendant"):
+            self.assertEqual(self.act("use_item", uid=fire["uid"], targetSlot=slot)["type"], "toast")
+        self.assertEqual(c["inventory"], [fire])
+        self.act("use_item", uid=fire["uid"], targetSlot="ring2")
+        self.assertEqual(c["inventory"], [poison])
+        self.act("use_item", uid=poison["uid"], targetSlot="ring1")
+        self.assertEqual(c["inventory"], [ice])
+        self.world.db.save_character(c)
+        saved = self.world.db.get_character(c["id"])["equipment"]
+        self.assertEqual((saved["ring1"], saved["ring2"]), (poison, fire))
+        for slot in ("ring1", "ring2", "pendant", "helper"):
+            self.act("unequip", slot=slot)
+        self.assertCountEqual(c["inventory"], [ice, poison, fire, pendant, angel])
+
     def test_route_and_catalogs(self):
         for shop, count in (("hanzo", 25), ("lumen", 27), ("pasi", 55)):
             with self.subTest(shop=shop):
