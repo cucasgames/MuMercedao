@@ -1,6 +1,6 @@
 import * as THREE from '../vendor/three.module.js';
 import { LorenciaTerrain, TERRAIN_SIZE } from './engine/TerrainBuilder.js?v=16';
-import { EntityManager } from './engine/EntityManager.js?v=16';
+import { EntityManager } from './engine/EntityManager.js?v=17';
 import { AudioManager } from './engine/AudioManager.js?v=12';
 import { CharSelectStage } from './engine/CharSelectStage.js?v=17';
 

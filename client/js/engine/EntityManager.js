@@ -280,6 +280,7 @@ export class EntityManager {
     }
 
     async _rebuildPlayerEquipment(ent, p) {
+        const revision = ent.eqSig;
         // Clear previous armor meshes & weapon attachments
         for (const m of ent.armorMeshes) {
             ent.rigGroup.remove(m);
@@ -291,6 +292,7 @@ export class EntityManager {
         }
         ent.attachedObjs = [];
         ent.grip = null;
+        ent.weaponMount = null;
 
         const cls = this.gameDb.classes[String(p.classId)] || { body: 1 };
         const bodyIdx = String(cls.body || 1).padStart(2, '0');
@@ -312,6 +314,7 @@ export class EntityManager {
             const glow = equipped ? makeGlowEmissive(equipped.level || 0) : {};
             try {
                 const bmd = slot === 'face' ? await wizardFace() : await fetchBMD(url, { bindPoseOnly: true });
+                if (revision !== ent.eqSig) return;
                 const meshes = createSkinnedMeshesForSkeleton(
                     bmd, ent.skeleton, ent.boneOffset,
                     'assets/textures/player', this.playerManifest, glow,
@@ -347,7 +350,14 @@ export class EntityManager {
                 holder.position.set(pos[0], pos[1], pos[2]);
                 holder.scale.setScalar(scale);
                 bone.add(holder);
-                if (staff && slot === 'weapon') ent.grip = skullStaffPose(holder, ent.lHandBone);
+                if (revision !== ent.eqSig) {
+                    bone.remove(holder);
+                    return;
+                }
+                if (slot === 'weapon') {
+                    ent.weaponMount = { holder, handRotation: rot, stowed: null, section: idef.section };
+                    if (staff) ent.grip = skullStaffPose(holder, ent.lHandBone);
+                }
                 ent.attachedObjs.push(holder);
             } catch {}
         };
@@ -359,6 +369,24 @@ export class EntityManager {
             await attachItem('shield', ent.lHandBone, 1.0, [0, Math.PI / 2, 0], [0, 0, 0]);
         }
         await attachItem('wing', ent.backBone, 1.05, [0, 0, 0], [0, 12, -18]);
+    }
+
+    _positionWeapon(ent, safe) {
+        const mount = ent.weaponMount;
+        if (!mount || mount.stowed === safe) return;
+        mount.stowed = safe;
+        const { holder, section, handRotation } = mount;
+        if (safe) {
+            // Spine1 local X points up, Y forward. Carry blades point down.
+            ent.backBone.add(holder);
+            const shaft = section === 5 || section === 3 || section === 4;
+            holder.rotation.set(0, 0.65, shaft ? Math.PI / 2 : -Math.PI / 2);
+            holder.position.set(shaft ? -8 : 28, -23, shaft ? 5 : -21);
+        } else {
+            ent.rHandBone.add(holder);
+            holder.position.set(0, 0, 0);
+            holder.rotation.set(...handRotation);
+        }
     }
 
     _playPlayerAction(ent, actionId) {
@@ -685,11 +713,12 @@ export class EntityManager {
 
             const isFem = ent.data.classId === 2 || ent.data.classId === 5;
             const inSafe = this.terrain.isSafeZone(ent.curX, ent.curY);
+            this._positionWeapon(ent, inSafe);
             const hasWeapon = !!(ent.data.equipment && ent.data.equipment.weapon);
             const hasWings = !!(ent.data.equipment && ent.data.equipment.wing);
             if (ent.strike?.isRunning() && ent.state !== 'walk') {
                 ent.mixer.update(dt);
-                ent.grip?.(false);
+                if (!inSafe) ent.grip?.(false);
                 continue;
             }
             ent.strike = null;
@@ -703,14 +732,14 @@ export class EntityManager {
                     this._playPlayerAction(ent, walkId);
                 }
             } else {
-                if (ent.grip) this._playPlayerAction(ent, 13);
-                else if (inSafe) this._playPlayerAction(ent, isFem ? 2 : 1);
+                if (inSafe) this._playPlayerAction(ent, isFem ? 2 : 1);
+                else if (ent.grip) this._playPlayerAction(ent, 13);
                 else if (ent.data.classId === 0 || ent.data.classId === 5) this._playPlayerAction(ent, 10);
                 else this._playPlayerAction(ent, hasWeapon ? 4 : (isFem ? 2 : 1));
             }
 
             ent.mixer.update(dt);
-            ent.grip?.(ent.currentActionId === 13);
+            if (!inSafe) ent.grip?.(ent.currentActionId === 13);
         }
 
         // Monsters interpolation + animation
