@@ -99,7 +99,7 @@ server {
 }
 EOF
 
-rm -f /etc/nginx/sites-enabled/*
+rm -f /etc/nginx/sites-enabled/default
 ln -sf /etc/nginx/sites-available/muweb /etc/nginx/sites-enabled/muweb
 nginx -t
 systemctl enable nginx

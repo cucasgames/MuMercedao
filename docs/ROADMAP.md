@@ -1,5 +1,7 @@
 # 🗺️ Roadmap & Progresso — MuMercedao 3D
 
+> Atualização de 17/12/2026 — Domínio DuckDNS com HTTPS e rota WebSocket segura configurados. Backups automáticos do SQLite e suporte mobile continuam no planejamento.
+
 > Atualização de 17/12/2026 — Etapa 1 publicada. Etapa 2 iniciada em feat/world94. Próximos passos — validar o alinhamento do herói, integrar a cena e a lista de oito slots e testar a volta da criação.
 
 > 17/12/2026 — Para a seleção, usar World94 com um herói central. As referências antigas a World74 e World75 estão obsoletas. Login em World95 validado localmente.

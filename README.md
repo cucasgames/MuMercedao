@@ -3,7 +3,7 @@
 Versão **3D Web Multiplayer + Idle (MU Helper)** inspirada no **MU Online (Season 22 / IGCN)**, rodando direto no navegador com **Three.js + WebGL** e servidor autoritativo **Python (FastAPI + WebSocket + SQLite)**.
 
 > **Versão atual:** `0.2.0-dev`  
-> **Servidor de produção (VPS São Paulo):** `http://143.95.5.203`  
+> **Servidor de produção (VPS São Paulo):** [mumercedes.duckdns.org](https://mumercedes.duckdns.org/)  
 > **Para agentes de IA:** comece lendo [AGENTS.md](AGENTS.md) e [docs/HANDOFF.md](docs/HANDOFF.md).
 
 ---
