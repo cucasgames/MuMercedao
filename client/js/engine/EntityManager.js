@@ -6,14 +6,15 @@ import {
     createSkinnedMeshesForSkeleton,
     bakeStaticBMD,
 } from './BMDLoader.js?v=15';
-import { weaponRotation } from './WeaponMount.js?v=1';
+import { weaponRotation } from './WeaponMount.js?v=2';
+import { wizardFace, skullStaffPose } from './WizardGear.js?v=1';
 
 // Visually + pelvisZ verified Season 22 player.bmd action indices:
 // 1=StopMale, 2=StopFemale, 4=StopSword, 10=StopWand,
 // 50=Walk/RunMale (ground pelvisZ 97-105), 51=Walk/RunFemale, 52=RunSword (ground),
 // 79=FlyWithWings (pelvisZ 111-118, used ONLY when Wings are equipped!),
 // 113=SwordSlash1, 117=SwordSlash2, 155=WizardSpellCast, 163=StaffCast
-const PLAYER_ACTION_IDS = [1, 2, 4, 10, 50, 51, 52, 79, 113, 117, 155, 163];
+const PLAYER_ACTION_IDS = [1, 2, 4, 10, 13, 50, 51, 52, 79, 113, 117, 155, 163];
 
 function findBoneByKeyword(bones, keywords, fallbackIdx = 0) {
     for (const kw of keywords) {
@@ -289,11 +290,14 @@ export class EntityManager {
             o.parent?.remove(o);
         }
         ent.attachedObjs = [];
+        ent.grip = null;
 
         const cls = this.gameDb.classes[String(p.classId)] || { body: 1 };
         const bodyIdx = String(cls.body || 1).padStart(2, '0');
         const eq = p.equipment || {};
+        const staff = bodyIdx === '01' && eq.weapon?.key === '5:0';
         const armorSlots = [
+            ...(bodyIdx === '01' && eq.helm?.key === '7:2' ? [['face', null]] : []),
             ['helm', `assets/models/player/helmclass${bodyIdx}.bmd`],
             ['armor', `assets/models/player/armorclass${bodyIdx}.bmd`],
             ['pants', `assets/models/player/pantclass${bodyIdx}.bmd`],
@@ -307,7 +311,7 @@ export class EntityManager {
             const url = (idef && idef.model) ? idef.model : fallbackUrl;
             const glow = equipped ? makeGlowEmissive(equipped.level || 0) : {};
             try {
-                const bmd = await fetchBMD(url, { bindPoseOnly: true });
+                const bmd = slot === 'face' ? await wizardFace() : await fetchBMD(url, { bindPoseOnly: true });
                 const meshes = createSkinnedMeshesForSkeleton(
                     bmd, ent.skeleton, ent.boneOffset,
                     'assets/textures/player', this.playerManifest, glow,
@@ -343,12 +347,17 @@ export class EntityManager {
                 holder.position.set(pos[0], pos[1], pos[2]);
                 holder.scale.setScalar(scale);
                 bone.add(holder);
+                if (staff && slot === 'weapon') ent.grip = skullStaffPose(holder, ent.lHandBone);
                 ent.attachedObjs.push(holder);
             } catch {}
         };
 
         await attachItem('weapon', ent.rHandBone, 1.0, weaponRotation(this.gameDb.items[eq.weapon?.key]), [0, 0, 0]);
-        await attachItem('shield', ent.lHandBone, 1.0, [0, Math.PI / 2, 0], [0, 0, 0]);
+        if (staff && !eq.wing) {
+            await attachItem('shield', ent.backBone, 1.0, [0, 0, -Math.PI / 2], [0, -9, -11]);
+        } else {
+            await attachItem('shield', ent.lHandBone, 1.0, [0, Math.PI / 2, 0], [0, 0, 0]);
+        }
         await attachItem('wing', ent.backBone, 1.05, [0, 0, 0], [0, 12, -18]);
     }
 
@@ -680,6 +689,7 @@ export class EntityManager {
             const hasWings = !!(ent.data.equipment && ent.data.equipment.wing);
             if (ent.strike?.isRunning() && ent.state !== 'walk') {
                 ent.mixer.update(dt);
+                ent.grip?.(false);
                 continue;
             }
             ent.strike = null;
@@ -693,12 +703,14 @@ export class EntityManager {
                     this._playPlayerAction(ent, walkId);
                 }
             } else {
-                if (inSafe) this._playPlayerAction(ent, isFem ? 2 : 1);
+                if (ent.grip) this._playPlayerAction(ent, 13);
+                else if (inSafe) this._playPlayerAction(ent, isFem ? 2 : 1);
                 else if (ent.data.classId === 0 || ent.data.classId === 5) this._playPlayerAction(ent, 10);
                 else this._playPlayerAction(ent, hasWeapon ? 4 : (isFem ? 2 : 1));
             }
 
             ent.mixer.update(dt);
+            ent.grip?.(ent.currentActionId === 13);
         }
 
         // Monsters interpolation + animation

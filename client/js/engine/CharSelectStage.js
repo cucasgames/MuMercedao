@@ -5,14 +5,15 @@ import {
     createSkinnedMeshesForSkeleton,
     bakeStaticBMD,
 } from './BMDLoader.js?v=15';
-import { weaponRotation } from './WeaponMount.js?v=1';
+import { weaponRotation } from './WeaponMount.js?v=2';
+import { wizardFace, skullStaffPose } from './WizardGear.js?v=1';
 
 import { loadCharacterWorld } from './CharacterWorld.js?v=3';
 
 const STAGE_ORIGIN = new THREE.Vector3(0, -4000, 0);
 const HERO_SLOT = { x: 0, z: -55, rotY: 0 };
 
-const SELECT_ACTIONS = [1, 2, 4, 10, 113, 155];
+const SELECT_ACTIONS = [1, 2, 4, 10, 13, 113, 155];
 
 function findBone(bones, keywords, fallback = 0) {
     for (const kw of keywords) {
@@ -330,7 +331,9 @@ export class CharSelectStage {
         const bodyIdx = String(cls.body || 1).padStart(2, '0');
         const eq = ch.equipment || {};
 
+        const staff = bodyIdx === '01' && eq.weapon?.key === '5:0';
         const armorSlots = [
+            ...(bodyIdx === '01' && eq.helm?.key === '7:2' ? [['face', null]] : []),
             ['helm', `assets/models/player/helmclass${bodyIdx}.bmd`],
             ['armor', `assets/models/player/armorclass${bodyIdx}.bmd`],
             ['pants', `assets/models/player/pantclass${bodyIdx}.bmd`],
@@ -343,7 +346,7 @@ export class CharSelectStage {
             const url = (idef && idef.model) ? idef.model : fallback;
             const glow = equipped ? makeGlow(equipped.level || 0) : {};
             try {
-                const bmd = await fetchBMD(url, { bindPoseOnly: true });
+                const bmd = sname === 'face' ? await wizardFace() : await fetchBMD(url, { bindPoseOnly: true });
                 const meshes = createSkinnedMeshesForSkeleton(
                     bmd, skeleton, boneOffset,
                     'assets/textures/player', this.entities.playerManifest, glow,
@@ -356,6 +359,7 @@ export class CharSelectStage {
         const lHand = findBone(bmdBones, ['l hand', 'hand_l', 'l_hand'], 37);
         const back = findBone(bmdBones, ['spine1', 'spine', 'chest'], 18);
 
+        let grip = null;
         const attach = async (sname, bone, rot, pos) => {
             const equipped = eq[sname];
             if (!equipped || !bone) return;
@@ -377,11 +381,16 @@ export class CharSelectStage {
                 g.rotation.set(...rot);
                 g.position.set(...pos);
                 bone.add(g);
+                if (staff && sname === 'weapon') grip = skullStaffPose(g, lHand);
             } catch {}
         };
 
         await attach('weapon', rHand, weaponRotation(this.gameDb.items[eq.weapon?.key]), [0, 0, 0]);
-        await attach('shield', lHand, [0, Math.PI / 2, 0], [0, 0, 0]);
+        if (staff && !eq.wing) {
+            await attach('shield', back, [0, 0, -Math.PI / 2], [0, -9, -11]);
+        } else {
+            await attach('shield', lHand, [0, Math.PI / 2, 0], [0, 0, 0]);
+        }
         await attach('wing', back, [0, 0, 0], [0, 12, -18]);
 
         // Shadow & click collider
@@ -401,7 +410,7 @@ export class CharSelectStage {
         root.add(col);
 
         const isFem = ch.classId === 2 || ch.classId === 5;
-        const idleId = (ch.classId === 0 || ch.classId === 5) ? 10 : (eq.weapon ? 4 : (isFem ? 2 : 1));
+        const idleId = staff ? 13 : (ch.classId === 0 || ch.classId === 5) ? 10 : (eq.weapon ? 4 : (isFem ? 2 : 1));
         const idleAct = actions.get(idleId) || actions.get(1);
         if (idleAct) idleAct.play();
 
@@ -423,7 +432,7 @@ export class CharSelectStage {
         }
 
         return {
-            char: ch, root, holder, col, mixer, actions, idleId, currentAct: idleId,
+            char: ch, root, holder, col, mixer, actions, idleId, grip, currentAct: idleId,
             labelEl, baseRotY: slot.rotY, flourishUntil: 0,
         };
     }
@@ -529,7 +538,10 @@ export class CharSelectStage {
                 e.flourishUntil = 0;
                 this._switchAction(e, e.idleId);
             }
-            if (e.root.visible) e.mixer.update(dt);
+            if (e.root.visible) {
+                e.mixer.update(dt);
+                e.grip?.(e.currentAct === 13);
+            }
             if (e.labelEl && !this.previewMode) {
                 tmp.copy(STAGE_ORIGIN).add(e.root.position);
                 tmp.y += 235;
@@ -548,6 +560,7 @@ export class CharSelectStage {
         if (this.previewEntry && this.previewMode) {
             this.previewEntry.holder.rotation.y += dt * 0.55;
             this.previewEntry.mixer.update(dt);
+            this.previewEntry.grip?.(this.previewEntry.currentAct === 13);
         }
     }
 
