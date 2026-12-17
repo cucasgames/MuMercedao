@@ -74,17 +74,11 @@ export class CharSelectStage {
     }
 
     _buildSanctuaryBase() {
-        // Textured Lorencia cobblestone circular sanctuary platform
-        const texLoader = new THREE.TextureLoader();
-        const cobble = texLoader.load('assets/maps/world1/tiles/tile_3.jpg');
-        cobble.wrapS = THREE.RepeatWrapping;
-        cobble.wrapT = THREE.RepeatWrapping;
-        cobble.repeat.set(10, 10);
-        cobble.colorSpace = THREE.SRGBColorSpace;
-
+        // O piso da cena alternativa só recebe textura se World94 falhar.
+        this.sanctuaryFloorMaterial = new THREE.MeshLambertMaterial({ color: 0x9c9282 });
         const floor = new THREE.Mesh(
             new THREE.CylinderGeometry(720, 760, 40, 48),
-            new THREE.MeshLambertMaterial({ map: cobble, color: 0x9c9282 }),
+            this.sanctuaryFloorMaterial,
         );
         floor.position.y = -20;
         this.root.add(floor);
@@ -155,6 +149,12 @@ export class CharSelectStage {
     async _loadSanctuaryProps() {
         if (this.propsLoaded) return;
         this.propsLoaded = true;
+        const cobble = new THREE.TextureLoader().load('assets/maps/world1/tiles/tile_3.jpg');
+        cobble.wrapS = cobble.wrapT = THREE.RepeatWrapping;
+        cobble.repeat.set(10, 10);
+        cobble.colorSpace = THREE.SRGBColorSpace;
+        this.sanctuaryFloorMaterial.map = cobble;
+        this.sanctuaryFloorMaterial.needsUpdate = true;
         try {
             const objManifest = this.entities.terrain?.data?.objectTextures || {};
             const placeProp = async (bmdFile, x, y, z, rotY, scale) => {

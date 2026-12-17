@@ -2,7 +2,7 @@ import * as THREE from '../vendor/three.module.js';
 import { LorenciaTerrain, TERRAIN_SIZE } from './engine/TerrainBuilder.js?v=15';
 import { EntityManager } from './engine/EntityManager.js?v=14';
 import { AudioManager } from './engine/AudioManager.js?v=12';
-import { CharSelectStage } from './engine/CharSelectStage.js?v=13';
+import { CharSelectStage } from './engine/CharSelectStage.js?v=14';
 
 const PLAY_CAMERA_YAW = Math.PI / 4;
 const PLAY_CAMERA_PITCH = THREE.MathUtils.degToRad(48.5);
