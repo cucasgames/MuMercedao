@@ -1,5 +1,7 @@
 # 🗺️ Roadmap & Progresso — MuMercedao 3D
 
+> Validar encaixes de armas nas costas com asas, arcos e armas longas.
+
 > Concluídos o acesso às três lojas e o teste das 107 ofertas. Restam confirmar preços, opções, efeitos dos novos pergaminhos, ícones ausentes e outras combinações de elmo e cajado.
 
 > Validado o ataque básico do Dark Knight com Dragon contra Bull Fighter na VPS. Próximos testes incluem ataques por classe, habilidades com outras armas e morte. Manter os cálculos no servidor.

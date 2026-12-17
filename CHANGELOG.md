@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Arma nas costas em zona segura e na mão ao sair, usando o atributo de terreno de Lorencia.
+
 - Lojas com alcance validado, ofertas dos XMLs e preço de revenda da pilha.
 - Pad Helm mantém o rosto do mago. Skull Staff na pose de descanso 13 com duas mãos e escudo nas costas sem asas. TwoHand continua 0 no XML.
 

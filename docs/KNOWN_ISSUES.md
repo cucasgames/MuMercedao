@@ -1,5 +1,7 @@
 # Bugs Conhecidos & Soluções — Mu Mercedes
 
+> A posição da arma guardada usa ajustes visuais por categoria. A combinação com asas e armas grandes ainda pode apresentar sobreposição.
+
 > O alcance de três casas acomoda o balcão da Lumen e é uma escolha do web. Preços permanecem estimados. Oito ofertas sem ícone. Skill e durabilidade das ofertas ficam registradas, sem novas mecânicas. Pad Helm e pose do Skull Staff ajustados especificamente para Dark Wizard, ainda sem validação com asas.
 
 > 594abbf corrige o golpe interrompido do jogador e a caminhada usada como ataque dos monstros. A primeira animação pode faltar se o evento chegar antes do carregamento do modelo. A orientação foi conferida na Short Sword. Faltam as demais espadas e armas de duas mãos. O navegador pediu /favicon.ico duas vezes e recebeu 404.

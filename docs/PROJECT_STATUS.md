@@ -1,5 +1,7 @@
 # Status do Projeto — Mu Mercedes
 
+> Arma presa à coluna dentro da zona segura e à mão fora dela. Testados Skull Staff com Small Shield e Short Sword. Seleção mantém a pose com arma.
+
 > VPS isolada validada com os 12 testes de servidor, abertura das três lojas e compra e venda na Lumen pelo navegador. Pad Helm e Skull Staff testados com Small Shield na seleção e em Lorencia.
 
 > Espadas da seção 0 recebem correção local na seleção e em Lorencia. O evento combat_fx dispara uma reprodução por golpe. O servidor informa o atacante e o intervalo. O teste de animação com os dez tipos de monstro do catálogo confirmou caminhada, movimento dos ossos durante o ataque e retorno à espera.
