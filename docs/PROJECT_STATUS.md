@@ -1,5 +1,7 @@
 # Status do Projeto — Mu Mercedes
 
+> Atualização de 17/12/2026 — A seleção World94, as correções de Lorencia e o HUD com sprites S22 estão publicados em 7a1d6d1. E/R aparecem sem item atribuído. AG e SD aguardam dados e mecânicas no servidor.
+
 > Atualização de 17/12/2026 — HUD de Lorencia integrado na branch feat/world94 com sprites de vida, mana e atalhos, além de EXP e cinco slots de habilidades. Validado na VPS de teste. Publicação pendente. As barras de AG e SD aguardam suporte do servidor.
 
 > Atualização de 17/12/2026 — Validados na VPS de teste o novo ângulo de Lorencia, a correção dos rótulos duplicados, a transparência do canteiro e das luzes do bar, o ajuste para janelas estreitas e as referências de modelos de NPC. A câmera passou a iniciar em 45 graus de azimute e 48,5 graus de inclinação para baixo.

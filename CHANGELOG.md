@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [deploy/world94-hud-7a1d6d1] — 2026-12-17
+
+- Publicadas seleção World94 com oito slots, correções de Lorencia e primeira versão do HUD com sprites S22.
+
 - Integrados sprites do HUD Season 22 aos medidores de HP/MP, itens rápidos e cinco posições de habilidade. Ajustada a barra para janelas estreitas.
 
 - Ajustados o enquadramento inicial de Lorencia, os rótulos de NPCs, os materiais de luz e vegetação e a interface em janelas estreitas. O modelo oficial Smith01 substitui a composição incompleta de Hanzo.

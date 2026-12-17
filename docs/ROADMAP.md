@@ -1,5 +1,7 @@
 # 🗺️ Roadmap & Progresso — MuMercedao 3D
 
+> Atualização de 17/12/2026 — Seleção World94 com oito slots, correções de Lorencia e primeira versão do HUD em produção. Próximos ajustes do HUD incluem atribuição de E/R e implementação de AG/SD.
+
 > Atualização de 17/12/2026 — Primeira versão do HUD com sprites S22 validada na VPS de teste. Próximos itens do HUD incluem atribuição de E/R e barras de AG/SD quando os respectivos dados e mecânicas existirem no backend.
 
 > Atualização de 17/12/2026 — Os ajustes de câmera, rótulos, transparência e interface em Lorencia passaram pelo teste na VPS. O HUD é a próxima etapa.
