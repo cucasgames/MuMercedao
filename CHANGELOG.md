@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Ficha e inventário com moldura GFx S22, atributos do servidor e grade de oito colunas.
+
 ## [deploy/lorencia-9a0025f] — 2026-12-17
 
 - Arma nas costas em zona segura e na mão ao sair, usando o atributo de terreno de Lorencia.

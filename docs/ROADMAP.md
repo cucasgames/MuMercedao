@@ -1,5 +1,7 @@
 # 🗺️ Roadmap & Progresso — MuMercedao 3D
 
+> MU Helper para etapa futura conforme print do proprietário. Prever caça, coleta e outras configurações, alcance de 1 a 8, posição de origem, poções, grupo, skills de ataque e buffs, salvar e restaurar. Quests adiadas.
+
 > Versão 9a0025f publicada. Próxima rodada de validação em jogo inclui combinações com asas e outras armas.
 
 > Validar encaixes de armas nas costas com asas, arcos e armas longas.

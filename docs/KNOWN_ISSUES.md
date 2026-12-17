@@ -1,5 +1,7 @@
 # Bugs Conhecidos & Soluções — Mu Mercedes
 
+> A grade organiza visualmente os itens com w/h e expande em linhas adicionais. O limite do servidor permanece em 48 entradas. Ainda não há posições persistentes, arrastar itens ou painel expandido de efeitos. Ícones seguem o catálogo existente.
+
 > Após a publicação 9a0025f, clientes com aba antiga precisam recarregar o jogo para usar o novo protocolo de lojas.
 
 > A posição da arma guardada usa ajustes visuais por categoria. A combinação com asas e armas grandes ainda pode apresentar sobreposição.

@@ -1,5 +1,7 @@
 # Status do Projeto — Mu Mercedes
 
+> Ficha à esquerda e mochila à direita com atalhos preservados. Oito espaços de equipamento e grade de oito colunas com dimensões dos itens. Testes em instância isolada da VPS com personagem temporário.
+
 > Publicados em 9a0025f o HUD, AG/SD, câmera e iluminação, animações, lojas, rosto do mago e troca automática das armas em zona segura.
 
 > Arma presa à coluna dentro da zona segura e à mão fora dela. Testados Skull Staff com Small Shield e Short Sword. Seleção mantém a pose com arma.
