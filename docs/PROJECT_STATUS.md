@@ -1,5 +1,7 @@
 # Status do Projeto — Mu Mercedes
 
+> 17/12/2026 — Verificados localmente o enquadramento do navio, a popa, o rodapé e a volta por Cancel. A VPS recebeu parte da Etapa 1 antes da transferência.
+
 > **Última atualização:** 2026-12-17  
 > **Versão:** `0.2.0-dev`  
 > **Compromisso de precisão:** este documento separa estritamente o que **já existe no código** do que está **em andamento** ou **apenas planejado**.

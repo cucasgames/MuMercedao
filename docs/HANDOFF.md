@@ -1,5 +1,7 @@
 # Handoff — Ponto Exato de Continuidade (Mu Mercedes)
 
+> 17/12/2026 — Base 1d553f0. Login validado localmente. Backup da VPS em /opt/mu-releases/navio-1d553f0/before.tar.gz com before.sha256. Próxima etapa local — World94 com cinco slots.
+
 > **Data do handoff:** 2026-12-17  
 > **Motivo da pausa:** limite de cota da sessão atual; proprietário solicitou congelar novas features e preparar transferência completa via GitHub.
 

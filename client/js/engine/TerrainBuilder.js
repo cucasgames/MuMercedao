@@ -1,5 +1,5 @@
 import * as THREE from '../../vendor/three.module.js';
-import { fetchBMD, bakeStaticBMD } from './BMDLoader.js?v=13';
+import { fetchBMD, bakeStaticBMD } from './BMDLoader.js?v=14';
 
 export const TERRAIN_SIZE = 256;
 export const TERRAIN_SCALE = 100;

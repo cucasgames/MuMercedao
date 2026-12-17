@@ -1,5 +1,7 @@
 # Changelog — Mu Mercedes
 
+> 17/12/2026 — [Unreleased] — Renovadas as URLs dos módulos de login após publicação parcial para evitar cache antigo.
+
 Todas as alterações notáveis do projeto são documentadas neste arquivo.
 
 ## [0.2.0] — 2026-12-17 (Em desenvolvimento / Handoff)

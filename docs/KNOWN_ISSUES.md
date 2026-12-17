@@ -1,5 +1,7 @@
 # Bugs Conhecidos & Soluções — Mu Mercedes
 
+> 17/12/2026 — A seleção de canal altera o nome no login. O servidor ainda mantém um mundo único com taxas globais.
+
 ## 1. Bugs Ativos (Ainda em Aberto)
 
 ### 1.1 `GET /assets/models/npc/manlower01.bmd` → HTTP 404

@@ -1,5 +1,7 @@
 # 🗺️ Roadmap & Progresso — MuMercedao 3D
 
+> 17/12/2026 — Para a seleção, usar World94 com um herói central. As referências antigas a World74 e World75 estão obsoletas. Login em World95 validado localmente.
+
 Registro vivo de tudo que **já foi concluído** e tudo que está **agendado para as próximas fases**.
 
 ---
