@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mu Mercedes — Season 22 Web 3D</title>
-    <link rel="stylesheet" href="css/style.css?v=14">
+    <link rel="stylesheet" href="css/style.css?v=15">
 </head>
 <body>
     <!-- 3D Viewport -->
@@ -279,10 +279,10 @@
             </div>
         </div>
 
-        <!-- Bottom Classic MU HUD Bar -->
+        <!-- HUD de vida, mana e ações -->
         <div id="bottom-bar">
             <div class="globe-wrap">
-                <div class="globe globe-hp">
+                <div id="hp-meter" class="globe globe-hp" role="meter" aria-label="Vida" aria-valuemin="0" aria-valuenow="100" aria-valuemax="100">
                     <div id="hp-fill" class="globe-liquid"></div>
                     <div id="hp-text" class="globe-text">100/100</div>
                 </div>
@@ -291,18 +291,20 @@
 
             <div class="center-console">
                 <div class="console-row">
-                    <div class="quick-pots">
-                        <button id="btn-pot-hp" class="slot-btn pot-hp" title="Usar Poção de Vida (Q)">
-                            <span>Q</span>
+                    <div class="quick-pots" role="group" aria-label="Itens rápidos">
+                        <button id="btn-pot-hp" class="slot-btn pot-hp" title="Usar Poção de Vida (Q)" aria-label="Usar poção de vida (Q)">
+                            <img id="pot-hp-icon" alt="">
                             <small id="pot-hp-count">0</small>
                         </button>
-                        <button id="btn-pot-mp" class="slot-btn pot-mp" title="Usar Poção de Mana (W)">
-                            <span>W</span>
+                        <button id="btn-pot-mp" class="slot-btn pot-mp" title="Usar Poção de Mana (W)" aria-label="Usar poção de mana (W)">
+                            <img id="pot-mp-icon" alt="">
                             <small id="pot-mp-count">0</small>
                         </button>
+                        <span class="slot-btn pot-empty pot-e" role="img" aria-label="E sem item atribuído" title="E · Sem item atribuído"></span>
+                        <span class="slot-btn pot-empty pot-r" role="img" aria-label="R sem item atribuído" title="R · Sem item atribuído"></span>
                     </div>
 
-                    <div id="skill-bar" class="skill-bar"></div>
+                    <div id="skill-bar" class="skill-bar" role="group" aria-label="Atalhos de habilidades"></div>
 
                     <div class="menu-btns">
                         <button id="btn-open-stats" class="hud-btn" title="Status do Personagem (C)">
@@ -313,14 +315,14 @@
                     </div>
                 </div>
 
-                <div class="exp-bar-wrap">
+                <div id="exp-meter" class="exp-bar-wrap" role="progressbar" aria-label="Experiência do nível" aria-valuemin="0" aria-valuenow="0" aria-valuemax="100">
                     <div id="exp-fill" class="exp-fill"></div>
                     <span id="exp-text">Lv.1 · EXP 0%</span>
                 </div>
             </div>
 
             <div class="globe-wrap">
-                <div class="globe globe-mp">
+                <div id="mp-meter" class="globe globe-mp" role="meter" aria-label="Mana" aria-valuemin="0" aria-valuenow="60" aria-valuemax="60">
                     <div id="mp-fill" class="globe-liquid"></div>
                     <div id="mp-text" class="globe-text">60/60</div>
                 </div>
@@ -329,6 +331,6 @@
         </div>
     </div>
 
-    <script type="module" src="js/main.js?v=19"></script>
+    <script type="module" src="js/main.js?v=20"></script>
 </body>
 </html>

@@ -9,6 +9,12 @@ const PLAY_CAMERA_PITCH = THREE.MathUtils.degToRad(48.5);
 const PLAY_CAMERA_RADIUS = Math.hypot(1280, 1040 - 85);
 const PLAY_CAMERA_FOCUS_HEIGHT = 85;
 
+const POTION_KEYS = {
+    hp: ['14:3', '14:2', '14:1', '14:0'],
+    mp: ['14:6', '14:5', '14:4'],
+};
+const HUD_SKILL_SLOTS = 5;
+
 const $ = (id) => document.getElementById(id);
 
 class MuWebClient {
@@ -577,7 +583,7 @@ class MuWebClient {
             else if (k === 'w') this.drinkPotion('mp');
             else if (k === 'tab') { e.preventDefault(); $('minimap-panel').classList.toggle('hidden'); }
             else if (k === 'enter') { e.preventDefault(); $('chat-input').focus(); }
-            else if (k >= '1' && k <= '5') {
+            else if (k >= '1' && k <= String(HUD_SKILL_SLOTS)) {
                 const idx = parseInt(k, 10) - 1;
                 const sid = this.selfChar.skills?.[idx];
                 if (sid !== undefined) this.selectSkill(sid);
@@ -820,11 +826,18 @@ class MuWebClient {
         const mpPct = Math.max(0, Math.min(100, (c.mp / Math.max(1, c.maxMp)) * 100));
         const expPct = Math.max(0, Math.min(100, (c.exp / Math.max(1, c.expNext || 100)) * 100));
 
-        $('hp-fill').style.height = `${hpPct}%`;
-        $('hp-text').textContent = `${c.hp}/${c.maxHp}`;
-        $('mp-fill').style.height = `${mpPct}%`;
-        $('mp-text').textContent = `${c.mp}/${c.maxMp}`;
+        for (const [kind, value, max, percent] of [
+            ['hp', c.hp, c.maxHp, hpPct],
+            ['mp', c.mp, c.maxMp, mpPct],
+        ]) {
+            $(`${kind}-fill`).style.setProperty('--vital-fill', `${percent}%`);
+            $(`${kind}-text`).textContent = `${value}/${max}`;
+            const meter = $(`${kind}-meter`);
+            meter.setAttribute('aria-valuemax', max);
+            meter.setAttribute('aria-valuenow', value);
+        }
         $('exp-fill').style.width = `${expPct}%`;
+        $('exp-meter').setAttribute('aria-valuenow', expPct.toFixed(1));
         $('exp-text').textContent = `Lv.${c.level} (${c.resets}R) · EXP ${expPct.toFixed(1)}%`;
 
         const tx = Math.round(c.x), ty = Math.round(c.y);
@@ -857,27 +870,54 @@ class MuWebClient {
     renderSkillBar() {
         const c = this.selfChar;
         if (!c) return;
-        // Count potions
-        let hpPots = 0, mpPots = 0;
-        for (const it of c.inventory || []) {
-            if (['14:0', '14:1', '14:2', '14:3'].includes(it.key)) hpPots += it.qty || 1;
-            if (['14:4', '14:5', '14:6'].includes(it.key)) mpPots += it.qty || 1;
+        for (const [kind, keys] of Object.entries(POTION_KEYS)) {
+            const items = (c.inventory || []).filter(item => keys.includes(item.key));
+            const count = items.reduce((sum, item) => sum + (item.qty || 1), 0);
+            $(`pot-${kind}-count`).textContent = count;
+            const nextKey = keys.find(key => items.some(item => item.key === key));
+            const icon = $(`pot-${kind}-icon`);
+            const iconUrl = nextKey ? `assets/icons/${nextKey.replace(':', '/')}.gif` : '';
+            icon.classList.toggle('hidden', !iconUrl);
+            if (iconUrl && icon.getAttribute('src') !== iconUrl) icon.src = iconUrl;
+            $(`btn-pot-${kind}`).disabled = !count;
         }
-        $('pot-hp-count').textContent = hpPots;
-        $('pot-mp-count').textContent = mpPots;
 
         const bar = $('skill-bar');
-        bar.innerHTML = '';
-        (c.skills || []).forEach((sid, i) => {
-            const sk = this.gameDb.skills[String(sid)];
-            if (!sk) return;
-            const btn = document.createElement('button');
-            btn.className = `skill-btn ${c.activeSkillId === sid ? 'active' : ''}`;
-            btn.innerHTML = `<span class="sk-key">${i + 1}</span><span>${sk.name}</span>`;
-            btn.title = `${sk.name} (MP: ${sk.mp})`;
-            btn.addEventListener('click', () => this.selectSkill(sid));
-            bar.appendChild(btn);
-        });
+        // Preserva o foco e evita reconstruir a barra em snapshots sem mudanças.
+        const visibleSkills = (c.skills || []).slice(0, HUD_SKILL_SLOTS);
+        const signature = JSON.stringify([visibleSkills, c.activeSkillId]);
+        if (bar.dataset.skills === signature) return;
+        const focusedSlot = Array.from(bar.children).indexOf(document.activeElement);
+        bar.replaceChildren();
+        for (let index = 0; index < HUD_SKILL_SLOTS; index++) {
+            const sid = visibleSkills[index];
+            const skill = this.gameDb.skills[String(sid)];
+            const key = document.createElement('span');
+            key.className = 'sk-key';
+            key.textContent = index + 1;
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'skill-btn';
+            button.disabled = !skill;
+            button.append(key);
+            if (skill) {
+                const name = document.createElement('span');
+                name.className = 'sk-name';
+                name.textContent = skill.name;
+                button.append(name);
+                const active = c.activeSkillId === sid;
+                button.classList.toggle('active', active);
+                button.setAttribute('aria-pressed', String(active));
+                button.title = `${index + 1} · ${skill.name} (MP: ${skill.mp})`;
+                button.addEventListener('click', () => this.selectSkill(sid));
+            } else {
+                button.title = `${index + 1} · Slot de habilidade vazio`;
+                button.setAttribute('aria-label', button.title);
+            }
+            bar.appendChild(button);
+        }
+        bar.dataset.skills = signature;
+        if (focusedSlot >= 0) bar.children[focusedSlot]?.focus({ preventScroll: true });
     }
 
     selectSkill(sid) {
@@ -889,7 +929,7 @@ class MuWebClient {
 
     drinkPotion(kind) {
         if (!this.selfChar) return;
-        const keys = kind === 'hp' ? ['14:3', '14:2', '14:1', '14:0'] : ['14:6', '14:5', '14:4'];
+        const keys = POTION_KEYS[kind];
         for (const k of keys) {
             const found = (this.selfChar.inventory || []).find(it => it.key === k);
             if (found) {

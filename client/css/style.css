@@ -549,66 +549,103 @@ input { user-select: text; }
 #chat-input:focus { outline: none; }
 #chat-form button { flex-shrink: 0; background: #382b12; color: var(--gold-bright); border: none; padding: 0 12px; cursor: pointer; font-size: 12px; font-weight: 700; }
 
-/* Bottom MU Bar */
+/* HUD com sprites do cliente Season 22 */
 #bottom-bar {
-    position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%);
-    display: flex; align-items: flex-end; gap: 14px;
-    padding: 8px 18px 10px; background: linear-gradient(180deg, rgba(22, 19, 16, 0.94), rgba(9, 10, 14, 0.97));
-    border: 1px solid rgba(224, 180, 88, 0.65); border-radius: 14px;
-    box-shadow: 0 12px 40px rgba(0,0,0,0.85);
+    --bar-slot: clamp(31px, 5.7vw, 42px);
+    --bar-vital: clamp(48px, 9vw, 84px);
+    position: fixed; bottom: 8px; left: 50%; transform: translateX(-50%);
+    width: max-content; max-width: calc(100vw - 12px);
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center; gap: clamp(5px, 1vw, 13px);
+    padding: 9px clamp(6px, 1.5vw, 18px);
+    background: #15151a url('../assets/ui/hud/panel.png') center / 100% 100% no-repeat;
+    border: 1px solid #87795e; border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.7);
 }
 .globe-wrap { text-align: center; }
 .globe {
-    width: 68px; height: 68px; border-radius: 50%; position: relative; overflow: hidden;
-    background: #140c0e; border: 2px solid var(--gold);
-    box-shadow: inset 0 0 16px #000, 0 0 14px rgba(0,0,0,0.7);
+    width: var(--bar-vital); aspect-ratio: 45 / 39; position: relative;
+    background: var(--vital-art) center / 100% 100% no-repeat;
+    isolation: isolate;
 }
-.globe-liquid { position: absolute; bottom: 0; left: 0; right: 0; height: 100%; transition: height 0.15s; }
-.globe-hp .globe-liquid { background: radial-gradient(circle at 35% 30%, #ff5252, #b71c1c 70%, #5c0606); }
-.globe-mp .globe-liquid { background: radial-gradient(circle at 35% 30%, #448aff, #0d47a1 70%, #051b4d); }
+.globe::before {
+    content: ''; position: absolute; inset: 0; background: #090912; opacity: .8;
+}
+.globe-hp { --vital-art: url('../assets/ui/hud/life.jpg'); }
+.globe-mp { --vital-art: url('../assets/ui/hud/mana.jpg'); }
+.globe-liquid {
+    position: absolute; inset: 0;
+    background: var(--vital-art) center / 100% 100% no-repeat;
+    clip-path: inset(calc(100% - var(--vital-fill, 100%)) 0 0);
+    transition: clip-path .15s;
+}
 .globe-text {
-    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-    font-size: 11px; font-weight: 800; text-shadow: 0 1px 3px #000;
+    position: absolute; inset: 0; display: grid; place-items: center;
+    font-size: clamp(9px, 1.65vw, 12px); font-weight: 800; color: white;
+    text-shadow: 0 1px 3px #000, 0 0 4px #000;
 }
 .globe-label { font-size: 10px; color: var(--gold); font-weight: 700; letter-spacing: 1px; }
 
-.center-console { display: flex; flex-direction: column; gap: 7px; min-width: 390px; }
-.console-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.quick-pots, .skill-bar, .menu-btns { display: flex; gap: 5px; }
+.center-console { min-width: 0; display: grid; gap: 6px; }
+.console-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; }
+.quick-pots, .skill-bar, .menu-btns { display: flex; gap: 2px; }
 
+.slot-btn, .skill-btn, .hud-btn {
+    width: var(--bar-slot); height: var(--bar-slot); min-width: 0; padding: 0;
+    position: relative; display: grid; place-content: center; border: 0;
+    color: #f1eadb; font-weight: 700; cursor: pointer; border-radius: 3px;
+    text-shadow: 0 1px 2px #000;
+}
 .slot-btn {
-    width: 44px; height: 44px; border-radius: 6px; position: relative; cursor: pointer;
-    border: 1px solid #594b2d; background: #141722; color: #fff; font-weight: 800;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 11px;
+    background: #17181e url('../assets/ui/hud/quick-slots.jpg') no-repeat;
+    background-size: 667% 126%;
+    background-position: var(--quick-x) top;
 }
-.slot-btn:hover { border-color: var(--gold-bright); }
-.pot-hp { background: linear-gradient(180deg, #4a1216, #24080a); border-color: #b71c1c; }
-.pot-mp { background: linear-gradient(180deg, #102a54, #07142b); border-color: #1976d2; }
-.skill-btn {
-    min-width: 54px; height: 44px; padding: 2px 6px; border-radius: 6px; cursor: pointer;
-    background: #171a26; border: 1px solid #4d4534; color: #e2dac6; font-size: 10px; font-weight: 700;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
+.pot-hp { --quick-x: 0%; }
+.pot-mp { --quick-x: 17.6%; }
+.pot-e { --quick-x: 35.2%; }
+.pot-r { --quick-x: 52.8%; }
+.slot-btn img { width: 55%; height: 55%; object-fit: contain; position: absolute; inset: 24% 22% 21%; }
+.slot-btn small { position: absolute; right: 3px; bottom: 2px; font-size: 10px; }
+.slot-btn:disabled, .pot-empty, .skill-btn:disabled { opacity: .65; cursor: default; }
+.skill-btn, .hud-btn {
+    background: #17181e url('../assets/ui/hud/button-states.png') no-repeat;
+    background-size: 100% 300%;
+    background-position: top;
 }
-.skill-btn.active { border-color: #ffd740; background: #362811; box-shadow: 0 0 10px rgba(255, 215, 64, 0.45); color: #ffe08a; }
-.skill-btn .sk-key { font-size: 9px; color: #9ea6bc; }
-
-.hud-btn {
-    position: relative; padding: 0 11px; height: 44px; border-radius: 6px; cursor: pointer;
-    background: linear-gradient(180deg, #2a241a, #171410); border: var(--border-gold);
-    color: var(--gold-bright); font-weight: 800; font-size: 13px;
+.slot-btn:not(:disabled):hover, .skill-btn:not(:disabled):hover, .hud-btn:hover { filter: brightness(1.25); }
+.skill-btn.active { box-shadow: inset 0 0 0 1px #ffcf58; color: #ffda74; }
+.skill-btn .sk-key { position: absolute; top: 3px; left: 4px; font-size: 9px; color: #ffdc75; }
+.skill-btn .sk-name {
+    margin: 10px 4px 0; overflow: hidden; text-align: center;
+    font-size: 9px; line-height: 1; max-height: 2em; overflow-wrap: anywhere;
 }
-.hud-btn:hover { filter: brightness(1.18); }
+.hud-btn { color: var(--gold-bright); font-size: 11px; }
 .dot {
-    position: absolute; top: -4px; right: -4px; width: 16px; height: 16px; line-height: 16px;
-    border-radius: 50%; background: #ff3d00; color: #fff; font-size: 11px; font-weight: 900;
+    position: absolute; top: -3px; right: -3px; width: 14px; height: 14px; line-height: 14px;
+    border-radius: 50%; background: #a72a13; color: #fff; font-size: 10px;
 }
 
 .exp-bar-wrap {
-    position: relative; height: 18px; background: #0c0e14; border: 1px solid #4d4026;
-    border-radius: 4px; overflow: hidden; text-align: center;
+    position: relative; height: 17px; background: #0c0e14; border: 1px solid #766645;
+    border-radius: 3px; overflow: hidden; text-align: center;
 }
-.exp-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0%; background: linear-gradient(90deg, #a6761b, #ffd54f); transition: width 0.25s; }
-#exp-text { position: relative; z-index: 1; display: block; font-size: 11px; font-weight: 700; line-height: 17px; text-shadow: 0 1px 2px #000; }
+.exp-fill {
+    position: absolute; inset: 0 auto 0 0; width: 0%;
+    background: #c48e35 url('../assets/ui/progress.jpg') left center / auto 100% repeat-x;
+    transition: width .25s;
+}
+#exp-text { position: relative; font-size: 10px; font-weight: 700; line-height: 15px; text-shadow: 0 1px 2px #000; }
+
+@media (max-width: 680px) {
+    #bottom-bar { width: min(100% - 12px, 600px); }
+    .console-row { gap: 4px; }
+    #chat-panel { bottom: 143px; }
+}
+@media (max-width: 420px) {
+    #bottom-bar { --bar-slot: 30px; --bar-vital: 43px; }
+    #chat-panel { bottom: 157px; }
+}
 
 /* Floating MU Windows */
 .mu-window {
