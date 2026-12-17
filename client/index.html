@@ -148,6 +148,7 @@
             <!-- Controles da seleção -->
             <div class="cs-bottom-dock">
                 <div id="cs-selected-info" class="cs-selected-info">Selecione um personagem</div>
+                <div id="cs-load-error" class="dragon-error" role="alert"></div>
                 <div class="cs-btn-row">
                     <button id="btn-cs-connect" class="mu-sprite-connect" title="Entrar em Lorencia (Connect)" disabled></button>
                     <button id="btn-cs-create" class="mu-sprite-create" title="Criar Personagem (Create)"></button>
@@ -195,7 +196,7 @@
                     <option value="boss">🐉 Campo Dourado (Golden Boss)</option>
                 </select>
                 <button id="btn-audio" class="btn-icon" title="Som/Música">🔊</button>
-                <button id="btn-minimap" class="btn-icon" title="Minimapa (Tab)">🗺️</button>
+                <button id="btn-minimap" class="btn-icon" title="Minimapa (Tab)" aria-label="Minimapa" aria-controls="minimap-panel" aria-expanded="false">🗺️</button>
                 <button id="btn-switch-char" class="btn-icon" title="Trocar Personagem">🚪</button>
             </div>
         </div>
@@ -213,7 +214,7 @@
         </div>
 
         <!-- Minimap (Top Right) -->
-        <div id="minimap-panel">
+        <div id="minimap-panel" class="hidden">
             <div class="mini-header">
                 <span>Mapa: Lorencia</span>
                 <span class="mini-hint">Clique p/ andar</span>
@@ -331,6 +332,6 @@
         </div>
     </div>
 
-    <script type="module" src="js/main.js?v=21"></script>
+    <script type="module" src="js/main.js?v=22"></script>
 </body>
 </html>

@@ -4,11 +4,13 @@ export class AudioManager {
     constructor() {
         this.muted = false;
         this.currentTrack = null;
-        this.tracks = {
-            login: new Audio('assets/audio/bgm_login.mp3'),
-            lorencia: new Audio('assets/audio/bgm_lorencia.mp3'),
+        this.trackUrls = {
+            login: 'assets/audio/bgm_login.mp3',
+            lorencia: 'assets/audio/bgm_lorencia.mp3',
         };
+        this.tracks = { login: new Audio(), lorencia: new Audio() };
         for (const a of Object.values(this.tracks)) {
+            a.preload = 'none';
             a.loop = true;
             a.volume = 0.28;
         }
@@ -42,8 +44,10 @@ export class AudioManager {
             }
         }
         this.currentTrack = trackName;
-        if (!this.muted && this.tracks[trackName]) {
-            this.tracks[trackName].play().catch(() => {});
+        const track = this.tracks[trackName];
+        if (!this.muted && track) {
+            if (!track.hasAttribute('src')) track.src = this.trackUrls[trackName];
+            track.play().catch(() => {});
         }
     }
 
@@ -56,9 +60,7 @@ export class AudioManager {
         for (const a of Object.values(this.tracks)) {
             if (this.muted) a.pause();
         }
-        if (!this.muted && this.currentTrack && this.tracks[this.currentTrack]) {
-            this.tracks[this.currentTrack].play().catch(() => {});
-        }
+        if (!this.muted && this.currentTrack) this.playBgm(this.currentTrack);
         return this.muted;
     }
 

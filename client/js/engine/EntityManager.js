@@ -69,21 +69,20 @@ export class EntityManager {
         return new THREE.Mesh(geo, mat);
     }
 
-    async init() {
-        const [pm, im, mm, nm, pbmd] = await Promise.all([
+    async loadCharacterAssets() {
+        [this.playerManifest, this.itemManifest, this.playerSkeletonBmd] = await Promise.all([
             fetch('assets/textures/player_manifest.json').then(r => r.json()),
             fetch('assets/textures/item_manifest.json').then(r => r.json()),
-            fetch('assets/textures/monster_manifest.json').then(r => r.json()),
-            fetch('assets/textures/npc_manifest.json').then(r => r.json()),
             fetchBMD('assets/models/player/player.bmd', { maxActions: 170 }),
         ]);
-        this.playerManifest = pm;
-        this.itemManifest = im;
-        this.monsterManifest = mm;
-        this.npcManifest = nm;
-        this.playerSkeletonBmd = pbmd;
+    }
 
-        // Spawn Lorencia NPCs immediately
+    async loadWorldAssets(terrain) {
+        [this.monsterManifest, this.npcManifest] = await Promise.all([
+            fetch('assets/textures/monster_manifest.json').then(r => r.json()),
+            fetch('assets/textures/npc_manifest.json').then(r => r.json()),
+        ]);
+        this.terrain = terrain;
         await this.spawnNpcs();
     }
 

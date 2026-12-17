@@ -1,7 +1,7 @@
 import * as THREE from '../vendor/three.module.js';
 import { LorenciaTerrain, TERRAIN_SIZE } from './engine/TerrainBuilder.js?v=15';
-import { EntityManager } from './engine/EntityManager.js?v=13';
-import { AudioManager } from './engine/AudioManager.js?v=11';
+import { EntityManager } from './engine/EntityManager.js?v=14';
+import { AudioManager } from './engine/AudioManager.js?v=12';
 import { CharSelectStage } from './engine/CharSelectStage.js?v=13';
 
 const PLAY_CAMERA_YAW = Math.PI / 4;
@@ -51,7 +51,6 @@ class MuWebClient {
         this.currentShopId = null;
         this.lastPlayers = [];
         this.lastMonsters = [];
-        this.worldReady = false;
         this.minimapBg = null;
 
         this.bindUI();
@@ -59,30 +58,10 @@ class MuWebClient {
     }
 
     async boot() {
-        // Fetch server status & game DB
-        try {
-            const [st, db] = await Promise.all([
-                fetch('/api/status').then(r => r.json()),
-                fetch('assets/data/game_db.json?v=3').then(r => r.json()),
-            ]);
-            this.gameDb = db;
-            $('server-status-pill').textContent = `Mu Mercedes Season 22 · ${st.online} jogador(es) online · EXP ${st.rates.exp}x`;
-            const pct = Math.min(100, Math.max(12, 12 + st.online * 8));
-            if ($('srv-load-1')) $('srv-load-1').style.width = `${pct}%`;
-            if ($('srv-online-1')) $('srv-online-1').textContent = `${st.online} On`;
-            this.renderClassGrid();
-        } catch (err) {
-            $('server-status-pill').textContent = 'Servidor offline no momento';
-        }
-
-        // Start 3D scene behind the official Season 22 Loading Screen
+        this.refreshServerStatus();
         this.initThree();
         $('labels-layer').classList.add('hidden');
-        const loadStart = performance.now();
-        await this.loadLorenciaWorld();
-        // Keep the official Season 22 loading screen visible briefly for a smooth entrance
-        const remain = Math.max(0, 950 - (performance.now() - loadStart));
-        if (remain > 0) await new Promise(r => setTimeout(r, remain));
+        await this.loadLoginScene();
         $('loading-overlay').classList.add('hidden');
 
         // Pre-fill saved username and show authentic Stage 2: Server Select
@@ -176,58 +155,79 @@ class MuWebClient {
         requestAnimationFrame(animate);
     }
 
-    async loadLorenciaWorld() {
-        const setProg = (pct, msg) => {
-            $('loading-bar-fill').style.width = `${pct}%`;
-            $('loading-status').textContent = msg;
-        };
-        $('loading-overlay').classList.remove('hidden');
-        setProg(10, 'Baixando mapa de Lorencia (World1)...');
-
-        const terrainJson = await fetch('assets/maps/world1/terrain.json?v=2').then(r => r.json());
-        this.terrain = new LorenciaTerrain(terrainJson);
-        setProg(24, 'Construindo terreno e luzes de Lorencia...');
-        await this.terrain.buildMesh();
-        this.terrain.rootGroup.visible = false;
-        this.scene.add(this.terrain.rootGroup);
-        this.buildMinimapBase();
-
-        setProg(36, 'Carregando cenário 3D do Navio (Tela de Login)...');
+    async refreshServerStatus() {
         try {
-            const loginJson = await fetch('assets/maps/login/terrain.json').then(r => r.json());
-            this.loginTerrain = new LorenciaTerrain(loginJson);
-            await this.loginTerrain.buildMesh();
-            await this.loginTerrain.loadObjects();
-            this.loginTerrain.rootGroup.visible = true;
-            this.scene.add(this.loginTerrain.rootGroup);
-        } catch (err) {
-            console.warn('Login ship scene fallback:', err);
+            const status = await this.getAssetJson('/api/status');
+            $('server-status-pill').textContent = `Mu Mercedes Season 22 · ${status.online} jogador(es) online · EXP ${status.rates.exp}x`;
+            $('srv-load-1').style.width = `${Math.min(100, Math.max(12, 12 + status.online * 8))}%`;
+            $('srv-online-1').textContent = `${status.online} On`;
+        } catch {
+            $('server-status-pill').textContent = 'Servidor offline no momento';
         }
+    }
 
-        setProg(50, 'Carregando esqueleto de personagens e NPCs...');
-        this.entities = new EntityManager(this.scene, this.terrain, this.gameDb, $('labels-layer'));
-        await this.entities.init();
+    async getAssetJson(url) {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error(`HTTP ${response.status} · ${url}`);
+        return response.json();
+    }
 
+    showLoading(pct, message) {
+        $('loading-overlay').classList.remove('hidden');
+        $('loading-bar-fill').style.width = `${pct}%`;
+        $('loading-status').textContent = message;
+    }
+
+    async loadLoginScene() {
+        this.showLoading(10, 'Carregando o navio do login...');
+        try {
+            const data = await this.getAssetJson('assets/maps/login/terrain.json');
+            const terrain = new LorenciaTerrain(data);
+            await terrain.buildMesh();
+            await terrain.loadObjects((done, total) => {
+                this.showLoading(20 + Math.round(80 * done / Math.max(1, total)), 'Montando o navio do login...');
+            });
+            this.loginTerrain = terrain;
+            this.scene.add(terrain.rootGroup);
+        } catch (error) {
+            console.warn('Cenário de login indisponível:', error);
+        }
+    }
+
+    async prepareCharacterSelect() {
+        this.gameDb ??= await this.getAssetJson('assets/data/game_db.json?v=3');
+        const entities = new EntityManager(this.scene, null, this.gameDb, $('labels-layer'));
+        await entities.loadCharacterAssets();
+        this.entities = entities;
         this.charStage = new CharSelectStage(
             this.scene,
-            this.entities,
+            entities,
             this.gameDb,
             $('cs-labels-layer'),
-            (ch) => this.onSelectStageChar(ch),
-            (charId) => this.enterWorld(charId),
+            (character) => this.onSelectStageChar(character),
+            (id) => this.enterWorld(id),
         );
+        this.renderClassGrid();
+    }
 
-        setProg(65, 'Montando casas, árvores e pontes 3D de Lorencia...');
-        await this.terrain.loadObjects((done, total) => {
-            setProg(65 + Math.round((done / Math.max(1, total)) * 33), `Objetos 3D de Lorencia (${done}/${total})...`);
+    async loadLorenciaWorld() {
+        if (this.terrain) return;
+        this.showLoading(10, 'Carregando Lorencia...');
+        const data = await this.getAssetJson('assets/maps/world1/terrain.json?v=2');
+        const terrain = new LorenciaTerrain(data);
+        await terrain.buildMesh();
+        await terrain.loadObjects((done, total) => {
+            const progress = 25 + Math.round(65 * done / Math.max(1, total));
+            this.showLoading(progress, `Montando Lorencia (${done}/${total})...`);
         });
-
-        this.worldReady = true;
-        setProg(100, 'Pronto! Entrando no Continente MU...');
+        this.showLoading(90, 'Carregando NPCs e monstros...');
+        await this.entities.loadWorldAssets(terrain);
+        terrain.rootGroup.visible = false;
+        this.scene.add(terrain.rootGroup);
+        this.terrain = terrain;
     }
 
     updateCamera(t) {
-        if (!this.terrain) return;
         let focus = null;
         if (this.selfChar && this.entities) {
             const selfEnt = this.entities.players.get(this.selfChar.id);
@@ -251,6 +251,7 @@ class MuWebClient {
                 this.camera.lookAt(tx, ty, tz);
                 return;
             }
+            if (!this.terrain?.rootGroup.visible) return;
             // Fallback Lorencia orbit
             const center = this.terrain.tileToWorld(133, 128, 70);
             const ang = t * 0.14;
@@ -440,7 +441,9 @@ class MuWebClient {
                 this.username = data.username;
                 localStorage.setItem('muweb_token', this.token);
                 localStorage.setItem('muweb_user', this.username);
-                await this.loadCharacterSelect();
+                if (!await this.loadCharacterSelect()) {
+                    throw new Error('A seleção de personagens não carregou. Tente entrar novamente.');
+                }
             } catch (err) {
                 $('auth-error').textContent = err.message;
             }
@@ -534,9 +537,7 @@ class MuWebClient {
             const muted = this.audio.toggleMute();
             $('btn-audio').textContent = muted ? '🔇' : '🔊';
         });
-        $('btn-minimap').addEventListener('click', () => {
-            $('minimap-panel').classList.toggle('hidden');
-        });
+        $('btn-minimap').addEventListener('click', () => this.toggleMinimap());
         $('btn-switch-char').addEventListener('click', () => this.disconnectToCharSelect());
 
         $('btn-open-stats').addEventListener('click', () => $('win-stats').classList.toggle('hidden'));
@@ -581,7 +582,7 @@ class MuWebClient {
             else if (k === 'h') this.send({ type: 'toggle_autohunt' });
             else if (k === 'q') this.drinkPotion('hp');
             else if (k === 'w') this.drinkPotion('mp');
-            else if (k === 'tab') { e.preventDefault(); $('minimap-panel').classList.toggle('hidden'); }
+            else if (k === 'tab') { e.preventDefault(); this.toggleMinimap(); }
             else if (k === 'enter') { e.preventDefault(); $('chat-input').focus(); }
             else if (k >= '1' && k <= String(HUD_SKILL_SLOTS)) {
                 const idx = parseInt(k, 10) - 1;
@@ -645,14 +646,20 @@ class MuWebClient {
 
     async loadCharacterSelect(focusCharId = null) {
         try {
-            const res = await fetch(`/api/characters?token=${encodeURIComponent(this.token)}`);
-            if (!res.ok) return false;
-            const data = await res.json();
+            const token = this.token;
+            const data = await this.getAssetJson(`/api/characters?token=${encodeURIComponent(token)}`);
+            if (!this.charStage) {
+                this.showLoading(15, 'Carregando os modelos de personagens...');
+                this.characterLoad ??= this.prepareCharacterSelect().finally(() => {
+                    this.characterLoad = null;
+                });
+                await this.characterLoad;
+            }
+            if (token !== this.token) return false;
             this.accountChars = data.characters || [];
             $('account-welcome').textContent = data.account.username;
             $('cs-empty-hint').classList.toggle('hidden', this.accountChars.length > 0);
             const maxCharacters = data.maxCharacters ?? 5;
-            $('btn-cs-create').disabled = this.accountChars.length >= maxCharacters;
             const slots = $('cs-slots');
             slots.classList.remove('hidden');
             slots.replaceChildren();
@@ -682,12 +689,16 @@ class MuWebClient {
             if (this.charStage) {
                 if (focusCharId) this.charStage.selectedCharId = focusCharId;
                 await this.charStage.show(this.accountChars);
+                if (token !== this.token) return false;
                 for (const slot of slots.children) slot.disabled = !slot.dataset.characterId;
                 $('btn-cs-create').disabled = this.accountChars.length >= maxCharacters;
             }
             return true;
-        } catch {
+        } catch (error) {
+            console.warn('Seleção de personagens indisponível:', error);
             return false;
+        } finally {
+            $('loading-overlay').classList.add('hidden');
         }
     }
 
@@ -704,40 +715,63 @@ class MuWebClient {
         }
     }
 
-    enterWorld(charId) {
+    async enterWorld(charId) {
+        if (this.enteringWorld || this.ws) return;
+        this.enteringWorld = true;
+        $('cs-load-error').textContent = '';
+        const token = this.token;
+        try {
+            await this.loadLorenciaWorld();
+            if (token === this.token) this.connectWorld(charId);
+        } catch (error) {
+            console.warn('Lorencia indisponível:', error);
+            $('cs-load-error').textContent = 'Lorencia não carregou. Tente conectar novamente.';
+        } finally {
+            this.enteringWorld = false;
+            $('loading-overlay').classList.add('hidden');
+        }
+    }
+
+    connectWorld(charId) {
+        this.setMinimapVisible(false);
         this.cameraNeedsSnap = true;
         this.camYaw = PLAY_CAMERA_YAW;
         this.camZoom = 1;
         this.audio.play('click', 0.45);
-        this.audio.playBgm('lorencia');
-        this.charStage?.hide();
-        if (this.loginTerrain) this.loginTerrain.rootGroup.visible = false;
-        if (this.terrain) this.terrain.rootGroup.visible = true;
-        this.scene.background = new THREE.Color(0x11151d);
-        this.scene.fog = new THREE.FogExp2(0x131822, 0.00013);
         const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
         const url = `${proto}//${location.host}/ws?token=${encodeURIComponent(this.token)}&charId=${charId}`;
-        this.ws = new WebSocket(url);
+        const socket = new WebSocket(url);
+        this.ws = socket;
 
-        this.ws.onopen = () => {
+        socket.onopen = () => {
+            if (this.ws !== socket) return;
+            this.audio.playBgm('lorencia');
+            this.charStage?.hide();
+            if (this.loginTerrain) this.loginTerrain.rootGroup.visible = false;
+            this.terrain.rootGroup.visible = true;
+            this.scene.background = new THREE.Color(0x11151d);
+            this.scene.fog = new THREE.FogExp2(0x131822, 0.00013);
             $('auth-screen').classList.add('hidden');
             $('hud').classList.remove('hidden');
             $('labels-layer').classList.remove('hidden');
         };
 
-        this.ws.onmessage = (evt) => {
+        socket.onmessage = (evt) => {
+            if (this.ws !== socket) return;
             const msg = JSON.parse(evt.data);
             this.onServerMessage(msg);
         };
 
-        this.ws.onclose = () => {
-            if (this.selfChar) {
-                this.showToast('⚠️ Conexão perdida com o servidor.');
-            }
+        socket.onclose = () => {
+            if (this.ws !== socket) return;
+            this.ws = null;
+            if (this.selfChar) this.disconnectToCharSelect();
+            $('cs-load-error').textContent = 'Conexão encerrada. Tente conectar novamente.';
         };
     }
 
     disconnectToCharSelect() {
+        this.setMinimapVisible(false);
         this.selfChar = null;
         if (this.ws) {
             this.ws.close();
@@ -1116,6 +1150,17 @@ class MuWebClient {
     }
 
     // ---------------- Minimap ----------------
+
+    toggleMinimap() {
+        this.setMinimapVisible($('minimap-panel').classList.contains('hidden'));
+    }
+
+    setMinimapVisible(visible) {
+        $('minimap-panel').classList.toggle('hidden', !visible);
+        $('btn-minimap').setAttribute('aria-expanded', String(visible));
+        if (visible && this.terrain && !this.minimapBg) this.buildMinimapBase();
+        if (visible) this.drawMinimap();
+    }
 
     buildMinimapBase() {
         const off = document.createElement('canvas');
