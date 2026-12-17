@@ -28,14 +28,44 @@ Registro vivo de tudo que **já foi concluído** e tudo que está **agendado par
 - [x] Servidor **FastAPI + WebSocket (10 Hz) + SQLite** com login seguro (`PBKDF2-SHA256`), múltiplas contas/personagens e autosave periódico.
 - [x] Fórmulas oficiais portadas do **`CalcCharacter.lua`** (dano físico/mágico e defesa por classe), curva clássica de EXP `(L+9)*L²*10`, requisitos reais de atributos/classe nos itens e tabela de drops por `DropLevel`.
 - [x] Combate em tempo real, skills de área (`Twisting Slash`, `Evil Spirit`, `Triple Shot`, `Fire Burst`, `Chain Lightning`, `Heal`), drops de Zen/Itens/Joias (`Bless`/`Soul`/`Life`), NPCs de loja, Buff do `Shadow Phantom Soldier`, `/reset`, `/move` e **MU Helper (Auto-Hunt)**.
-- [x] **VPS OCI São Paulo (`143.95.5.203`)** configurada e online 24/7 com `systemd` (`muweb`), Nginx na porta `80` (proxy WebSocket + gzip + cache de assets), firewall `ufw` (SSH `22022`) e script de deploy 1-clique (`deploy_from_windows.ps1`).
+- [x] **VPS OCI São Paulo (`143.95.5.203`)** configurada e online 24/7 com pacote **100% Season 22**, `systemd` (`muweb`), Nginx na porta `80` (proxy WebSocket + gzip + cache de assets), firewall `ufw` (SSH `22022`) e banco SQLite persistente em `/opt/mu-mercedes-data/mu_web.db`.
+- [x] **Fluxo Clássico de 4 Etapas S22**: Loading S22 → Seleção de Servidor → Login com moldura de dragão → **Tela de Seleção de Personagens 3D** (santuário com fogueira, holofote, até 5 heróis equipados e criação com preview 3D).
+- [x] **Correção de Empunhadura de Armas** (`bakeStaticBMD` sem dupla conversão Y-up + rotação `E -Y90`).
+- [x] **Fade-out Automático de Telhados** (`housewall05.bmd` e `housewall06.bmd`) ao entrar no Bar da Lumen e construções entráveis de Lorencia.
+
+---
+
+## 🐛 Lista de Correções & Ajustes de Fidelidade (Prioridade Atual)
+
+Itens identificados nos testes visuais no navegador e na comparação com o cliente oficial + referência `xulek/muonline-bmd-viewer`:
+
+1. **Visual Oficial de Upgrade (`+0` a `+15`), Excellent (Rainbow) & Botas `+5`** *(usando texturas reais `Chrome01..02.OZJ`, `Shiny01..05.OZJ` e `Rainbow00.OZJ` do cliente S22)*:
+   - **`+0` a `+2`**: textura/cor original normal.
+   - **`+3` e `+4`**: tonalidade **vermelho escuro / bronze** (`PartObjectColor`).
+   - **`+5` e `+6`**: tonalidade **azul escuro** + **Botas `+5` ou superior liberam corrida (`Run`)**, enquanto botas `< +5` fazem o personagem apenas andar (`Walk`).
+   - **`+7` e `+8`**: início do **glow/reflexo espelhado** suave na cor do item (`Chrome01.OZJ` / `Shiny`).
+   - **`+9` e `+10`**: **glow significativamente mais forte** e brilhante (`+10` full set já ativa **esferas de luz orbitando** o personagem).
+   - **`+11` e `+12`**: glow intenso + **flashes brancos periódicos** cortando o metal (`+11` full set ativa **linhas/anéis de energia** ao redor do personagem).
+   - **`+13` a `+15`**: brilho máximo tipo **chrome polido incandescente** com pulsos rápidos (`+13/+15` full set ativa a **aura completa** envolvendo o corpo).
+   - **Itens Excellent (Rainbow + Glow)**: camada **rainbow/iridescente** (`RENDER_CHROME` / reflexão arco-íris animada) **somada** ao glow do nível (`+7` a `+15` continua brilhando por cima do efeito rainbow!), além do efeito **Ancient**.
+2. **Animações do `player.bmd` Season 22** *(adiado a pedido, voltar depois dos ajustes visuais)*:
+   - Mapear corretamente cada ação do `player.bmd` S22: `Idle`, `Walk` (Safe Zone / sem bota `+5`), `Run` (com bota `+5`), `Fly` (com Asa), `Attack` por tipo de arma (espada 1 mão, 2 mãos, cajado, arco/besta, cetro) e evitar ação de montaria/arco errada.
+3. **Fidelidade Visual das Telas de Login e Seleção de Personagens**:
+   - Ajustar layout, câmera, cenário 3D, posição dos botões e elementos de UI conforme os prints reais do cliente MU Online que serão enviados.
+4. **Blending/Transparência de Objetos & Efeitos de Lorencia**:
+   - Corrigir modo de blending (`AdditiveBlending` vs `AlphaTest`) em objetos de fogo/tochas/candelabros/bandeiras (ex.: o banner na parede do Bar da Lumen aparece com abas escuras sólidas em vez de recorte limpo).
+5. **NPCs de Lorencia (`manlower01.bmd` 404 & aparência)**:
+   - Verificar arquivo `manlower01.bmd` que deu `404` no preload de NPCs e conferir se algum NPC ficou sem perna/calça ou com rótulo sobreposto no canto superior esquerdo (ex.: `Hanzo` e `Shadow Phantom Soldier`).
+6. **Colisão/Recorte de Paredes e Câmera**:
+   - Garantir que placas de nomes de NPCs/personagens fora do campo próximo não fiquem amontoadas no topo da tela e ajustar ângulo/zoom padrão da câmera para bater com a perspectiva isométrica clássica do MU.
+7. **Ajuste fino de Attachments por Tipo de Item**:
+   - Conferir posição/rotação individual de escudos (mão esquerda), cajados, arcos/bestas e asas nos ossos do esqueleto S22 (além das espadas que já ficaram corretas com `-Y90`).
 
 ---
 
 ## 📋 Agendado — Próximas Fases
 
 ### Fase 2 — Sistemas Clássicos de MU & Evolução Idle
-- [ ] **Atualizar a VPS com o pacote 100% Season 22** (rodar `deploy_from_windows.ps1` após validação das animações S22).
 - [ ] **Progresso Offline / Idle Real**: calcular ganhos de EXP, Zen e drops enquanto o navegador estiver fechado (resumo ao reconectar, estilo MU Idle).
 - [ ] **MU Helper Avançado**: tela de configuração (raio de caça, lista de skills em rotação, filtro de coleta por Zen / Joias / Excellent / Itens, auto-buff e retorno automático se morrer).
 - [ ] **Opções Excellent, Luck, Skill & Ancient**: importando `ExcellentOptions.xml` e `Ancient/` do IGCN, com itens verdes/azuis brilhantes e bônus reais (`+10% Exc Dmg`, `Damage Decrease`, `Zen +40%`, `HP Recovery`).
