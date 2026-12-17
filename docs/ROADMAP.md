@@ -1,5 +1,14 @@
 # 🗺️ Roadmap & Progresso — MuMercedao 3D
 
+## Lorencia jogável de ponta a ponta
+
+- Conferir posições de NPCs e portões com os XMLs e validar acesso, alcance de interação e colisão em caminhos reais.
+- Completar os catálogos de lojas aprovados e testar conversar, comprar, vender e receber feedback com inventário cheio ou pouco Zen.
+- Verificar cada classe disponível no ciclo de combate, gasto e recuperação de HP/MP/AG, aprendizado de skills, drops e progressão.
+- Validar viagem dentro do mapa, Safe Zone, morte e volta à cidade. Revisar quais mecânicas de PvP fazem parte de Lorencia antes de integrar a absorção do SD.
+- Fazer uma partida de ponta a ponta em instância de teste e verificar novamente o deploy público com banco preservado.
+
+
 > Publicação 408272b — Chat recolhido, recursos 3D carregados por etapa e primeira rodada de skills publicados. A revisão visual do próximo servidor de referência e a comparação dos NPCs e lojas são as próximas tarefas.
 
 > Carregamento por etapas — Carregamento separado por tela validado na VPS de teste. Para a expansão, medir downloads por mapa e considerar URLs versionadas por conteúdo para assets que mudam de versão.

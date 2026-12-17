@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Câmera de Lorencia mais afastada, chamas com textura S22 nas pontes, HUD mais baixo, mensagens recentes sem reabrir o campo de chat e medidores AG/SD confirmados pelo servidor.
+
 ## [deploy/chat-skills-loading-408272b] — 2026-12-17
 
 - O chat inicia recolhido. Enter abre o campo, Enter envia e recolhe, e Esc fecha. O painel também se recolhe após cinco segundos fora do foco.

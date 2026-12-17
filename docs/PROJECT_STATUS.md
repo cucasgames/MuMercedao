@@ -1,5 +1,7 @@
 # Status do Projeto — Mu Mercedes
 
+> Revisão de Lorencia — Validado em instância de teste da VPS o HUD compacto com AG e SD, câmera ajustada, luz quente na ponte e prévia temporária do chat. AG é consumido conforme BPUsage e recupera no ciclo do jogo. SD calcula limite e recupera na zona segura.
+
 > Publicação 408272b — Publicados em 408272b o chat recolhido, o minimapa sob demanda, o carregamento por etapas, o enquadramento ajustado e as mudanças de Heal, Drain Life e Chain Lightning. O banco persistente permanece fora do pacote.
 
 > Carregamento por etapas — Na branch feat/carregamento-por-etapas, Lorencia e seus manifestos são carregados no Connect. O minimapa é montado na primeira abertura. A VPS pública já anuncia cache de sete dias nos assets e respondeu 304 à revalidação do modelo base de 4,56 MB.
