@@ -5,7 +5,7 @@ import {
     buildAnimatedModel,
     createSkinnedMeshesForSkeleton,
     bakeStaticBMD,
-} from './BMDLoader.js';
+} from './BMDLoader.js?v=15';
 
 // Visually + pelvisZ verified Season 22 player.bmd action indices:
 // 1=StopMale, 2=StopFemale, 4=StopSword, 10=StopWand,
@@ -160,6 +160,7 @@ export class EntityManager {
     // ---------------- Players ----------------
 
     syncPlayers(playersList, selfCharId) {
+        this.selfCharId = selfCharId;
         const activeIds = new Set();
         for (const p of playersList) {
             activeIds.add(p.id);
@@ -748,7 +749,7 @@ export class EntityManager {
             tmp.copy(worldPos);
             tmp.y += yOff;
             tmp.project(camera);
-            if (tmp.z > 1 || tmp.x < -1.1 || tmp.x > 1.1 || tmp.y < -1.1 || tmp.y > 1.1) {
+            if (tmp.z < -1 || tmp.z > 1 || tmp.x < -1.1 || tmp.x > 1.1 || tmp.y < -1.1 || tmp.y > 1.1) {
                 el.style.display = 'none';
                 return;
             }
@@ -772,8 +773,38 @@ export class EntityManager {
         for (const ent of this.monsters.values()) {
             place(ent.labelEl, ent.root.position, 185 * (ent.mdef.scale || 1));
         }
-        for (const ent of this.npcs.values()) {
-            place(ent.labelEl, ent.root.position, 210);
+        const playerPosition = this.players.get(this.selfCharId)?.root.position;
+        const visibleNpcLabels = [];
+        for (const npc of this.npcs.values()) {
+            const position = npc.root.position;
+            const distanceSq = playerPosition?.distanceToSquared(position) ?? Infinity;
+            if (distanceSq > 1600 ** 2 || this.terrain.hasOpaqueRoofAt(position)) {
+                npc.labelEl.style.display = 'none';
+                continue;
+            }
+            tmp.copy(position);
+            tmp.y += 210;
+            tmp.project(camera);
+            const x = (tmp.x * 0.5 + 0.5) * w;
+            const y = (0.5 - tmp.y * 0.5) * h;
+            if (tmp.z < -1 || tmp.z > 1 || x < 60 || x > w - 60 || y < 106 || y > h - 115) {
+                npc.labelEl.style.display = 'none';
+                continue;
+            }
+            visibleNpcLabels.push({ npc, x, y, distanceSq });
+        }
+
+        visibleNpcLabels.sort((a, b) => a.distanceSq - b.distanceSq);
+        const shownNpcLabels = [];
+        for (const { npc, x, y } of visibleNpcLabels) {
+            const overlap = shownNpcLabels.some(label =>
+                Math.abs(label.x - x) < 135 && Math.abs(label.y - y) < 32
+            );
+            npc.labelEl.style.display = overlap ? 'none' : 'block';
+            if (!overlap) {
+                npc.labelEl.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -100%)`;
+                shownNpcLabels.push({ x, y });
+            }
         }
         for (const ent of this.drops.values()) {
             place(ent.labelEl, ent.root.position, 42);

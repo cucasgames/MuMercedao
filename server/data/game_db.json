@@ -444,11 +444,7 @@
       "role": "shop",
       "shopId": "hanzo",
       "parts": [
-        "man01.bmd",
-        "manhead01.bmd",
-        "manupper01.bmd",
-        "manlower01.bmd",
-        "manboots01.bmd"
+        "smith01.bmd"
       ]
     },
     {

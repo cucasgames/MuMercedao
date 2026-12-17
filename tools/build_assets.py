@@ -169,6 +169,8 @@ def convert_texture_for_bmd(
                     out_file = f"{stem}.png"
                     convert_ozt_to_png(src, out_dir / out_file)
                     manifest[stem] = {"file": out_file, "alpha": True}
+                    if ext_orig == ".tga":
+                        manifest[f"{stem}.tga"] = manifest[stem]
                     return out_file
                 elif cand.endswith(".tga"):
                     out_file = f"{stem}.png"
@@ -176,6 +178,8 @@ def convert_texture_for_bmd(
                     out_dir.mkdir(parents=True, exist_ok=True)
                     img.save(out_dir / out_file, format="PNG")
                     manifest[stem] = {"file": out_file, "alpha": True}
+                    if ext_orig == ".tga":
+                        manifest[f"{stem}.tga"] = manifest[stem]
                     return out_file
                 else:
                     out_file = f"{stem}{src.suffix.lower()}"
@@ -328,6 +332,9 @@ def convert_world1() -> dict:
             if export_bmd(found, obj_bmd_out / out_file, obj1_dirs + w1_dirs, obj_tex_out, obj_tex_manifest):
                 obj_models[str(otype)] = f"assets/models/object1/{out_file}"
 
+    if "light_02" in obj_tex_manifest:
+        obj_tex_manifest["light_02"]["additive"] = True
+
     terrain_data = {
         "mapId": 0, "name": "Lorencia", "size": 256, "scale": 100,
         "att": base64.b64encode(att_grid).decode("ascii"),
@@ -433,8 +440,8 @@ def convert_monsters_and_npcs() -> dict:
     npc_files = [
         "Girl01.bmd", "GirlHead01.bmd", "GirlUpper01.bmd", "GirlLower01.bmd",
         "GirlHead02.bmd", "GirlUpper02.bmd", "GirlLower02.bmd",
-        "Man01.bmd", "ManHead01.bmd", "ManUpper01.bmd", "ManLower01.bmd", "ManBoots01.bmd",
-        "ManHead02.bmd", "ManUpper02.bmd", "ManLower02.bmd", "ManBoots02.bmd",
+        "Man01.bmd", "ManHead01.bmd", "ManUpper01.bmd", "ManBoots01.bmd",
+        "ManHead02.bmd", "ManUpper02.bmd", "ManBoots02.bmd",
         "Female01.bmd", "FemaleHead01.bmd", "FemaleUpper01.bmd", "FemaleLower01.bmd", "FemaleBoots01.bmd",
         "DeviasTrader01.bmd", "Elf01.bmd", "ElfWizard01.bmd", "Smith01.bmd", "Storage01.bmd",
     ]
@@ -515,11 +522,11 @@ MONSTER_MODEL_MAP: Dict[int, dict] = {
 }
 
 NPC_MODEL_MAP: Dict[int, dict] = {
-    251: {"name": "Hanzo the Blacksmith", "role": "shop", "shopId": "hanzo", "parts": ["man01.bmd", "manhead01.bmd", "manupper01.bmd", "manlower01.bmd", "manboots01.bmd"]},
+    251: {"name": "Hanzo the Blacksmith", "role": "shop", "shopId": "hanzo", "parts": ["smith01.bmd"]},
     255: {"name": "Lumen the Barmaid", "role": "shop", "shopId": "lumen", "parts": ["girl01.bmd", "girlhead01.bmd", "girlupper01.bmd", "girllower01.bmd"]},
     254: {"name": "Pasi the Mage", "role": "shop", "shopId": "pasi", "parts": ["female01.bmd", "femalehead01.bmd", "femaleupper01.bmd", "femalelower01.bmd", "femaleboots01.bmd"]},
     253: {"name": "Potion Girl Amy", "role": "shop", "shopId": "lumen", "parts": ["girl01.bmd", "girlhead02.bmd", "girlupper02.bmd", "girllower02.bmd"]},
-    250: {"name": "Wandering Merchant Harold", "role": "shop", "shopId": "hanzo", "parts": ["man01.bmd", "manhead02.bmd", "manupper02.bmd", "manlower02.bmd", "manboots02.bmd"]},
+    250: {"name": "Wandering Merchant Harold", "role": "shop", "shopId": "hanzo", "parts": ["man01.bmd", "manhead02.bmd", "manupper02.bmd", "manboots02.bmd"]},
     257: {"name": "Shadow Phantom Soldier", "role": "buffer", "shopId": None, "parts": ["elf01.bmd"]},
     240: {"name": "Safety Guardian (Vault)", "role": "reset", "shopId": None, "parts": ["deviastrader01.bmd"]},
 }

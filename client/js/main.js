@@ -1,8 +1,13 @@
 import * as THREE from '../vendor/three.module.js';
-import { LorenciaTerrain, TERRAIN_SIZE } from './engine/TerrainBuilder.js?v=14';
-import { EntityManager } from './engine/EntityManager.js?v=10';
+import { LorenciaTerrain, TERRAIN_SIZE } from './engine/TerrainBuilder.js?v=15';
+import { EntityManager } from './engine/EntityManager.js?v=11';
 import { AudioManager } from './engine/AudioManager.js?v=11';
-import { CharSelectStage } from './engine/CharSelectStage.js?v=12';
+import { CharSelectStage } from './engine/CharSelectStage.js?v=13';
+
+const PLAY_CAMERA_YAW = Math.PI / 4;
+const PLAY_CAMERA_PITCH = THREE.MathUtils.degToRad(48.5);
+const PLAY_CAMERA_RADIUS = Math.hypot(1280, 1040 - 85);
+const PLAY_CAMERA_FOCUS_HEIGHT = 85;
 
 const $ = (id) => document.getElementById(id);
 
@@ -23,7 +28,8 @@ class MuWebClient {
         this.renderer = null;
         this.raycaster = new THREE.Raycaster();
         this.camZoom = 1.0;
-        this.camYaw = 0.25;
+        this.camYaw = PLAY_CAMERA_YAW;
+        this.cameraNeedsSnap = true;
         this.isOrbiting = false;
         this.lastMouseX = 0;
 
@@ -51,7 +57,7 @@ class MuWebClient {
         try {
             const [st, db] = await Promise.all([
                 fetch('/api/status').then(r => r.json()),
-                fetch('assets/data/game_db.json').then(r => r.json()),
+                fetch('assets/data/game_db.json?v=2').then(r => r.json()),
             ]);
             this.gameDb = db;
             $('server-status-pill').textContent = `Mu Mercedes Season 22 · ${st.online} jogador(es) online · EXP ${st.rates.exp}x`;
@@ -172,7 +178,7 @@ class MuWebClient {
         $('loading-overlay').classList.remove('hidden');
         setProg(10, 'Baixando mapa de Lorencia (World1)...');
 
-        const terrainJson = await fetch('assets/maps/world1/terrain.json').then(r => r.json());
+        const terrainJson = await fetch('assets/maps/world1/terrain.json?v=2').then(r => r.json());
         this.terrain = new LorenciaTerrain(terrainJson);
         setProg(24, 'Construindo terreno e luzes de Lorencia...');
         await this.terrain.buildMesh();
@@ -247,12 +253,17 @@ class MuWebClient {
             return;
         }
 
-        const dist = 1280 * this.camZoom;
-        const height = 1040 * this.camZoom;
-        const cx = focus.x + Math.sin(this.camYaw) * dist;
-        const cz = focus.z + Math.cos(this.camYaw) * dist;
-        this.camera.position.lerp(new THREE.Vector3(cx, focus.y + height, cz), 0.18);
-        this.camera.lookAt(focus.x, focus.y + 85, focus.z);
+        const radius = PLAY_CAMERA_RADIUS * this.camZoom;
+        const distance = radius * Math.cos(PLAY_CAMERA_PITCH);
+        const targetHeight = focus.y + PLAY_CAMERA_FOCUS_HEIGHT;
+        const offset = new THREE.Vector3(
+            focus.x + Math.sin(this.camYaw) * distance,
+            targetHeight + radius * Math.sin(PLAY_CAMERA_PITCH),
+            focus.z + Math.cos(this.camYaw) * distance,
+        );
+        this.camera.position.lerp(offset, this.cameraNeedsSnap ? 1 : 0.18);
+        this.cameraNeedsSnap = false;
+        this.camera.lookAt(focus.x, targetHeight, focus.z);
     }
 
     // ---------------- Canvas Input ----------------
@@ -688,6 +699,9 @@ class MuWebClient {
     }
 
     enterWorld(charId) {
+        this.cameraNeedsSnap = true;
+        this.camYaw = PLAY_CAMERA_YAW;
+        this.camZoom = 1;
         this.audio.play('click', 0.45);
         this.audio.playBgm('lorencia');
         this.charStage?.hide();

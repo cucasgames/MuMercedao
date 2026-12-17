@@ -1,5 +1,5 @@
 import * as THREE from '../../vendor/three.module.js';
-import { fetchBMD, bakeStaticBMD } from './BMDLoader.js?v=14';
+import { fetchBMD, bakeStaticBMD } from './BMDLoader.js?v=15';
 
 export const TERRAIN_SIZE = 256;
 export const TERRAIN_SCALE = 100;
@@ -441,6 +441,14 @@ export class LorenciaTerrain {
                 opacity: 1.0,
             });
         }
+    }
+
+    hasOpaqueRoofAt(position) {
+        return this.roofBuildings.some(roof =>
+            roof.opacity > 0.5 &&
+            position.x >= roof.minX && position.x <= roof.maxX &&
+            position.z >= roof.minZ && position.z <= roof.maxZ
+        );
     }
 
     update(elapsed, playerWorldPos = null, dt = 0.016) {

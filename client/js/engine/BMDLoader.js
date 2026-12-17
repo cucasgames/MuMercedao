@@ -158,7 +158,7 @@ export async function fetchBMD(url, opts = {}) {
 export function loadMuTexture(texName, baseDir, manifest) {
     const clean = (texName || '').replace(/\\/g, '/').split('/').pop().trim();
     const stem = clean.replace(/\.[^.]+$/, '').toLowerCase();
-    const entry = manifest?.[stem];
+    const entry = manifest?.[clean.toLowerCase()] ?? manifest?.[stem];
     if (!entry) return { texture: null, alpha: false, additive: false };
     const fullUrl = `${baseDir}/${entry.file}`;
     if (!textureCache.has(fullUrl)) {
