@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Lojas com alcance validado, ofertas dos XMLs e preço de revenda da pilha.
+- Pad Helm mantém o rosto do mago. Skull Staff na pose de descanso 13 com duas mãos e escudo nas costas sem asas. TwoHand continua 0 no XML.
+
 - Empunhadura da Short Sword ajustada nos dois cenários. Ataques do jogador e dos monstros sincronizados com os eventos do servidor. Caminhada dos monstros usa a ação 2 e ataque usa a 3.
 
 - Câmera de Lorencia mais afastada, chamas com textura S22 nas pontes, HUD mais baixo, mensagens recentes sem reabrir o campo de chat e medidores AG/SD confirmados pelo servidor.

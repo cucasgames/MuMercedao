@@ -1,5 +1,7 @@
 # Handoff — Ponto Exato de Continuidade (Mu Mercedes)
 
+> Branch fix/mago-s22 inclui lojas 9d1cf52 e mago c275749, ainda sem publicação pública. VPS isolada validada com banco de teste e equipamentos equivalentes aos do Cucas. Produção em 408272b. Publicar cliente e servidor juntos quando autorizado.
+
 > 594abbf na branch fix/lorencia-combate inclui a revisão 54abbc9. Oito testes passaram localmente e na VPS isolada. Dark Knight com as cinco peças Dragon e Short Sword enfrentou Bull Fighter em (123, 79) pelo WebSocket. Produção segue em 408272b. Publicar cliente e servidor juntos quando autorizado.
 
 > Revisão de Lorencia — A branch feat/lorencia-hud ajusta a câmera, acrescenta chamas na ponte, compacta o HUD e mostra mensagens recentes com o campo fechado. AG e SD são calculados no servidor. Testados na VPS com banco isolado e na ponte em (163, 127). A rodada ainda aguarda publicação. A próxima fase é fechar o ciclo de Lorencia conforme a lista no ROADMAP.md.
