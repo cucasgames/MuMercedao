@@ -1,5 +1,7 @@
 # Handoff — Ponto Exato de Continuidade (Mu Mercedes)
 
+> Produção em ad8e17c, tag deploy/paineis-safezone-ad8e17c. Backup anterior em /opt/mu-releases/public-ad8e17c/before.tar.gz com before.sha256. Banco preservado. Passaram 15 testes e a verificação HTTPS de 20 arquivos.
+
 > 8d7c1bd em feat/paineis-s22. Validados 13 testes na VPS e equipar, substituir e retirar acessórios no navegador. Produção ainda em 9a0025f.
 
 > Branch feat/paineis-s22, código 3e2e26b. Ficha C e inventário I/V usam regiões de InventoryFrame_I1.ozd exportadas por tools/build_panels.py. Produção em 9a0025f. Não incluir quests nesta rodada.

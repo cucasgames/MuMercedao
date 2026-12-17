@@ -1,5 +1,7 @@
 # 🗺️ Roadmap & Progresso — MuMercedao 3D
 
+> Publicação ad8e17c concluída. Próxima validação em jogo inclui efeitos dos acessórios.
+
 > Verificar os efeitos e resistências dos acessórios nos dados IGCN e a apresentação dos auxiliares no mundo.
 
 > MU Helper para etapa futura conforme print do proprietário. Prever caça, coleta e outras configurações, alcance de 1 a 8, posição de origem, poções, grupo, skills de ataque e buffs, salvar e restaurar. Quests adiadas.

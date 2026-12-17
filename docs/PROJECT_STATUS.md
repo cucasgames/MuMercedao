@@ -1,5 +1,7 @@
 # Status do Projeto — Mu Mercedes
 
+> Publicado ad8e17c com ficha C, inventário I/V, acessórios e bloqueio de ataque na zona segura.
+
 > Dois anéis independentes, pingente e auxiliar com requisitos, troca e persistência. Classificação pelo Slot da seção 13 de ItemList.xml.
 
 > Ficha à esquerda e mochila à direita com atalhos preservados. Oito espaços de equipamento e grade de oito colunas com dimensões dos itens. Testes em instância isolada da VPS com personagem temporário.

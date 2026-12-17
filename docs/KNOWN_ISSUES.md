@@ -1,5 +1,7 @@
 # Bugs Conhecidos & Soluções — Mu Mercedes
 
+> A versão pública ad8e17c já contém o bloqueio ofensivo. Recarregar abas antigas para receber os novos painéis.
+
 > O suporte novo é de equipamento e persistência. Não inclui efeitos especiais de anéis, resistências ou modelo 3D de auxiliar.
 
 > A grade organiza visualmente os itens com w/h e expande em linhas adicionais. O limite do servidor permanece em 48 entradas. Ainda não há posições persistentes, arrastar itens ou painel expandido de efeitos. Ícones seguem o catálogo existente.
