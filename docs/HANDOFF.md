@@ -1,6 +1,6 @@
 # Handoff — Ponto Exato de Continuidade (Mu Mercedes)
 
-> Rodada de dados do servidor — Skills em feat/skills-igcn. O inventário de fontes IGCN está em SERVER_DATA.md. A próxima etapa é revisar lojas, posições e conversão dos NPCs restantes de Lorencia. Publicação das skills pendente.
+> Rodada de dados do servidor — Skills em feat/skills-igcn. O inventário de fontes IGCN está em SERVER_DATA.md. Os cinco testes passaram localmente e na VPS. No navegador da instância isolada, a Summoner aprendeu Chain Lightning no inventário e selecionou o terceiro slot após confirmação do servidor. Falta revisar lojas, posições e conversão dos NPCs restantes de Lorencia. Publicação das skills pendente.
 
 > Atualização de 17/12/2026 — Produção em 7a1d6d1, tag deploy/world94-hud-7a1d6d1. Backup verificado em /opt/mu-releases/public-7a1d6d1/before.tar.gz com before.sha256. O pacote passou pelo teste de oito slots na VPS, e 17 arquivos públicos foram comparados byte a byte via HTTPS após a publicação. O banco persistente fica fora do pacote. Próximos itens são definir a atribuição de E/R e o suporte do servidor para AG e SD.
 
