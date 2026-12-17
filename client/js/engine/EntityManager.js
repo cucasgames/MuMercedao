@@ -6,6 +6,7 @@ import {
     createSkinnedMeshesForSkeleton,
     bakeStaticBMD,
 } from './BMDLoader.js?v=15';
+import { weaponRotation } from './WeaponMount.js?v=1';
 
 // Visually + pelvisZ verified Season 22 player.bmd action indices:
 // 1=StopMale, 2=StopFemale, 4=StopSword, 10=StopWand,
@@ -346,7 +347,7 @@ export class EntityManager {
             } catch {}
         };
 
-        await attachItem('weapon', ent.rHandBone, 1.0, [0, -Math.PI / 2, 0], [0, 0, 0]);
+        await attachItem('weapon', ent.rHandBone, 1.0, weaponRotation(this.gameDb.items[eq.weapon?.key]), [0, 0, 0]);
         await attachItem('shield', ent.lHandBone, 1.0, [0, Math.PI / 2, 0], [0, 0, 0]);
         await attachItem('wing', ent.backBone, 1.05, [0, 0, 0], [0, 12, -18]);
     }
@@ -512,7 +513,34 @@ export class EntityManager {
 
     // ---------------- Combat VFX & Speech Bubbles ----------------
 
+    // A hit is a single event. Snapshots can return to idle immediately
+    // (player) or stay in attack range for many ticks (monster).
+    _strike(ent, actionId, cooldown) {
+        const action = ent?.actions.get(actionId);
+        if (!action) return;
+        const previous = ent.actions.get(ent.currentActionId);
+        if (previous && previous !== action) previous.fadeOut(0.07);
+        action.reset().setLoop(THREE.LoopOnce, 1);
+        action.clampWhenFinished = true;
+        const duration = action.getClip().duration;
+        action.timeScale = Math.max(ent.modelHolder ? 1.2 : 1, duration / (cooldown || duration));
+        if (previous !== action) action.fadeIn(0.07);
+        action.play();
+        ent.strike = action;
+        ent.currentActionId = actionId;
+    }
+
     handleCombatFx(ev, audio) {
+        if (ev.kind === 'player_hit') {
+            this._strike(this.monsters.get(ev.monsterId), 3, ev.cooldown);
+        } else if (ev.kind === 'swing' || ev.kind === 'skill') {
+            const player = this.players.get(ev.charId);
+            if (player) {
+                const caster = [0, 2, 5].includes(player.data.classId);
+                const id = ev.kind === 'skill' ? (caster ? 155 : 117) : (caster ? 163 : 113);
+                this._strike(player, id, ev.cooldown);
+            }
+        }
         const now = performance.now();
         if (ev.kind === 'hit' || ev.kind === 'player_hit') {
             const worldPos = this.terrain.tileToWorld(ev.x, ev.y, 155);
@@ -649,8 +677,12 @@ export class EntityManager {
             const isFem = ent.data.classId === 2 || ent.data.classId === 5;
             const inSafe = this.terrain.isSafeZone(ent.curX, ent.curY);
             const hasWeapon = !!(ent.data.equipment && ent.data.equipment.weapon);
-            const isCaster = ent.data.classId === 0 || ent.data.classId === 2 || ent.data.classId === 5;
             const hasWings = !!(ent.data.equipment && ent.data.equipment.wing);
+            if (ent.strike?.isRunning() && ent.state !== 'walk') {
+                ent.mixer.update(dt);
+                continue;
+            }
+            ent.strike = null;
             if (ent.state === 'walk') {
                 if (!inSafe && hasWings) {
                     this._playPlayerAction(ent, 79);
@@ -660,10 +692,6 @@ export class EntityManager {
                     if (act) act.timeScale = inSafe ? 0.78 : 1.08;
                     this._playPlayerAction(ent, walkId);
                 }
-            } else if (ent.state === 'attack') {
-                this._playPlayerAction(ent, isCaster ? 163 : 113);
-            } else if (ent.state === 'skill') {
-                this._playPlayerAction(ent, isCaster ? 155 : 117);
             } else {
                 if (inSafe) this._playPlayerAction(ent, isFem ? 2 : 1);
                 else if (ent.data.classId === 0 || ent.data.classId === 5) this._playPlayerAction(ent, 10);
@@ -688,9 +716,11 @@ export class EntityManager {
             while (diff < -Math.PI) diff += Math.PI * 2;
             ent.root.rotation.y += diff * Math.min(1, dt * 10);
 
-            if (ent.state === 'move') this._playMonsterAction(ent, 1);
-            else if (ent.state === 'attack') this._playMonsterAction(ent, 2);
-            else this._playMonsterAction(ent, 0);
+            // S22 monster actions 0/1 idle, 2 walk, 3/4 attack.
+            if (!ent.strike?.isRunning() || ent.state === 'move') {
+                ent.strike = null;
+                this._playMonsterAction(ent, ent.state === 'move' ? 2 : 0);
+            }
 
             if (ent.mixer) ent.mixer.update(dt);
         }

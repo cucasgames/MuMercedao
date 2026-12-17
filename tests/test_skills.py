@@ -84,6 +84,26 @@ class SkillTests(unittest.TestCase):
         self.assertEqual([m.hp for m in mobs], [835, 885, 918, 1000])
 
 
+    def test_one_animation_event_per_attacker_during_cooldown(self):
+        player = self.player(1)
+        mon = next(iter(self.world.monsters.values()))
+        mon.x = mon.home_x = player.char["x"] + 1
+        mon.y = mon.home_y = player.char["y"]
+        mon.hp = 1000
+        mon.atk_range = 2
+        self.world.monsters = {mon.id: mon}
+        self.world.pending_events.clear()
+        self.world._perform_player_attack(player, mon, self.world.compute_stats(player), None, 100)
+        with patch.object(self.world, "is_safe_zone", return_value=False):
+            for now in (100, 100.1, 100.2):
+                self.world._tick_monster(mon, 0.1, now)
+        swing, = [ev for ev in self.world.pending_events if ev.get("kind") == "swing"]
+        hit, = [ev for ev in self.world.pending_events if ev.get("kind") == "player_hit"]
+        self.assertEqual(swing["charId"], player.char["id"])
+        self.assertAlmostEqual(swing["cooldown"], player.next_atk_at - 100)
+        self.assertEqual(hit["monsterId"], mon.id)
+        self.assertAlmostEqual(hit["cooldown"], mon.next_atk_at - 100)
+
     def test_battle_points_limit_twisting_slash(self):
         player = self.player(1)
         stats = self.world.compute_stats(player)

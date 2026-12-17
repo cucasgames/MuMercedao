@@ -5,6 +5,7 @@ import {
     createSkinnedMeshesForSkeleton,
     bakeStaticBMD,
 } from './BMDLoader.js?v=15';
+import { weaponRotation } from './WeaponMount.js?v=1';
 
 import { loadCharacterWorld } from './CharacterWorld.js?v=3';
 
@@ -379,7 +380,7 @@ export class CharSelectStage {
             } catch {}
         };
 
-        await attach('weapon', rHand, [0, -Math.PI / 2, 0], [0, 0, 0]);
+        await attach('weapon', rHand, weaponRotation(this.gameDb.items[eq.weapon?.key]), [0, 0, 0]);
         await attach('shield', lHand, [0, Math.PI / 2, 0], [0, 0, 0]);
         await attach('wing', back, [0, 0, 0], [0, 12, -18]);
 

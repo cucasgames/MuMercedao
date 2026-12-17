@@ -923,7 +923,7 @@ class GameWorld:
 
         self.emit({
             "type": "combat_fx",
-            "kind": "skill" if use_skill else "swing",
+            "kind": "skill" if use_skill else "swing", "cooldown": cd,
             "charId": c["id"],
             "sx": c["x"], "sy": c["y"],
             "tx": primary.x, "ty": primary.y,
@@ -1093,6 +1093,7 @@ class GameWorld:
                     tc["hp"] = max(0, tc["hp"] - dmg)
                     self.emit({
                         "type": "combat_fx", "kind": "player_hit",
+                        "monsterId": mon.id, "cooldown": mon.next_atk_at - now,
                         "charId": tc["id"], "x": tc["x"], "y": tc["y"],
                         "dmg": dmg, "color": "#ff4444",
                     })
