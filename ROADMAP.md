@@ -37,9 +37,9 @@ Registro vivo de tudo que **já foi concluído** e tudo que está **agendado par
 
 ## 🐛 Lista de Correções & Ajustes de Fidelidade (Prioridade Atual)
 
-Itens identificados nos testes visuais no navegador e na comparação com o cliente oficial + referência `xulek/muonline-bmd-viewer`:
+Itens identificados nos testes visuais no navegador e na comparação com o cliente oficial + referência `xulek/muonline-bmd-viewer`, já com o **plano técnico de como implementar**:
 
-1. **Visual Oficial de Upgrade (`+0` a `+15`), Excellent (Rainbow) & Botas `+5`** *(usando texturas reais `Chrome01..02.OZJ`, `Shiny01..05.OZJ` e `Rainbow00.OZJ` do cliente S22)*:
+1. **Visual Oficial de Upgrade (`+0` a `+15`), Excellent (Rainbow) & Botas `+5`**:
    - **`+0` a `+2`**: textura/cor original normal.
    - **`+3` e `+4`**: tonalidade **vermelho escuro / bronze** (`PartObjectColor`).
    - **`+5` e `+6`**: tonalidade **azul escuro** + **Botas `+5` ou superior liberam corrida (`Run`)**, enquanto botas `< +5` fazem o personagem apenas andar (`Walk`).
@@ -48,18 +48,45 @@ Itens identificados nos testes visuais no navegador e na comparação com o clie
    - **`+11` e `+12`**: glow intenso + **flashes brancos periódicos** cortando o metal (`+11` full set ativa **linhas/anéis de energia** ao redor do personagem).
    - **`+13` a `+15`**: brilho máximo tipo **chrome polido incandescente** com pulsos rápidos (`+13/+15` full set ativa a **aura completa** envolvendo o corpo).
    - **Itens Excellent (Rainbow + Glow)**: camada **rainbow/iridescente** (`RENDER_CHROME` / reflexão arco-íris animada) **somada** ao glow do nível (`+7` a `+15` continua brilhando por cima do efeito rainbow!), além do efeito **Ancient**.
+   - **💡 Como implementar**:
+     - Exportar em `tools/build_assets.py` as texturas oficiais de `Data/Effect/` (`Chrome01.OZJ`, `Chrome02.OZJ`, `Shiny01.OZJ`, `shiny05.OZJ`, `Rainbow00.OZJ`, `Spark01.OZJ`) para `client/assets/textures/effect/`.
+     - Criar um `ShaderMaterial` / `onBeforeCompile` reutilizável em `EntityManager.js` (para `SkinnedMesh` de armaduras e `Mesh` de armas/escudos) usando *spherical environment mapping* (normal em *view-space* → UV) com uniforms `uItemLevel`, `uIsExcellent`, `uIsAncient` e `uTime`:
+       - Multiplicador de cor para `+3/+4` (vermelho escuro) e `+5/+6` (azul escuro).
+       - Pass aditivo com `Chrome01`/`Shiny05` para `+7..+15` (aumentando intensidade + pulso branco periódico em `+11+`).
+       - Pass aditivo separado com `Rainbow00.OZJ` + ciclo RGB `sin(uTime)` quando `uIsExcellent === 1`, preservando o glow do `uItemLevel`.
+     - **Botas `+5`**: em `server/world.py` (velocidade de movimento) e `EntityManager.js` (escolha entre `Walk` e `Run`), checar `equipped.boots?.level >= 5` fora da Safe Zone.
+     - **Aura Full Set (`+10/+11/+13`)**: verificar `min(helm, armor, pants, gloves, boots).level` e anexar um `THREE.Group` leve com sprites `Spark01.OZJ` orbitando (para `+10`), anéis aditivos girando (`+11`) e halo energético (`+13/+15`).
+
 2. **Animações do `player.bmd` Season 22** *(adiado a pedido, voltar depois dos ajustes visuais)*:
    - Mapear corretamente cada ação do `player.bmd` S22: `Idle`, `Walk` (Safe Zone / sem bota `+5`), `Run` (com bota `+5`), `Fly` (com Asa), `Attack` por tipo de arma (espada 1 mão, 2 mãos, cajado, arco/besta, cetro) e evitar ação de montaria/arco errada.
+   - **💡 Como implementar**:
+     - Usar o próprio `player.bmd` S22 (417 ações) comparando a tabela `PlayerAction` da Season 22 (`PLAYER_STOP_MALE`, `PLAYER_WALK_MALE`, `PLAYER_RUN`, `PLAYER_FLY`, `PLAYER_ATTACK_SWORD_RIGHT1`, `PLAYER_ATTACK_BOW`, `PLAYER_SKILL_HAND1`, etc.) e validar rapidamente em uma página de grade/preview local antes de travar o mapa `ACTION_MAP` em `EntityManager.js`.
+
 3. **Fidelidade Visual das Telas de Login e Seleção de Personagens**:
-   - Ajustar layout, câmera, cenário 3D, posição dos botões e elementos de UI conforme os prints reais do cliente MU Online que serão enviados.
+   - Ajustar layout, câmera, cenário 3D, posição dos botões e elementos de UI conforme os prints reais do cliente MU Online.
+   - **💡 Como implementar**:
+     - Em `CharSelectStage.js` e `css/style.css`, alinhar os 5 pedestais/posições dos heróis, ângulo/FOV da câmera, iluminação/fogueira, cenário 3D de fundo (ex.: cena real de `World74`/`World94` ou Lorencia/barco/castelo conforme os prints S22) e posicionar os sprites oficiais (`login_back.png`, `b_connect.png`, `b_create.png`, `b_delete.png`, `cha_id.png`) com proporção idêntica ao cliente.
+
 4. **Blending/Transparência de Objetos & Efeitos de Lorencia**:
    - Corrigir modo de blending (`AdditiveBlending` vs `AlphaTest`) em objetos de fogo/tochas/candelabros/bandeiras (ex.: o banner na parede do Bar da Lumen aparece com abas escuras sólidas em vez de recorte limpo).
-5. **NPCs de Lorencia (`manlower01.bmd` 404 & aparência)**:
-   - Verificar arquivo `manlower01.bmd` que deu `404` no preload de NPCs e conferir se algum NPC ficou sem perna/calça ou com rótulo sobreposto no canto superior esquerdo (ex.: `Hanzo` e `Shadow Phantom Soldier`).
-6. **Colisão/Recorte de Paredes e Câmera**:
-   - Garantir que placas de nomes de NPCs/personagens fora do campo próximo não fiquem amontoadas no topo da tela e ajustar ângulo/zoom padrão da câmera para bater com a perspectiva isométrica clássica do MU.
+   - **💡 Como implementar**:
+     - Em `BMDLoader.js` (`bakeStaticBMD`), detectar texturas com transparência real (`.png` vindas de `.OZT`) ativando `alphaTest: 0.35, transparent: false, side: THREE.DoubleSide`, e detectar texturas de efeito/luz (`fire`, `light`, `flame`, `glow`, `flare`, `candle`, `effect`) ativando `blending: THREE.AdditiveBlending, depthWrite: false, transparent: true`.
+
+5. **NPCs de Lorencia (`manlower01.bmd` 404) & Nomes na Tela**:
+   - Corrigir o `404` de `manlower01.bmd` no carregamento de NPCs e evitar que placas de nomes distantes se amontoem no canto superior esquerdo (ex.: `Hanzo` e `Shadow Phantom Soldier`).
+   - **💡 Como implementar**:
+     - Verificar o nome exato da calça masculina dos NPCs na pasta `Data/NPC/` do cliente S22 em `tools/build_assets.py` (provavelmente `manpant01.bmd` ou `pantmale01.bmd`) e corrigir o mapeamento em `EntityManager.js`.
+     - Em `EntityManager.js` (`updateLabels`), ocultar rótulos cuja distância 3D até o jogador exceda ~`1600` unidades (~16 tiles) ou que projetem fora do frustum (`ndc.x/y` fora de `[-0.96, 0.96]` ou `z > 1`), eliminando sobreposição nas bordas da tela.
+
+6. **Câmera & Perspectiva Clássica**:
+   - Ajustar ângulo/zoom padrão da câmera para bater com a perspectiva isométrica clássica do MU (permitindo ainda zoom/rotação suave no scroll e botão direito).
+   - **💡 Como implementar**:
+     - Calibrar `FOV` (~`35°`), `dist` e `height` em `main.js` (`updateCamera`) usando os valores do `CameraFOV = 35.0` e `CameraAngle` do cliente original.
+
 7. **Ajuste fino de Attachments por Tipo de Item**:
    - Conferir posição/rotação individual de escudos (mão esquerda), cajados, arcos/bestas e asas nos ossos do esqueleto S22 (além das espadas que já ficaram corretas com `-Y90`).
+   - **💡 Como implementar**:
+     - Manter uma tabela `ATTACH_OFFSETS` em `EntityManager.js` indexada por categoria de item (`sword`, `axe`, `mace`, `spear`, `bow`, `crossbow`, `staff`, `shield`, `wing`) com `{ boneIdx, rot, pos, scale }` para ajuste cirúrgico sem quebrar as espadas (`[0, -Math.PI/2, 0]`).
 
 ---
 
