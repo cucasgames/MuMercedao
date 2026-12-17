@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mu Mercedes — Season 22 Web 3D</title>
-    <link rel="stylesheet" href="css/style.css?v=20">
+    <link rel="stylesheet" href="css/style.css?v=21">
 </head>
 <body>
     <!-- 3D Viewport -->
@@ -226,12 +226,12 @@
         <!-- Floating Windows -->
         <div id="win-stats" class="mu-window hidden">
             <div class="win-title">
-                <span>⚔️ Personagem (C)</span>
-                <button class="win-close" data-close="win-stats">✕</button>
+                <span id="stat-name">Personagem</span>
+                <button class="win-close" aria-label="Fechar personagem" data-close="win-stats">✕</button>
             </div>
             <div class="win-body">
                 <div class="char-summary">
-                    <div id="stat-name" class="gold-text bold"></div>
+
                     <div id="stat-class" class="muted-text"></div>
                     <div class="stat-pills">
                         <span>Nível: <strong id="stat-level">1</strong></span>
@@ -244,27 +244,30 @@
                     <div>Defesa: <strong id="stat-def">0</strong></div>
                     <div>HP: <strong id="stat-hp">0/0</strong></div>
                     <div>MP: <strong id="stat-mp">0/0</strong></div>
+                    <div>AG <strong id="stat-ag"></strong></div>
+                    <div>SD <strong id="stat-sd"></strong></div>
+                    <div id="stat-detail">Intervalo de ataque <strong id="stat-cd"></strong></div>
                 </div>
                 <div id="stat-rows" class="stat-rows"></div>
                 <div class="win-footer-actions">
-                    <button id="btn-do-reset" class="btn-gold-sm">🔥 Fazer Reset (Lv.50+)</button>
+                    <button id="btn-do-reset" class="btn-gold-sm">Reset · Nv. 50+</button>
                 </div>
             </div>
         </div>
 
         <div id="win-inv" class="mu-window hidden">
             <div class="win-title">
-                <span>🎒 Inventário & Equipamentos (I)</span>
-                <button class="win-close" data-close="win-inv">✕</button>
+                <span>Inventário</span>
+                <button class="win-close" aria-label="Fechar inventário" data-close="win-inv">✕</button>
             </div>
             <div class="win-body">
-                <div class="inv-hint">Clique no item para Equipar, Beber Poção ou Aprimorar arma com Joia (Bless/Soul)</div>
                 <div class="equip-grid" id="equip-grid"></div>
+                <div class="inv-grid" id="inv-grid"></div>
                 <div class="zen-bar">
-                    <span>💰 Zen:</span>
+                    <span>Zen</span>
                     <strong id="inv-zen" class="gold-text">0</strong>
                 </div>
-                <div class="inv-grid" id="inv-grid"></div>
+
             </div>
         </div>
 
@@ -343,6 +346,6 @@
         </div>
     </div>
 
-    <script type="module" src="js/main.js?v=31"></script>
+    <script type="module" src="js/main.js?v=32"></script>
 </body>
 </html>

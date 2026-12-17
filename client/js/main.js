@@ -381,6 +381,15 @@ class MuWebClient {
 
     // ---------------- Auth & Character Select ----------------
 
+    togglePanel(panel) {
+        const target = $('win-' + panel);
+        if (target.classList.contains('hidden') && window.innerWidth < 560) {
+            $(panel === 'inv' ? 'win-stats' : 'win-inv').classList.add('hidden');
+        }
+        target.classList.toggle('hidden');
+        if (!target.classList.contains('hidden')) this.updateLiveBars();
+    }
+
     bindUI() {
         // Stage 2: Server Group & Channel Selection (real MU flow!)
         $('btn-srv-group')?.addEventListener('click', () => {
@@ -544,8 +553,8 @@ class MuWebClient {
         $('btn-minimap').addEventListener('click', () => this.toggleMinimap());
         $('btn-switch-char').addEventListener('click', () => this.disconnectToCharSelect());
 
-        $('btn-open-stats').addEventListener('click', () => $('win-stats').classList.toggle('hidden'));
-        $('btn-open-inv').addEventListener('click', () => $('win-inv').classList.toggle('hidden'));
+        $('btn-open-stats').addEventListener('click', () => this.togglePanel('stats'));
+        $('btn-open-inv').addEventListener('click', () => this.togglePanel('inv'));
         $('btn-buff-quick').addEventListener('click', () => this.send({ type: 'npc_interact', npcId: 257 }));
         $('btn-do-reset').addEventListener('click', () => this.send({ type: 'reset' }));
         $('btn-pot-hp').addEventListener('click', () => this.drinkPotion('hp'));
@@ -598,8 +607,8 @@ class MuWebClient {
         window.addEventListener('keydown', (e) => {
             if (!this.selfChar || document.activeElement?.tagName === 'INPUT') return;
             const k = e.key.toLowerCase();
-            if (k === 'c') $('win-stats').classList.toggle('hidden');
-            else if (k === 'i' || k === 'v') $('win-inv').classList.toggle('hidden');
+            if (k === 'c') this.togglePanel('stats');
+            else if (k === 'i' || k === 'v') this.togglePanel('inv');
             else if (k === 'h') this.send({ type: 'toggle_autohunt' });
             else if (k === 'q') this.drinkPotion('hp');
             else if (k === 'w') this.drinkPotion('mp');
@@ -889,6 +898,16 @@ class MuWebClient {
     updateLiveBars() {
         const c = this.selfChar;
         if (!c) return;
+        if (!$('win-stats').classList.contains('hidden')) {
+            $('stat-hp').textContent = c.hp + '/' + c.maxHp;
+            $('stat-mp').textContent = c.mp + '/' + c.maxMp;
+            $('stat-level').textContent = c.level;
+            $('stat-ag').textContent = c.ag + '/' + c.maxAg;
+            $('stat-sd').textContent = c.sd + '/' + c.maxSd;
+            $('stat-cd').textContent = c.atkCd?.toFixed(2).replace('.', ',') + ' s';
+            $('stat-points').textContent = c.points;
+        }
+        if (!$('win-inv').classList.contains('hidden')) $('inv-zen').textContent = c.zen.toLocaleString('pt-BR');
         const hpPct = Math.max(0, Math.min(100, (c.hp / Math.max(1, c.maxHp)) * 100));
         const mpPct = Math.max(0, Math.min(100, (c.mp / Math.max(1, c.maxMp)) * 100));
         const expPct = Math.max(0, Math.min(100, (c.exp / Math.max(1, c.expNext || 100)) * 100));
@@ -1087,17 +1106,14 @@ class MuWebClient {
             const idef = eq ? this.gameDb.items[eq.key] : null;
             const div = document.createElement('div');
             div.className = 'eq-slot';
+            div.style.gridArea = slot;
+            div.style.backgroundImage = 'url(assets/ui/panels/' + slot + '.png)';
+            div.title = label;
             if (eq && idef) {
                 const lvl = eq.level ? ` +${eq.level}` : '';
-                div.innerHTML = `
-                    <span class="slot-lbl">${label}</span>
-                    ${idef.icon ? `<img src="${idef.icon}" alt="">` : '<span>⚔️</span>'}
-                    <span class="it-nm">${idef.name}${lvl}</span>
-                `;
+                div.innerHTML = idef.icon ? `<img src="${idef.icon}" alt="${idef.name}">` : idef.name;
                 div.title = `${idef.name}${lvl} (Clique para desequipar)`;
                 div.addEventListener('click', () => this.send({ type: 'unequip', slot }));
-            } else {
-                div.innerHTML = `<span class="slot-lbl">${label}</span><span class="muted-text">—</span>`;
             }
             eqGrid.appendChild(div);
         }
@@ -1110,11 +1126,12 @@ class MuWebClient {
             const isJewel = ['14:13', '14:14', '14:16'].includes(it.key);
             const lvl = it.level ? ` +${it.level}` : '';
             const div = document.createElement('div');
+            div.style.gridColumn = 'span ' + Math.min(8, Math.max(1, idef.w || 1));
+            div.style.gridRow = 'span ' + Math.max(1, idef.h || 1);
             div.className = `inv-item ${isJewel ? 'jewel' : ''}`;
             div.innerHTML = `
                 ${(it.qty || 1) > 1 ? `<span class="inv-qty">x${it.qty}</span>` : ''}
-                ${idef.icon ? `<img src="${idef.icon}" alt="">` : '<span>📦</span>'}
-                <div class="inv-nm">${idef.name}${lvl}</div>
+                ${idef.icon ? `<img src="${idef.icon}" alt="${idef.name}${lvl}">` : `<span class="inv-nm">${idef.name}</span>`}
             `;
             const learnedSkill = this.gameDb.skills[String(idef.learnSkill)];
             div.title = learnedSkill

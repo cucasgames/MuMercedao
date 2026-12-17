@@ -793,3 +793,63 @@ input { user-select: text; }
     #toast-container { top: 92px; }
     #chat-panel { width: 270px; max-width: 54vw; }
 }
+/* S22 GFx panels */
+#win-inv, #win-stats {
+    top: 39px; width: min(264px, 98vw); max-height: calc(100dvh - 116px);
+    color: #cfcbc5; border: 0; border-radius: 0; box-shadow: none;
+    background: transparent url(../assets/ui/panels/body.png) center bottom / 100% calc(100% - 56px) no-repeat;
+    font: 12px Arial, sans-serif;
+}
+#win-stats { left: 5px; }
+#win-inv { right: 5px; }
+:is(#win-stats,#win-inv) .win-title {
+    flex: 0 0 60px; padding: 25px 36px 0; position: relative; justify-content: center;
+    background: url(../assets/ui/panels/title.png) center / 100% 100% no-repeat;
+    border: 0; font: 13px Arial, sans-serif; color: #ffd562;
+}
+:is(#win-stats,#win-inv) .win-close {
+    position: absolute; right: 15px; top: 31px; font-size: 0; width: 24px; height: 24px;
+    background: url(../assets/ui/panels/close.png) center / 19px no-repeat;
+}
+.win-close:hover { filter: brightness(1.8); }
+:is(#win-stats,#win-inv) .win-body { padding: 5px 16px 18px; scrollbar-width: thin; scrollbar-color: #78532d #100d09; }
+#win-stats strong { color: #e8bd56; font-weight: normal; }
+#win-stats .char-summary, #win-stats .stat-derived, #win-stats .stat-rows {
+    border: 1px solid #493521; border-radius: 1px; padding: 7px; background: #08060499;
+    margin-bottom: 5px; line-height: 1.55;
+}
+#stat-class { color: #ffce65; }
+.stat-pills { font-size: 11px; }
+#win-stats .stat-row { background: #272629aa; border-radius: 0; padding: 4px; font-size: 12px; }
+#win-stats .btn-stat { padding: 3px; min-width: 24px; }
+#win-stats .stat-add-group { gap: 2px; }
+#win-stats .win-footer-actions { margin-top: 4px; }
+#win-stats .stat-derived { font-size: 11px; gap: 3px; }
+#stat-detail { grid-column: 1/-1; }
+#equip-grid {
+    display: grid; grid-template: ". helm wing" 46px "weapon armor shield" 66px "gloves pants boots" 46px / 1fr 1fr 1fr;
+    margin: 0 auto 9px; gap: 4px; align-items: center; justify-items: center;
+}
+#equip-grid .eq-slot {
+    width: 48px; height: 100%; min-height: 0; border: none; background: transparent center / 100% 100% no-repeat;
+    padding: 4px; font-size: 10px; overflow: hidden;
+}
+#equip-grid .eq-slot:last-child { width: 74px; }
+#equip-grid .eq-slot:hover { filter: brightness(1.6); }
+#inv-grid {
+    display: grid; grid-template-columns: repeat(8,minmax(0,1fr)); grid-template-rows: repeat(8,24px);
+    grid-auto-rows: 24px; grid-auto-flow: dense; gap: 0; width: min(192px,100%); margin: auto;
+    background: #090806 url(../assets/ui/panels/cells.png) center top / 100% 24px repeat-y;
+}
+#inv-grid .inv-item {
+    background: #35511350; padding: 1px; min-height: 0; min-width: 0; border: none; border-radius: 0;
+}
+#inv-grid .inv-item:hover { background: #b591414d; outline: 1px solid #cea353; }
+#inv-grid img, #equip-grid img { max-width: 100%; max-height: 100%; object-fit: contain; }
+#inv-grid .inv-qty { right: 1px; top: 0; text-shadow: 1px 1px 2px black; }
+#inv-grid .inv-nm { overflow: hidden; font-size: 9px; max-width: 100%; }
+#win-inv .zen-bar {
+    margin: 5px auto 0; width: min(192px,100%); padding: 4px 5px 4px 29px;
+    background: #0c0907 url(../assets/ui/panels/zen.png) 2px center / 22px no-repeat;
+    border-radius: 0; font-size: 12px;
+}
