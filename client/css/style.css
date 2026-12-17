@@ -853,3 +853,8 @@ input { user-select: text; }
     background: #0c0907 url(../assets/ui/panels/zen.png) 2px center / 22px no-repeat;
     border-radius: 0; font-size: 12px;
 }
+@media (max-height: 600px) {
+    #inv-grid { width: min(168px,100%); grid-template-rows: repeat(8,21px); grid-auto-rows: 21px; background-size: 100% 21px; }
+    #win-inv .zen-bar { width: min(168px,100%); }
+    #win-stats .stat-rows { gap: 4px; }
+}
