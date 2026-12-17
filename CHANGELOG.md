@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Inventário com dois anéis, escolha de substituição, pingente e auxiliar.
+
 - Ficha e inventário com moldura GFx S22, atributos do servidor e grade de oito colunas.
 
 ## [deploy/lorencia-9a0025f] — 2026-12-17

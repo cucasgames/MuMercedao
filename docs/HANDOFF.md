@@ -1,5 +1,7 @@
 # Handoff — Ponto Exato de Continuidade (Mu Mercedes)
 
+> 8d7c1bd em feat/paineis-s22. Validados 13 testes na VPS e equipar, substituir e retirar acessórios no navegador. Produção ainda em 9a0025f.
+
 > Branch feat/paineis-s22, código 3e2e26b. Ficha C e inventário I/V usam regiões de InventoryFrame_I1.ozd exportadas por tools/build_panels.py. Produção em 9a0025f. Não incluir quests nesta rodada.
 
 > Produção em 9a0025f, tag deploy/lorencia-9a0025f. Backup anterior em /opt/mu-releases/public-9a0025f/before.tar.gz com before.sha256. Serviço ativo, banco preservado, 12 testes na VPS e 13 arquivos públicos conferidos. Próxima etapa é coletar o retorno dos jogadores.

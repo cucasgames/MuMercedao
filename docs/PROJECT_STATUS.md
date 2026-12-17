@@ -1,5 +1,7 @@
 # Status do Projeto — Mu Mercedes
 
+> Dois anéis independentes, pingente e auxiliar com requisitos, troca e persistência. Classificação pelo Slot da seção 13 de ItemList.xml.
+
 > Ficha à esquerda e mochila à direita com atalhos preservados. Oito espaços de equipamento e grade de oito colunas com dimensões dos itens. Testes em instância isolada da VPS com personagem temporário.
 
 > Publicados em 9a0025f o HUD, AG/SD, câmera e iluminação, animações, lojas, rosto do mago e troca automática das armas em zona segura.
