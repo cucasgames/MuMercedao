@@ -176,6 +176,8 @@ void main() {
 }
 `;
 
+const ROOF_OBJECT_TYPES = new Set([125, 126]); // HouseWall05, HouseWall06 (enterable building roofs)
+
 export class LorenciaTerrain {
     constructor(data) {
         this.data = data;
@@ -189,6 +191,7 @@ export class LorenciaTerrain {
         this.material = null;
         this.objectsGroup = new THREE.Group();
         this.objectsGroup.name = 'lorencia_objects';
+        this.roofBuildings = [];
     }
 
     getHeightAt(tx, ty) {
@@ -318,6 +321,7 @@ export class LorenciaTerrain {
         const mat4 = new THREE.Matrix4();
         const pos = new THREE.Vector3();
         const scl = new THREE.Vector3();
+        const roofEntries = [];
 
         // Load in small concurrent batches so UI stays responsive
         const batchSize = 10;
@@ -329,32 +333,141 @@ export class LorenciaTerrain {
                 try {
                     const bmd = await fetchBMD(url, { bindPoseOnly: true });
                     const parts = bakeStaticBMD(bmd, 'assets/textures/object1', this.data.objectTextures);
-                    for (const part of parts) {
-                        const im = new THREE.InstancedMesh(part.geometry, part.material, list.length);
+                    if (ROOF_OBJECT_TYPES.has(otype)) {
+                        // Individual meshes for building roofs so they fade smoothly when player enters!
                         for (let k = 0; k < list.length; k++) {
                             const [, px, py, pz, ax, ay, az, sc] = list[k];
-                            pos.set(px, pz, TERRAIN_WORLD_SIZE - py);
-                            const q = mapObjectAngleToQuaternion(ax, ay, az);
+                            const grp = new THREE.Group();
+                            grp.position.set(px, pz, TERRAIN_WORLD_SIZE - py);
+                            grp.quaternion.copy(mapObjectAngleToQuaternion(ax, ay, az));
                             const s = Math.max(0.05, sc || 1.0);
-                            scl.set(s, s, s);
-                            mat4.compose(pos, q, scl);
-                            im.setMatrixAt(k, mat4);
+                            grp.scale.set(s, s, s);
+                            const mats = [];
+                            for (const part of parts) {
+                                const mat = part.material.clone();
+                                const mesh = new THREE.Mesh(part.geometry, mat);
+                                grp.add(mesh);
+                                mats.push(mat);
+                            }
+                            this.objectsGroup.add(grp);
+                            grp.updateMatrixWorld(true);
+                            const box = new THREE.Box3().setFromObject(grp);
+                            roofEntries.push({
+                                grp,
+                                mats,
+                                cx: grp.position.x,
+                                cz: grp.position.z,
+                                box,
+                            });
                         }
-                        im.instanceMatrix.needsUpdate = true;
-                        im.computeBoundingSphere();
-                        this.objectsGroup.add(im);
+                    } else {
+                        for (const part of parts) {
+                            const im = new THREE.InstancedMesh(part.geometry, part.material, list.length);
+                            for (let k = 0; k < list.length; k++) {
+                                const [, px, py, pz, ax, ay, az, sc] = list[k];
+                                pos.set(px, pz, TERRAIN_WORLD_SIZE - py);
+                                const q = mapObjectAngleToQuaternion(ax, ay, az);
+                                const s = Math.max(0.05, sc || 1.0);
+                                scl.set(s, s, s);
+                                mat4.compose(pos, q, scl);
+                                im.setMatrixAt(k, mat4);
+                            }
+                            im.instanceMatrix.needsUpdate = true;
+                            im.computeBoundingSphere();
+                            this.objectsGroup.add(im);
+                        }
                     }
                 } catch {}
                 done++;
                 if (onProgress) onProgress(done, types.length);
             }));
         }
+
+        // Cluster nearby roof pieces into enterable buildings (e.g., Lumen's Bar, West Tavern)
+        this._buildRoofClusters(roofEntries);
         return this.objectsGroup;
     }
 
-    update(elapsed) {
+    _buildRoofClusters(entries) {
+        this.roofBuildings = [];
+        const visited = new Array(entries.length).fill(false);
+        const CLUSTER_DIST_SQ = 650 * 650; // ~6.5 tiles connects all tiles of the same building roof
+        const DOOR_PAD = 65; // Start fading smoothly right at the doorway threshold
+
+        for (let i = 0; i < entries.length; i++) {
+            if (visited[i]) continue;
+            visited[i] = true;
+            const queue = [entries[i]];
+            const cluster = [];
+            while (queue.length > 0) {
+                const cur = queue.shift();
+                cluster.push(cur);
+                for (let j = 0; j < entries.length; j++) {
+                    if (visited[j]) continue;
+                    const dx = entries[j].cx - cur.cx;
+                    const dz = entries[j].cz - cur.cz;
+                    if (dx * dx + dz * dz <= CLUSTER_DIST_SQ) {
+                        visited[j] = true;
+                        queue.push(entries[j]);
+                    }
+                }
+            }
+
+            let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
+            const groups = [];
+            const materials = [];
+            for (const item of cluster) {
+                minX = Math.min(minX, item.box.min.x);
+                maxX = Math.max(maxX, item.box.max.x);
+                minZ = Math.min(minZ, item.box.min.z);
+                maxZ = Math.max(maxZ, item.box.max.z);
+                groups.push(item.grp);
+                materials.push(...item.mats);
+            }
+            this.roofBuildings.push({
+                minX: minX - DOOR_PAD,
+                maxX: maxX + DOOR_PAD,
+                minZ: minZ - DOOR_PAD,
+                maxZ: maxZ + DOOR_PAD,
+                groups,
+                materials,
+                opacity: 1.0,
+            });
+        }
+    }
+
+    update(elapsed, playerWorldPos = null, dt = 0.016) {
         if (this.material) {
             this.material.uniforms.uTime.value = elapsed;
+        }
+        if (this.roofBuildings.length > 0) {
+            const step = Math.min(1, Math.max(0.01, dt));
+            for (const b of this.roofBuildings) {
+                const inside = Boolean(
+                    playerWorldPos &&
+                    playerWorldPos.x >= b.minX && playerWorldPos.x <= b.maxX &&
+                    playerWorldPos.z >= b.minZ && playerWorldPos.z <= b.maxZ
+                );
+                const target = inside ? 0.0 : 1.0;
+                if (Math.abs(b.opacity - target) < 0.001) continue;
+
+                const speed = inside ? 8.0 : 5.5;
+                b.opacity += (target - b.opacity) * Math.min(1, step * speed);
+                if (b.opacity < 0.02) b.opacity = 0.0;
+                else if (b.opacity > 0.98) b.opacity = 1.0;
+
+                const visible = b.opacity > 0.01;
+                const fading = visible && b.opacity < 0.99;
+                for (const g of b.groups) g.visible = visible;
+                for (const m of b.materials) {
+                    m.opacity = b.opacity;
+                    if (m.transparent !== fading) {
+                        m.transparent = fading;
+                        m.depthWrite = !fading;
+                        m.needsUpdate = true;
+                    }
+                }
+            }
         }
     }
 }

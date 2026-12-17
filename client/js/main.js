@@ -1,5 +1,5 @@
 import * as THREE from '../vendor/three.module.js';
-import { LorenciaTerrain, TERRAIN_SIZE } from './engine/TerrainBuilder.js';
+import { LorenciaTerrain, TERRAIN_SIZE } from './engine/TerrainBuilder.js?v=11';
 import { EntityManager } from './engine/EntityManager.js?v=10';
 import { AudioManager } from './engine/AudioManager.js?v=10';
 import { CharSelectStage } from './engine/CharSelectStage.js?v=10';
@@ -138,7 +138,10 @@ class MuWebClient {
             if (this.charStage?.active) {
                 this.charStage.update(dt, sec, this.camera);
             } else {
-                if (this.terrain) this.terrain.update(sec);
+                const focusPos = (this.selfChar && this.entities)
+                    ? this.entities.players.get(this.selfChar.id)?.root.position || null
+                    : null;
+                if (this.terrain) this.terrain.update(sec, focusPos, dt);
                 if (this.entities) {
                     this.entities.update(dt, this.camera, this.selectedMonsterId);
                 }
