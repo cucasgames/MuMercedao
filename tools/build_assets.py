@@ -640,6 +640,24 @@ def import_igcn_s22_database() -> dict:
         if nid not in seen_npcs:
             lorencia_npcs.append({"id": nid, "x": nx, "y": ny, "dir": ndir, **NPC_MODEL_MAP[nid]})
 
+    # Preserve XML order and variants. ItemList also contains shop-only
+    # scrolls above the usual web importer index limit.
+    shops = {}
+    shop_keys = set()
+    for shop_id, name, filename in (
+        ("hanzo", "Ferraria do Hanzo", "NPC(251)_Hanzo_the_Blacksmith.xml"),
+        ("lumen", "Bar da Lumen", "NPC(255)_Lumen_the_Barmaid.xml"),
+        ("pasi", "Loja Mágica do Pasi", "NPC(254)_Pasi_the_Mage.xml"),
+    ):
+        offers = []
+        for entry in ET.parse(S22_SERVER / "Shops" / filename).iter("Item"):
+            a = entry.attrib
+            key = f"{int(a['Cat'])}:{int(a['Index'])}"
+            shop_keys.add(key)
+            offers.append({"key": key, "level": _int(a, "Level"),
+                           "durability": _int(a, "Durability"), "skill": _int(a, "Skill")})
+        shops[shop_id] = {"name": name, "offers": offers}
+
     # 4. Authentic Items from IGCN Items/ItemList.xml (real stats, real requirements, real ModelFile!)
     items: Dict[str, dict] = {}
     slot_names = {
@@ -657,10 +675,10 @@ def import_igcn_s22_database() -> dict:
             idx = _int(a, "Index", -1)
             if idx < 0:
                 continue
-            if idx > 45 and not (sec == 14 and idx in (13, 14, 16, 22)):
+            if idx > 45 and f"{sec}:{idx}" not in shop_keys:
                 continue
             key = f"{sec}:{idx}"
-            slot = slot_names.get(sec, "misc")
+            slot = "misc" if sec == 12 and idx > 45 else slot_names.get(sec, "misc")
             drop_lvl = _int(a, "DropLevel", 1)
             dmg_min = _int(a, "DamageMin", 0)
             dmg_max = _int(a, "DamageMax", 0)
@@ -777,35 +795,10 @@ def import_igcn_s22_database() -> dict:
         if key in items and str(skill_id) in skills:
             items[key]["learnSkill"] = skill_id
 
-    # 6. Authentic NPC Shops from IGCN Shops/NPC(*.xml)
-    def parse_igcn_shop(filename: str) -> List[str]:
-        p = S22_SERVER / "Shops" / filename
-        out: List[str] = []
-        if not p.exists():
-            return out
-        root = ET.parse(p).getroot()
-        for it_el in root.iter("Item"):
-            k = f"{_int(it_el.attrib, 'Cat')}:{_int(it_el.attrib, 'Index')}"
-            if k in items and k not in out:
-                out.append(k)
-        return out
-
-    hanzo_items = parse_igcn_shop("NPC(251)_Hanzo_the_Blacksmith.xml")
-    lumen_items = parse_igcn_shop("NPC(255)_Lumen_the_Barmaid.xml")
-    pasi_items = parse_igcn_shop("NPC(254)_Pasi_the_Mage.xml")
-    # Ensure potions + classic starter gear are always stocked neatly
-    for k in ["14:0", "14:1", "14:2", "14:3", "14:4", "14:5", "14:6"]:
-        if k in items and k not in lumen_items:
-            lumen_items.insert(0, k)
-    for k in ["12:0", "12:1", "12:2"]:
-        if k in items and k not in pasi_items:
-            pasi_items.append(k)
-
-    shops = {
-        "hanzo": {"name": "Ferraria do Hanzo (IGCN S22)", "items": hanzo_items},
-        "lumen": {"name": "Bar da Lumen (Poções S22)", "items": lumen_items},
-        "pasi":  {"name": "Loja Mágica do Pasi (IGCN S22)", "items": pasi_items},
-    }
+    for shop in shops.values():
+        for offer in shop["offers"]:
+            if offer["key"] not in items:
+                raise ValueError(f"Missing ItemList entry for {offer}")
 
     db = {
         "source": "IGCN Season 22.1.1.0",

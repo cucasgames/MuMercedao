@@ -198,7 +198,7 @@ class MuWebClient {
     }
 
     async prepareCharacterSelect() {
-        this.gameDb ??= await this.getAssetJson('assets/data/game_db.json?v=4');
+        this.gameDb ??= await this.getAssetJson('assets/data/game_db.json?v=5');
         const entities = new EntityManager(this.scene, null, this.gameDb, $('labels-layer'));
         await entities.loadCharacterAssets();
         this.entities = entities;
@@ -372,7 +372,8 @@ class MuWebClient {
     onClickNpc(npc) {
         this.audio.play('click', 0.4);
         if (npc.role === 'shop' && npc.shopId) {
-            this.openShop(npc.shopId);
+            this.selectedMonsterId = null;
+            this.send({ type: 'shop_open', shopId: npc.shopId });
         } else {
             this.send({ type: 'npc_interact', npcId: npc.id });
         }
@@ -551,7 +552,10 @@ class MuWebClient {
         $('btn-pot-mp').addEventListener('click', () => this.drinkPotion('mp'));
 
         document.querySelectorAll('.win-close').forEach(btn => {
-            btn.addEventListener('click', () => $(btn.dataset.close).classList.add('hidden'));
+            btn.addEventListener('click', () => {
+                if (btn.dataset.close === 'win-shop') this.send({ type: 'shop_close' });
+                $(btn.dataset.close).classList.add('hidden');
+            });
         });
 
         $('chat-form').addEventListener('submit', (e) => {
@@ -608,6 +612,7 @@ class MuWebClient {
             } else if (k === 'escape') {
                 $('win-stats').classList.add('hidden');
                 $('win-inv').classList.add('hidden');
+                if (this.currentShopId) this.send({ type: 'shop_close' });
                 $('win-shop').classList.add('hidden');
             }
         });
@@ -802,6 +807,7 @@ class MuWebClient {
         $('win-stats').classList.add('hidden');
         $('win-inv').classList.add('hidden');
         $('win-shop').classList.add('hidden');
+        this.currentShopId = null;
         $('auth-screen').classList.remove('hidden');
         this.loadCharacterSelect();
     }
@@ -814,6 +820,7 @@ class MuWebClient {
 
     onServerMessage(msg) {
         if (msg.type === 'self_update') {
+            this.sellPrices = msg.sellPrices || {};
             this.selfChar = msg.char;
             if (msg.toast) this.showToast(msg.toast);
             if (msg.sfx) this.audio.play(msg.sfx, 0.45);
@@ -834,6 +841,11 @@ class MuWebClient {
                     points: selfSnap.points, buffSec: selfSnap.buffSec, autoHunt: selfSnap.autoHunt,
                 });
                 this.updateLiveBars();
+                if (selfSnap.shopId !== this.currentShopId) {
+                    this.currentShopId = selfSnap.shopId;
+                    if (selfSnap.shopId) this.openShop(selfSnap.shopId);
+                    else $('win-shop').classList.add('hidden');
+                }
             }
             if (this.entities && this.selfChar) {
                 this.entities.syncPlayers(this.lastPlayers, this.selfChar.id);
@@ -1120,20 +1132,25 @@ class MuWebClient {
         $('shop-title').textContent = `🛒 ${shop.name}`;
         const list = $('shop-items');
         list.innerHTML = '';
-        for (const key of shop.items) {
+        for (const [index, offer] of shop.offers.entries()) {
+            const key = offer.key;
             const idef = this.gameDb.items[key];
             if (!idef) continue;
             const row = document.createElement('div');
             row.className = 'shop-row';
+            const name = idef.name + (offer.level ? ' +' + offer.level : '');
+            const detail = [offer.skill ? 'Skill' : '', offer.durability ? 'Dur. ' + offer.durability : ''].filter(Boolean).join(' · ');
+            row.title = [name, detail].filter(Boolean).join(' · ');
             row.innerHTML = `
-                ${idef.icon ? `<img src="${idef.icon}" alt="">` : '<span>🗡️</span>'}
+                ${idef.icon ? `<img src="${idef.icon}" alt="">` : ''}
                 <div class="shop-info">
-                    <div class="sn">${idef.name}</div>
+                    <div class="sn">${name}</div>
+                    ${detail ? `<small>${detail}</small>` : ''}
                     <div class="sp">${idef.price.toLocaleString()} Zen</div>
                 </div>
             `;
             row.addEventListener('click', () => {
-                this.send({ type: 'shop_buy', shopId, itemKey: key });
+                this.send({ type: 'shop_buy', shopId, offer: index });
             });
             list.appendChild(row);
         }
@@ -1150,7 +1167,10 @@ class MuWebClient {
             const chip = document.createElement('button');
             chip.className = 'sell-chip';
             chip.textContent = `${idef.name}${it.level ? ` +${it.level}` : ''}${(it.qty || 1) > 1 ? ` x${it.qty}` : ''}`;
-            chip.addEventListener('click', () => this.send({ type: 'shop_sell', uid: it.uid }));
+            const value = this.sellPrices[it.uid];
+            chip.disabled = !value;
+            if (value) chip.textContent += ' · ' + value.toLocaleString() + ' Zen';
+            chip.addEventListener('click', () => this.send({ type: 'shop_sell', shopId: this.currentShopId, uid: it.uid }));
             box.appendChild(chip);
         }
     }

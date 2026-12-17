@@ -83,6 +83,7 @@ class PlayerSession:
     state: str = "idle"  # idle, walk, attack, skill
     path: List[Tuple[int, int]] = field(default_factory=list)
     target_monster_id: Optional[int] = None
+    shop_id: Optional[str] = None
     active_skill_id: Optional[int] = None
     next_atk_at: float = 0.0
     ag: int = 0
@@ -393,10 +394,55 @@ class GameWorld:
             return None
         return self.game_db["skills"].get(str(skill_id))
 
+    def _merchant(self, shop_id):
+        return next((npc for npc in self.game_db["lorenciaNpcs"]
+                     if npc.get("shopId") == shop_id and npc["role"] == "shop"), None)
+
+    @staticmethod
+    def _near_merchant(c, npc):
+        # Web interaction radius includes Lumen behind the blocked bar tiles.
+        return math.hypot(c["x"] - npc["x"], c["y"] - npc["y"]) <= 3
+
+    def _open_shop(self, sess, shop_id):
+        npc = self._merchant(shop_id)
+        if not npc or sess.auto_hunt:
+            return {"type": "toast", "text": "Desative o Helper para negociar." if sess.auto_hunt else "Loja indisponível."}
+        c = sess.char
+        path = []
+        if not self._near_merchant(c, npc):
+            path = self.find_path(round(c["x"]), round(c["y"]), npc["x"], npc["y"])
+            end = next((i for i, (x, y) in enumerate(path)
+                        if self._near_merchant({"x": x, "y": y}, npc)), None)
+            if end is None:
+                return {"type": "toast", "text": "Chegue mais perto do comerciante."}
+            path = path[:end + 1]
+        sess.target_monster_id = None
+        sess.path = path
+        sess.shop_id = shop_id
+        return None
+
+    def _active_shop(self, sess):
+        if sess.shop_id and not sess.path:
+            npc = self._merchant(sess.shop_id)
+            if npc and self._near_merchant(sess.char, npc):
+                return sess.shop_id
+        return None
+
+    def _sell_price(self, item):
+        idef = self.game_db["items"].get(item["key"])
+        return max(25, int(idef["price"] * 0.35)) * item.get("qty", 1) if idef else 0
+
     def handle_action(self, sess: PlayerSession, msg: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         action = msg.get("type")
         c = sess.char
         now = time.time()
+
+        if action in ("move", "attack", "warp", "toggle_autohunt", "shop_close", "pickup"):
+            sess.shop_id = None
+        if action == "shop_close":
+            return None
+        if action == "shop_open":
+            return self._open_shop(sess, str(msg.get("shopId", "")))
 
         if action == "move":
             gx = int(round(float(msg.get("x", c["x"]))))
@@ -470,17 +516,23 @@ class GameWorld:
                 return self.build_self_payload(sess)
             return None
 
+        if action in ("shop_buy", "shop_sell"):
+            shop_id = self._active_shop(sess)
+            if not shop_id or msg.get("shopId") != shop_id:
+                return {"type": "toast", "text": "Aproxime-se e abra a loja do comerciante."}
+
         if action == "shop_buy":
-            shop_id = str(msg.get("shopId", ""))
-            item_key = str(msg.get("itemKey", ""))
-            shop = self.game_db["shops"].get(shop_id)
-            idef = self.game_db["items"].get(item_key)
-            if not shop or not idef or item_key not in shop["items"]:
-                return {"type": "toast", "text": "Item não disponível nesta loja."}
+            offers = self.game_db["shops"][shop_id]["offers"]
+            index = msg.get("offer")
+            if type(index) is not int or not 0 <= index < len(offers):
+                return {"type": "toast", "text": "Oferta indisponível."}
+            offer = offers[index]
+            item_key = offer["key"]
+            idef = self.game_db["items"][item_key]
             price = int(idef["price"])
             if c["zen"] < price:
                 return {"type": "toast", "text": f"Zen insuficiente! Precisa de {price:,} Zen."}
-            if not self._add_item_to_inventory(c, item_key, 0, 1):
+            if not self._add_item_to_inventory(c, item_key, offer["level"], 1, offer):
                 return {"type": "toast", "text": "Inventário cheio!"}
             c["zen"] -= price
             sess.dirty = True
@@ -491,12 +543,14 @@ class GameWorld:
             for i, it in enumerate(c["inventory"]):
                 if it["uid"] == uid:
                     idef = self.game_db["items"].get(it["key"], {})
-                    sell_val = max(25, int(idef.get("price", 100) * 0.35)) * it.get("qty", 1)
+                    sell_val = self._sell_price(it)
+                    if not sell_val:
+                        return {"type": "toast", "text": "Item sem preço de venda."}
                     c["inventory"].pop(i)
                     c["zen"] += sell_val
                     sess.dirty = True
                     return self.build_self_payload(sess, toast=f"Vendeu {idef.get('name', 'Item')} (+{sell_val:,} Zen)")
-            return None
+            return {"type": "toast", "text": "Item fora do inventário."}
 
         if action == "npc_interact":
             npc_id = int(msg.get("npcId", 0))
@@ -574,19 +628,24 @@ class GameWorld:
         self.emit({"type": "combat_fx", "kind": "levelup", "x": c["x"], "y": c["y"], "color": "#ffd740", "text": f"RESET #{c['resets']}!"})
         return self.build_self_payload(sess, toast=f"🔥 Reset #{c['resets']} concluído! +{c['points']} pontos livres!")
 
-    def _add_item_to_inventory(self, c: Dict[str, Any], key: str, level: int, qty: int) -> bool:
+    def _add_item_to_inventory(self, c: Dict[str, Any], key: str, level: int, qty: int, offer=None) -> bool:
         idef = self.game_db["items"].get(key)
         if not idef:
             return False
+        metadata = {}
+        if offer:
+            metadata = {"durability": offer["durability"], "skill": offer["skill"]}
         stackable = idef["section"] == 14
         if stackable:
             for it in c["inventory"]:
-                if it["key"] == key and it.get("level", 0) == level and it.get("qty", 1) < 99:
+                if it["key"] == key and it.get("level", 0) == level and it.get("qty", 1) + qty <= 99:
+                    if any(it.get(k, 0) != metadata.get(k, 0) for k in ("durability", "skill")):
+                        continue
                     it["qty"] = min(99, it.get("qty", 1) + qty)
                     return True
         if len(c["inventory"]) >= 48:
             return False
-        c["inventory"].append({"uid": secrets.token_hex(6), "key": key, "level": level, "qty": qty})
+        c["inventory"].append({"uid": secrets.token_hex(6), "key": key, "level": level, "qty": qty, **metadata})
         return True
 
     def _use_or_equip_item(self, sess: PlayerSession, uid: str, target_slot: Optional[str] = None) -> Optional[Dict[str, Any]]:
@@ -1102,6 +1161,7 @@ class GameWorld:
                         tc["mp"] = pst["maxMp"]
                         target.ag, target.sd = pst["maxAg"], pst["maxSd"]
                         tc["x"], tc["y"] = float(config.SPAWN_POINT[0]), float(config.SPAWN_POINT[1])
+                        target.shop_id = None
                         target.path.clear()
                         target.target_monster_id = None
                         target.auto_hunt = False
@@ -1152,6 +1212,7 @@ class GameWorld:
         st = self.compute_stats(sess)
         payload: Dict[str, Any] = {
             "type": "self_update",
+            "sellPrices": {it["uid"]: self._sell_price(it) for it in c["inventory"]},
             "char": {
                 **c,
                 **st,
@@ -1185,6 +1246,7 @@ class GameWorld:
                 "y": round(c["y"], 2),
                 "dir": round(sess.dir, 2),
                 "state": sess.state,
+                "shopId": self._active_shop(sess),
                 "hp": c["hp"],
                 "maxHp": st["maxHp"],
                 "mp": c["mp"],
