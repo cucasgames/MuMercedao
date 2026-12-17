@@ -6,7 +6,7 @@ import {
     bakeStaticBMD,
 } from './BMDLoader.js?v=15';
 
-import { loadCharacterWorld } from './CharacterWorld.js?v=2';
+import { loadCharacterWorld } from './CharacterWorld.js?v=3';
 
 const STAGE_ORIGIN = new THREE.Vector3(0, -4000, 0);
 const HERO_SLOT = { x: 0, z: -55, rotY: 0 };

@@ -334,6 +334,9 @@ def convert_world1() -> dict:
 
     if "light_02" in obj_tex_manifest:
         obj_tex_manifest["light_02"]["additive"] = True
+    flame = find_ci_multi(s22_dirs("Effect"), "Fire02.OZJ")
+    if flame:
+        convert_ozj_to_jpg(flame, obj_tex_out / "bridge-flame.jpg")
 
     terrain_data = {
         "mapId": 0, "name": "Lorencia", "size": 256, "scale": 100,
@@ -762,6 +765,7 @@ def import_igcn_s22_database() -> dict:
             "name": a.get("Name", f"Skill {sid}"),
             "baseDmg": _int(a, "Damage", 10),
             "mp": max(3, _int(a, "ManaUsage", 10)),
+            "ag": max(0, _int(a, "BPUsage", 0)),
             "range": max(2.6, float(_int(a, "Distance", 6) or 6)),
             "reqLvl": _int(a, "ReqLevel", 0),
             "reqEne": _int(a, "ReqEnergy", 0),

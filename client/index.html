@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mu Mercedes — Season 22 Web 3D</title>
-    <link rel="stylesheet" href="css/style.css?v=18">
+    <link rel="stylesheet" href="css/style.css?v=19">
 </head>
 <body>
     <!-- 3D Viewport -->
@@ -205,6 +205,7 @@
         <div id="toast-container"></div>
 
         <!-- Chat Box (Bottom Left) -->
+        <div id="chat-recent" class="chat-recent" aria-hidden="true"></div>
         <div id="chat-panel" class="hidden">
             <div id="chat-messages"></div>
             <form id="chat-form">
@@ -291,6 +292,16 @@
             </div>
 
             <div class="center-console">
+                <div class="secondary-meters">
+                    <div id="sd-meter" class="secondary-meter shield-meter" role="meter" aria-label="Escudo (SD)" aria-valuemin="0" hidden>
+                        <div id="sd-fill" class="secondary-fill"></div>
+                        <span id="sd-text"></span>
+                    </div>
+                    <div id="ag-meter" class="secondary-meter ability-meter" role="meter" aria-label="Energia de habilidade (AG)" aria-valuemin="0" hidden>
+                        <div id="ag-fill" class="secondary-fill"></div>
+                        <span id="ag-text"></span>
+                    </div>
+                </div>
                 <div class="console-row">
                     <div class="quick-pots" role="group" aria-label="Itens rápidos">
                         <button id="btn-pot-hp" class="slot-btn pot-hp" title="Usar Poção de Vida (Q)" aria-label="Usar poção de vida (Q)">
@@ -332,6 +343,6 @@
         </div>
     </div>
 
-    <script type="module" src="js/main.js?v=25"></script>
+    <script type="module" src="js/main.js?v=26"></script>
 </body>
 </html>

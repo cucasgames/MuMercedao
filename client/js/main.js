@@ -1,13 +1,13 @@
 import * as THREE from '../vendor/three.module.js';
-import { LorenciaTerrain, TERRAIN_SIZE } from './engine/TerrainBuilder.js?v=15';
+import { LorenciaTerrain, TERRAIN_SIZE } from './engine/TerrainBuilder.js?v=16';
 import { EntityManager } from './engine/EntityManager.js?v=14';
 import { AudioManager } from './engine/AudioManager.js?v=12';
-import { CharSelectStage } from './engine/CharSelectStage.js?v=14';
+import { CharSelectStage } from './engine/CharSelectStage.js?v=15';
 
 const PLAY_CAMERA_YAW = Math.PI / 4;
-const PLAY_CAMERA_PITCH = THREE.MathUtils.degToRad(48.5);
-const PLAY_CAMERA_RADIUS = Math.hypot(1280, 1040 - 85);
-const PLAY_CAMERA_FOCUS_HEIGHT = 35;
+const PLAY_CAMERA_PITCH = THREE.MathUtils.degToRad(43);
+const PLAY_CAMERA_RADIUS = 1830;
+const PLAY_CAMERA_FOCUS_HEIGHT = -52;
 
 const POTION_KEYS = {
     hp: ['14:3', '14:2', '14:1', '14:0'],
@@ -15,6 +15,7 @@ const POTION_KEYS = {
 };
 const HUD_SKILL_SLOTS = 5;
 const CHAT_HIDE_DELAY_MS = 5000;
+const CHAT_RECENT_MS = 6500;
 
 const $ = (id) => document.getElementById(id);
 
@@ -197,7 +198,7 @@ class MuWebClient {
     }
 
     async prepareCharacterSelect() {
-        this.gameDb ??= await this.getAssetJson('assets/data/game_db.json?v=3');
+        this.gameDb ??= await this.getAssetJson('assets/data/game_db.json?v=4');
         const entities = new EntityManager(this.scene, null, this.gameDb, $('labels-layer'));
         await entities.loadCharacterAssets();
         this.entities = entities;
@@ -790,6 +791,7 @@ class MuWebClient {
         this.setMinimapVisible(false);
         this.setChatOpen(false);
         $('chat-input').value = '';
+        $('chat-recent').replaceChildren();
         this.selfChar = null;
         if (this.ws) {
             this.ws.close();
@@ -827,6 +829,7 @@ class MuWebClient {
                 Object.assign(this.selfChar, {
                     x: selfSnap.x, y: selfSnap.y, hp: selfSnap.hp, maxHp: selfSnap.maxHp,
                     mp: selfSnap.mp, maxMp: selfSnap.maxMp, exp: selfSnap.exp, expNext: selfSnap.expNext,
+                    ag: selfSnap.ag, maxAg: selfSnap.maxAg, sd: selfSnap.sd, maxSd: selfSnap.maxSd,
                     level: selfSnap.level, resets: selfSnap.resets, zen: selfSnap.zen,
                     points: selfSnap.points, buffSec: selfSnap.buffSec, autoHunt: selfSnap.autoHunt,
                 });
@@ -888,6 +891,8 @@ class MuWebClient {
             meter.setAttribute('aria-valuemax', max);
             meter.setAttribute('aria-valuenow', value);
         }
+        this.updateSecondaryMeter('sd', c.sd, c.maxSd);
+        this.updateSecondaryMeter('ag', c.ag, c.maxAg);
         $('exp-fill').style.width = `${expPct}%`;
         $('exp-meter').setAttribute('aria-valuenow', expPct.toFixed(1));
         $('exp-text').textContent = `Lv.${c.level} (${c.resets}R) · EXP ${expPct.toFixed(1)}%`;
@@ -902,12 +907,23 @@ class MuWebClient {
         for (const button of $('skill-bar').children) {
             const skill = this.gameDb.skills[button.dataset.skillId];
             if (skill) {
-                button.classList.toggle('no-mana', c.mp < skill.mp);
+                button.classList.toggle('no-resource', c.mp < skill.mp || (c.ag ?? Infinity) < (skill.ag ?? 0));
             }
         }
 
         $('points-dot').classList.toggle('hidden', !(c.points > 0));
         this.updateHelperButton();
+    }
+
+    updateSecondaryMeter(kind, current, max) {
+        const meter = $(`${kind}-meter`);
+        const available = Number.isFinite(current) && Number.isFinite(max) && max > 0;
+        meter.hidden = !available;
+        if (!available) return;
+        $(`${kind}-fill`).style.width = `${100 * current / max}%`;
+        $(`${kind}-text`).textContent = `${kind.toUpperCase()} ${current}/${max}`;
+        meter.setAttribute('aria-valuenow', current);
+        meter.setAttribute('aria-valuemax', max);
     }
 
     updateHelperButton() {
@@ -968,8 +984,9 @@ class MuWebClient {
                 button.classList.toggle('active', active);
                 button.setAttribute('aria-pressed', String(active));
                 button.dataset.skillId = sid;
-                button.classList.toggle('no-mana', c.mp < skill.mp);
-                button.title = `${index + 1} · ${skill.name} · ${skill.mp} MP`;
+                button.classList.toggle('no-resource', c.mp < skill.mp || (c.ag ?? Infinity) < (skill.ag ?? 0));
+                const agCost = skill.ag ? ` · ${skill.ag} AG` : '';
+                button.title = `${index + 1} · ${skill.name} · ${skill.mp} MP${agCost}`;
                 button.addEventListener('click', () => this.selectSkill(sid));
             } else {
                 button.title = `${index + 1} · Slot de habilidade vazio`;
@@ -1148,6 +1165,7 @@ class MuWebClient {
     setChatOpen(open) {
         this.clearChatHideTimer();
         $('chat-panel').classList.toggle('hidden', !open);
+        $('chat-recent').classList.toggle('hidden', open);
         if (open) {
             $('chat-input').focus();
             $('chat-messages').scrollTop = $('chat-messages').scrollHeight;
@@ -1166,6 +1184,11 @@ class MuWebClient {
             line.innerHTML = `<span class="chat-name">${this.escapeHtml(msg.name)}:</span> ${this.escapeHtml(msg.text)}`;
         }
         box.appendChild(line);
+        const recent = $('chat-recent');
+        const preview = line.cloneNode(true);
+        recent.appendChild(preview);
+        while (recent.children.length > 3) recent.firstChild.remove();
+        window.setTimeout(() => preview.remove(), CHAT_RECENT_MS);
         while (box.children.length > 60) box.firstChild.remove();
         box.scrollTop = box.scrollHeight;
     }

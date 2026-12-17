@@ -14,6 +14,17 @@ import config
 from db import Database
 
 
+# Coeficientes de CalcAbilityGauge no CalcCharacter.lua do IGCN Season 22.
+AG_WEIGHTS = {
+    0: (20, 40, 30, 20, 0),
+    1: (15, 20, 30, 100, 0),
+    2: (30, 20, 30, 20, 0),
+    3: (20, 25, 30, 30, 0),
+    4: (30, 20, 10, 15, 30),
+    5: (20, 25, 30, 15, 0),
+}
+
+
 def exp_for_next_level(level: int) -> int:
     # Classic authentic Webzen/IGCN MU Online EXP curve: (L+9)*L*L*10
     return int((level + 9) * level * level * 10)
@@ -74,6 +85,8 @@ class PlayerSession:
     target_monster_id: Optional[int] = None
     active_skill_id: Optional[int] = None
     next_atk_at: float = 0.0
+    ag: int = 0
+    sd: int = 0
     buff_until: float = 0.0
     auto_hunt: bool = False
     auto_pick: bool = True
@@ -319,7 +332,14 @@ class GameWorld:
             defense = int(defense * 1.35) + 15
 
         atk_cd = max(0.32, 0.85 - min(0.45, c["agi"] / 650.0))
+        attributes = (c["str"], c["agi"], c["vit"], c["ene"], c["cmd"])
+        max_ag = sum(value * weight for value, weight in zip(attributes, AG_WEIGHTS[c["classId"]])) // 100
+        # CalcCharacter.ini, ShieldGageConstA/B; Summoner usa divisor 40.
+        shield_divisor = 40 if c["classId"] == 5 else 30
+        max_sd = sum(attributes) * 12 // 10 + c["level"] ** 2 // shield_divisor + defense
         return {
+            "maxAg": max_ag,
+            "maxSd": max_sd,
             "maxHp": max_hp,
             "maxMp": max_mp,
             "dmgMin": dmg_min,
@@ -349,6 +369,7 @@ class GameWorld:
         st = self.compute_stats(sess)
         sess.char["hp"] = min(max(1, sess.char["hp"]), st["maxHp"])
         sess.char["mp"] = min(max(0, sess.char["mp"]), st["maxMp"])
+        sess.ag, sess.sd = st["maxAg"], st["maxSd"]
         sess.active_skill_id = next(
             (sid for sid in sess.char["skills"] if self._known_skill(sess, sid)), None
         )
@@ -546,6 +567,7 @@ class GameWorld:
         sess.target_monster_id = None
         st = self.compute_stats(sess)
         c["hp"], c["mp"] = st["maxHp"], st["maxMp"]
+        sess.ag, sess.sd = st["maxAg"], st["maxSd"]
         sess.dirty = True
         self.db.save_character(c)
         self.emit({"type": "chat", "system": True, "text": f"🔥 {c['name']} realizou o RESET #{c['resets']}!"})
@@ -691,9 +713,12 @@ class GameWorld:
             return self.build_self_payload(sess, toast="Aguarde a recarga da habilidade.")
         if c["mp"] < skill["mp"]:
             return self.build_self_payload(sess, toast="Mana insuficiente.")
+        if sess.ag < skill.get("ag", 0):
+            return self.build_self_payload(sess, toast="AG insuficiente.")
         if c["hp"] >= st["maxHp"]:
             return self.build_self_payload(sess, toast="Sua vida já está cheia.")
         c["mp"] -= skill["mp"]
+        sess.ag -= skill.get("ag", 0)
         sess.next_atk_at = now + skill["cd"]
         self._heal_player(sess, int(60 + c["ene"] * 1.4), st["maxHp"], skill["color"])
         return self.build_self_payload(sess)
@@ -733,7 +758,10 @@ class GameWorld:
         c = sess.char
         st = self.compute_stats(sess)
 
-        # Periodic passive HP/MP regen
+        sess.ag = min(sess.ag, st["maxAg"])
+        sess.sd = min(sess.sd, st["maxSd"])
+
+        # Os recursos são atualizados no mesmo ciclo de recuperação do mundo.
         if now - sess.last_regen_at >= 1.5:
             sess.last_regen_at = now
             safe = self.is_safe_zone(int(c["x"]), int(c["y"]))
@@ -741,6 +769,10 @@ class GameWorld:
             mp_r = int(st["maxMp"] * (0.14 if safe else 0.05)) + 3
             c["hp"] = min(st["maxHp"], c["hp"] + hp_r)
             c["mp"] = min(st["maxMp"], c["mp"] + mp_r)
+            ag_percent = 5 if c["classId"] == 1 else 3
+            sess.ag = min(st["maxAg"], sess.ag + (5 if safe else 2) + st["maxAg"] * ag_percent // 100)
+            if safe:
+                sess.sd = min(st["maxSd"], sess.sd + max(1, st["maxSd"] // 30))
 
         # Periodic SQLite autosave
         if sess.dirty and now - sess.last_save_at >= 12.0:
@@ -759,7 +791,7 @@ class GameWorld:
             target_mon = None
 
         skill_def = self._known_skill(sess, sess.active_skill_id)
-        if skill_def and (skill_def.get("heal") or c["mp"] < skill_def["mp"]):
+        if skill_def and not self._can_use_attack_skill(sess, skill_def):
             skill_def = None
         atk_range = float(skill_def["range"]) if skill_def else (6.0 if c["classId"] in (0, 2, 5) else 2.6)
 
@@ -836,6 +868,9 @@ class GameWorld:
             elif not sess.path and math.hypot(c["x"] - sess.anchor_x, c["y"] - sess.anchor_y) > 4.0:
                 sess.path = self.find_path(int(c["x"]), int(c["y"]), int(sess.anchor_x), int(sess.anchor_y))
 
+    def _can_use_attack_skill(self, sess: PlayerSession, skill: Dict[str, Any]) -> bool:
+        return not skill.get("heal") and sess.char["mp"] >= skill["mp"] and sess.ag >= skill.get("ag", 0)
+
     def _perform_player_attack(
         self,
         sess: PlayerSession,
@@ -845,9 +880,10 @@ class GameWorld:
         now: float,
     ) -> None:
         c = sess.char
-        use_skill = skill_def is not None and not skill_def.get("heal") and c["mp"] >= skill_def["mp"]
+        use_skill = skill_def is not None and self._can_use_attack_skill(sess, skill_def)
         if use_skill:
             c["mp"] -= skill_def["mp"]
+            sess.ag -= skill_def.get("ag", 0)
             sess.dirty = True
             mult = float(skill_def["mult"])
             aoe = float(skill_def["aoe"])
@@ -1010,6 +1046,7 @@ class GameWorld:
         if leveled:
             st = self.compute_stats(sess)
             c["hp"], c["mp"] = st["maxHp"], st["maxMp"]
+            sess.ag, sess.sd = st["maxAg"], st["maxSd"]
             self.emit({"type": "combat_fx", "kind": "levelup", "charId": c["id"], "x": c["x"], "y": c["y"], "color": "#ffd740", "text": f"LEVEL {c['level']}!"})
             self.db.save_character(c)
         sess.dirty = True
@@ -1062,6 +1099,7 @@ class GameWorld:
                     if tc["hp"] <= 0:
                         tc["hp"] = pst["maxHp"]
                         tc["mp"] = pst["maxMp"]
+                        target.ag, target.sd = pst["maxAg"], pst["maxSd"]
                         tc["x"], tc["y"] = float(config.SPAWN_POINT[0]), float(config.SPAWN_POINT[1])
                         target.path.clear()
                         target.target_monster_id = None
@@ -1116,6 +1154,8 @@ class GameWorld:
             "char": {
                 **c,
                 **st,
+                "ag": min(sess.ag, st["maxAg"]),
+                "sd": min(sess.sd, st["maxSd"]),
                 "autoHunt": sess.auto_hunt,
                 "autoPick": sess.auto_pick,
                 "autoPot": sess.auto_pot,
@@ -1148,6 +1188,10 @@ class GameWorld:
                 "maxHp": st["maxHp"],
                 "mp": c["mp"],
                 "maxMp": st["maxMp"],
+                "ag": min(sess.ag, st["maxAg"]),
+                "maxAg": st["maxAg"],
+                "sd": min(sess.sd, st["maxSd"]),
+                "maxSd": st["maxSd"],
                 "exp": c["exp"],
                 "expNext": st["expNext"],
                 "zen": c["zen"],

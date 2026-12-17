@@ -544,6 +544,16 @@ input { user-select: text; }
 .chat-line { margin-bottom: 3px; word-break: break-word; }
 .chat-sys { color: #ffd54f; }
 .chat-name { color: #80d8ff; font-weight: 700; }
+.chat-recent {
+    position: fixed; left: 10px; bottom: 126px; width: min(270px, 54vw);
+    pointer-events: none !important; font-size: 12px; line-height: 1.35;
+    color: #fff; text-shadow: 0 1px 2px #000, 0 0 4px #000;
+}
+.chat-recent .chat-line {
+    width: fit-content; max-width: 100%; margin-bottom: 2px; padding: 2px 5px;
+    background: rgba(9, 11, 17, .6); border-radius: 3px; overflow-wrap: anywhere;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
 #chat-form { display: flex; border-top: 1px solid rgba(255,255,255,0.1); }
 #chat-input { flex: 1; min-width: 0; background: rgba(0,0,0,0.55); border: none; color: #fff; padding: 6px 8px; font-size: 12px; }
 #chat-input:focus { outline: none; }
@@ -551,16 +561,16 @@ input { user-select: text; }
 
 /* HUD com sprites do cliente Season 22 */
 #bottom-bar {
-    --bar-slot: clamp(31px, 5.7vw, 42px);
-    --bar-vital: clamp(48px, 9vw, 84px);
-    position: fixed; bottom: 8px; left: 50%; transform: translateX(-50%);
+    --bar-slot: clamp(29px, 5.7vw, 40px);
+    --bar-vital: clamp(42px, 7vw, 64px);
+    position: fixed; bottom: 4px; left: 50%; transform: translateX(-50%);
     width: max-content; max-width: calc(100vw - 12px);
     display: grid; grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center; gap: clamp(5px, 1vw, 13px);
-    padding: 9px clamp(6px, 1.5vw, 18px);
+    padding: 5px clamp(5px, 1vw, 10px);
     background: #15151a url('../assets/ui/hud/panel.png') center / 100% 100% no-repeat;
     border: 1px solid #87795e; border-radius: 8px;
-    box-shadow: 0 10px 30px rgba(0,0,0,.7);
+    box-shadow: 0 5px 15px rgba(0,0,0,.55);
 }
 .globe-wrap { text-align: center; }
 .globe {
@@ -586,7 +596,22 @@ input { user-select: text; }
 }
 .globe-label { font-size: 10px; color: var(--gold); font-weight: 700; letter-spacing: 1px; }
 
-.center-console { min-width: 0; display: grid; gap: 6px; }
+.center-console { min-width: 0; display: grid; gap: 3px; }
+.secondary-meters { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.secondary-meter {
+    position: relative; height: 12px; border: 1px solid #786b52;
+    border-radius: 3px; overflow: hidden; background: #101016;
+    text-align: center; color: #fff; font: 700 9px/10px system-ui, sans-serif;
+    text-shadow: 1px 1px 2px #000;
+}
+.secondary-meter span { position: relative; }
+.secondary-fill {
+    position: absolute; inset: 0 auto 0 0; width: 0;
+    background: var(--gauge-art) center / 100% 100% no-repeat;
+    transition: width .12s linear;
+}
+.shield-meter { --gauge-art: url('../assets/ui/hud/sd.jpg'); }
+.ability-meter { --gauge-art: url('../assets/ui/hud/ag.jpg'); }
 .console-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; }
 .quick-pots, .skill-bar, .menu-btns { display: flex; gap: 2px; }
 
@@ -614,7 +639,7 @@ input { user-select: text; }
     background-position: top;
 }
 .slot-btn:not(:disabled):hover, .skill-btn:not(:disabled):hover, .hud-btn:hover { filter: brightness(1.25); }
-.skill-btn.no-mana .sk-key, .skill-btn.no-mana .sk-name { opacity: .55; }
+.skill-btn.no-resource .sk-key, .skill-btn.no-resource .sk-name { opacity: .55; }
 .skill-btn.active { box-shadow: inset 0 0 0 1px #ffcf58; color: #ffda74; }
 .skill-btn .sk-key { position: absolute; top: 3px; left: 4px; font-size: 9px; color: #ffdc75; }
 .skill-btn .sk-name {
@@ -645,11 +670,11 @@ input { user-select: text; }
 @media (max-width: 680px) {
     #bottom-bar { width: min(100% - 12px, 600px); }
     .console-row { gap: 4px; }
-    #chat-panel { bottom: 143px; }
+    #chat-panel, .chat-recent { bottom: 143px; }
 }
 @media (max-width: 420px) {
     #bottom-bar { --bar-slot: 30px; --bar-vital: 43px; }
-    #chat-panel { bottom: 157px; }
+    #chat-panel, .chat-recent { bottom: 157px; }
 }
 
 /* Floating MU Windows */

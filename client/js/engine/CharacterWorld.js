@@ -1,5 +1,5 @@
 import * as THREE from '../../vendor/three.module.js';
-import { LorenciaTerrain } from './TerrainBuilder.js?v=15';
+import { LorenciaTerrain } from './TerrainBuilder.js?v=16';
 
 // Converte as coordenadas Z-up do arquivo de câmera do cliente S22.
 function position(section, extent) {

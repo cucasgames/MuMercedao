@@ -84,5 +84,38 @@ class SkillTests(unittest.TestCase):
         self.assertEqual([m.hp for m in mobs], [835, 885, 918, 1000])
 
 
+    def test_battle_points_limit_twisting_slash(self):
+        player = self.player(1)
+        stats = self.world.compute_stats(player)
+        self.assertEqual(stats["maxAg"], 25)
+        self.assertEqual(player.ag, stats["maxAg"])
+        self.assertEqual(player.sd, stats["maxSd"])
+        skill = self.world._known_skill(player, 41)
+        self.assertEqual(skill["ag"], 10)
+        target = next(iter(self.world.monsters.values()))
+        target.hp = 1000
+        self.world.monsters = {target.id: target}
+        player.char["mp"] = 30
+        player.ag = 10
+        self.world._perform_player_attack(player, target, stats, skill, 100)
+        self.assertEqual((player.ag, player.char["mp"]), (0, 20))
+        self.world._perform_player_attack(player, target, stats, skill, 102)
+        self.assertEqual((player.ag, player.char["mp"], player.state), (0, 20, "attack"))
+
+    def test_ag_recovers_and_sd_recovers_only_in_safe_zone(self):
+        player = self.player(1)
+        player.ag = player.sd = 0
+        player.last_regen_at = 0
+        with patch.object(self.world, "is_safe_zone", return_value=False):
+            self.world._tick_player(player, 0.1, 10)
+        self.assertEqual((player.ag, player.sd), (3, 0))
+        with patch.object(self.world, "is_safe_zone", return_value=True):
+            self.world._tick_player(player, 0.1, 12)
+        self.assertEqual(player.ag, 9)
+        self.assertGreater(player.sd, 0)
+        self.assertEqual(self.world.build_self_payload(player)["char"]["ag"], player.ag)
+        self.assertEqual(self.world.build_snapshot()["players"][0]["sd"], player.sd)
+
+
 if __name__ == "__main__":
     unittest.main()

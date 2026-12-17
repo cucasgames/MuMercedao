@@ -15,6 +15,8 @@ def main() -> None:
         "newui_menu01.OZJ": "quick-slots.jpg",
         "newui_menu_Bt01.OZT": "button-states.png",
         "m_main.OZT": "panel.png",
+        "newui_menu_AG.OZJ": "ag.jpg",
+        "newui_menu_SD.OZJ": "sd.jpg",
     }
     output = OUT_CLIENT / "ui" / "hud"
     for source_name, output_name in sources.items():

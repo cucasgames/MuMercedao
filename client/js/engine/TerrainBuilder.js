@@ -126,6 +126,7 @@ uniform float uTerrainSize;
 uniform float uTerrainScale;
 uniform float uTileUvScale;
 uniform float uTime;
+uniform vec3 uAmbientTint;
 
 varying vec3 vColor;
 varying vec2 vWorldXZ;
@@ -171,7 +172,7 @@ void main() {
     }
 
     // Apply MU Lorencia baked vertex lightmap (with classic warm daylight brightness)
-    vec3 lit = col * (vColor * 1.18 + vec3(0.26));
+    vec3 lit = col * (vColor * 1.18 + vec3(0.26)) * uAmbientTint;
     gl_FragColor = vec4(lit, 1.0);
 }
 `;
@@ -195,6 +196,9 @@ export class LorenciaTerrain {
         this.objectsGroup.name = `${data.name || 'lorencia'}_objects`;
         this.rootGroup.add(this.objectsGroup);
         this.roofBuildings = [];
+        this.bridgeFlames = [];
+        this.bridgeLights = [];
+        this.nextLightUpdate = 0;
     }
 
     getHeightAt(tx, ty) {
@@ -299,6 +303,9 @@ export class LorenciaTerrain {
                 uTerrainScale: { value: TERRAIN_SCALE },
                 uTileUvScale: { value: atlas.tileUvScale },
                 uTime: { value: 0 },
+                uAmbientTint: { value: this.data.mapId === 0
+                    ? new THREE.Vector3(0.93, 0.85, 0.77)
+                    : new THREE.Vector3(1, 1, 1) },
             },
         });
 
@@ -392,7 +399,57 @@ export class LorenciaTerrain {
 
         // Cluster nearby roof pieces into enterable buildings (e.g., Lumen's Bar, West Tavern)
         this._buildRoofClusters(roofEntries);
+        if (isLorencia && byType.has(80)) this._createBridgeLighting(byType.get(80), texDir);
         return this.objectsGroup;
+    }
+
+    _createBridgeLighting(bridges, textureDir) {
+        const texture = new THREE.TextureLoader().load(`${textureDir}/bridge-flame.jpg`);
+        texture.colorSpace = THREE.SRGBColorSpace;
+        const material = new THREE.SpriteMaterial({
+            map: texture, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+        });
+
+        for (const [, x, y, z, ax, ay, az, scale] of bridges) {
+            const rotation = mapObjectAngleToQuaternion(ax, ay, az);
+            for (const offset of [-230, 215]) {
+                // O guarda-corpo do Bridge01 se estende no eixo Z local do Three.js.
+                const position = new THREE.Vector3(53, 109, offset)
+                    .multiplyScalar(scale).applyQuaternion(rotation);
+                position.add(new THREE.Vector3(x, z, TERRAIN_WORLD_SIZE - y));
+                const sprite = new THREE.Sprite(material);
+                sprite.position.copy(position);
+                sprite.scale.set(100, 130, 1);
+                this.objectsGroup.add(sprite);
+                this.bridgeFlames.push({ sprite, phase: this.bridgeFlames.length * 1.9 });
+            }
+        }
+
+        // Só as três luzes mais próximas afetam as malhas a cada quadro.
+        for (let i = 0; i < 3; i++) {
+            const light = new THREE.PointLight(0xff731d, 0, 350, 1.25);
+            this.objectsGroup.add(light);
+            this.bridgeLights.push(light);
+        }
+    }
+
+    _updateBridgeLighting(elapsed, playerPosition) {
+        for (const { sprite, phase } of this.bridgeFlames) {
+            const flicker = Math.sin(elapsed * 9 + phase) * 0.09;
+            sprite.scale.set(100 * (1 + flicker), 130 * (1 - flicker), 1);
+        }
+        if (!playerPosition || elapsed < this.nextLightUpdate || !this.bridgeLights.length) return;
+        this.nextLightUpdate = elapsed + 0.15;
+        const nearby = this.bridgeFlames
+            .map(({ sprite }) => ({ position: sprite.position, distance: sprite.position.distanceToSquared(playerPosition) }))
+            .filter(({ distance }) => distance < 1150 ** 2)
+            .sort((a, b) => a.distance - b.distance)
+            .slice(0, this.bridgeLights.length);
+        this.bridgeLights.forEach((light, index) => {
+            const flame = nearby[index];
+            light.intensity = flame ? 450 : 0;
+            if (flame) light.position.copy(flame.position);
+        });
     }
 
     _buildRoofClusters(entries) {
@@ -452,6 +509,7 @@ export class LorenciaTerrain {
     }
 
     update(elapsed, playerWorldPos = null, dt = 0.016) {
+        if (this.bridgeFlames.length) this._updateBridgeLighting(elapsed, playerWorldPos);
         if (this.material) {
             this.material.uniforms.uTime.value = elapsed;
         }
