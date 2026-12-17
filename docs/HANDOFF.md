@@ -1,5 +1,7 @@
 # Handoff — Ponto Exato de Continuidade (Mu Mercedes)
 
+> Atualização de 17/12/2026 — As correções de Lorencia estão nos commits 03c3fe3 e f489b31, testadas na instância temporária da VPS. Foi possível entrar, movimentar o herói, usar o zoom e conferir a interface. A publicação está pendente junto com a seleção World94. O próximo trabalho é o HUD.
+
 > Atualização de 17/12/2026 — A branch feat/world94 integra o cenário World94 à seleção. Na instância de teste da VPS, foram validados o carregamento de 72 recursos, a troca de herói, a volta após cancelar e a criação do oitavo personagem. O endereço público continua em deploy/slots-6363b7d. Falta confirmar o alinhamento visual com a referência antes de publicar o cenário.
 
 > Atualização de 17/12/2026 — O domínio público usa HTTPS e redireciona HTTP. A configuração está em deploy/muweb-duckdns.conf e o Certbot usa certbot.timer. O hook deploy/reload-nginx-after-cert-renewal.sh recarrega o Nginx após renovar o certificado do domínio. Para voltar ao vhost anterior, desabilitar somente o link sites-enabled/muweb-duckdns, testar com nginx -t e recarregar. A configuração anterior foi guardada em /opt/mu-releases/https-duckdns/muweb.before.conf.

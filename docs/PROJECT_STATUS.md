@@ -1,5 +1,7 @@
 # Status do Projeto — Mu Mercedes
 
+> Atualização de 17/12/2026 — Validados na VPS de teste o novo ângulo de Lorencia, a correção dos rótulos duplicados, a transparência do canteiro e das luzes do bar, o ajuste para janelas estreitas e as referências de modelos de NPC. A câmera passou a iniciar em 45 graus de azimute e 48,5 graus de inclinação para baixo.
+
 > Atualização de 17/12/2026 — World94 integrado em uma prévia na VPS. A seleção mostra um herói por vez e lista oito slots. Troca, cancelamento e criação do oitavo verificados com conta temporária.
 
 > Atualização de 17/12/2026 — HTTPS ativo no domínio mumercedes.duckdns.org, com certificado Let's Encrypt, redirecionamento de HTTP e renovação pelo Certbot.

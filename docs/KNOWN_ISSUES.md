@@ -1,5 +1,7 @@
 # Bugs Conhecidos & Soluções — Mu Mercedes
 
+> Atualização de 17/12/2026 — Na versão de teste, o 404 de manlower01.bmd foi eliminado da composição de Hanzo com o modelo Smith01 do IGCN. A luz do bar usa mesclagem aditiva e as plantas usam as texturas com transparência. Os rótulos duplicados e os cortes da barra superior e do chat foram corrigidos no cenário e nos tamanhos de janela testados. A orientação clássica foi aproximada com os valores do IGCN. A comparação lado a lado com o cliente original continua pendente.
+
 > Atualização de 17/12/2026 — O herói usa a posição HERO POSITION do cliente. O círculo luminoso permanece deslocado na cena e precisa de conferência com a referência antes de ajustar o enquadramento.
 
 > Atualização de 17/12/2026 — World94 — na prévia isolada, o círculo luminoso aparece à esquerda do centro. Conferir a posição dos pés do herói antes da integração.

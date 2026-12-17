@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Ajustados o enquadramento inicial de Lorencia, os rótulos de NPCs, os materiais de luz e vegetação e a interface em janelas estreitas. O modelo oficial Smith01 substitui a composição incompleta de Hanzo.
+
 - Integrado World94 à seleção, com lista de oito slots, um herói em exibição e aproximação da câmera durante a criação.
 
 - Habilitado HTTPS com Let's Encrypt no domínio DuckDNS. A instalação da VPS passou a preservar os demais sites do Nginx.

@@ -1,5 +1,7 @@
 # 🗺️ Roadmap & Progresso — MuMercedao 3D
 
+> Atualização de 17/12/2026 — Os ajustes de câmera, rótulos, transparência e interface em Lorencia passaram pelo teste na VPS. O HUD é a próxima etapa.
+
 > Atualização de 17/12/2026 — World94 integrado e testado na VPS de teste. Falta a conferência visual do pedestal e da interface antes da publicação. A criação já tem aproximação de câmera e retorno à seleção.
 
 > Atualização de 17/12/2026 — Domínio DuckDNS com HTTPS e rota WebSocket segura configurados. Backups automáticos do SQLite e suporte mobile continuam no planejamento.
