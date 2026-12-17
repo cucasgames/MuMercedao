@@ -349,8 +349,9 @@ class GameWorld:
         st = self.compute_stats(sess)
         sess.char["hp"] = min(max(1, sess.char["hp"]), st["maxHp"])
         sess.char["mp"] = min(max(0, sess.char["mp"]), st["maxMp"])
-        if sess.char["skills"]:
-            sess.active_skill_id = sess.char["skills"][0]
+        sess.active_skill_id = next(
+            (sid for sid in sess.char["skills"] if self._known_skill(sess, sid)), None
+        )
         self.players[cid] = sess
         self.emit({"type": "chat", "system": True, "text": f"⚔️ {char_data['name']} entrou em Lorencia!"})
         return sess
@@ -365,6 +366,11 @@ class GameWorld:
         self.pending_events.append(event)
 
     # ---------------- Client Actions ----------------
+
+    def _known_skill(self, sess: PlayerSession, skill_id: Any) -> Optional[Dict[str, Any]]:
+        if type(skill_id) is not int or skill_id not in sess.char["skills"]:
+            return None
+        return self.game_db["skills"].get(str(skill_id))
 
     def handle_action(self, sess: PlayerSession, msg: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         action = msg.get("type")
@@ -381,20 +387,19 @@ class GameWorld:
             return None
 
         if action == "attack":
-            mid = int(msg.get("monsterId", 0))
-            if mid in self.monsters and self.monsters[mid].state != "dead":
+            mid = msg.get("monsterId")
+            if type(mid) is int and mid in self.monsters and self.monsters[mid].state != "dead":
                 sess.target_monster_id = mid
-                if "skillId" in msg and msg["skillId"] is not None:
-                    sess.active_skill_id = int(msg["skillId"])
             return None
 
         if action == "set_skill":
-            sid = msg.get("skillId")
-            sess.active_skill_id = int(sid) if sid is not None else None
-            # Instant cast for Heal!
-            if sess.active_skill_id == 26 and 26 in c["skills"]:
-                self._cast_heal(sess)
-            return None
+            skill = self._known_skill(sess, msg.get("skillId"))
+            if skill is None:
+                return self.build_self_payload(sess, toast="Essa habilidade não foi aprendida.")
+            sess.active_skill_id = skill["id"]
+            if skill.get("heal"):
+                return self._cast_heal(sess, skill, time.time())
+            return self.build_self_payload(sess)
 
         if action == "toggle_autohunt":
             sess.auto_hunt = bool(msg.get("enabled", not sess.auto_hunt))
@@ -573,6 +578,20 @@ class GameWorld:
             return None
         st = self.compute_stats(sess)
 
+        skill_id = idef.get("learnSkill")
+        if skill_id is not None:
+            skill = self.game_db["skills"][str(skill_id)]
+            if c["classId"] not in skill["classes"]:
+                return {"type": "toast", "text": "Sua classe não pode aprender essa habilidade."}
+            if skill_id in c["skills"]:
+                return {"type": "toast", "text": "Essa habilidade já foi aprendida."}
+            if c["level"] < skill["reqLvl"] or c["ene"] < skill["reqEne"]:
+                return {"type": "toast", "text": f"Requer nível {skill['reqLvl']} e {skill['reqEne']} de Energia."}
+            self._consume_one(c, idx)
+            c["skills"].append(skill_id)
+            sess.dirty = True
+            return self.build_self_payload(sess, toast=f"Você aprendeu {skill['name']}.")
+
         # Consumables (potions & jewels!)
         if idef["section"] == 14:
             k = it["key"]
@@ -665,15 +684,27 @@ class GameWorld:
             return self.build_self_payload(sess, toast=f"Coletou {d.name}", sfx="jewel" if d.is_jewel else "click")
         return {"type": "toast", "text": "Inventário cheio!"}
 
-    def _cast_heal(self, sess: PlayerSession) -> None:
+    def _cast_heal(self, sess: PlayerSession, skill: Dict[str, Any], now: float) -> Dict[str, Any]:
         c = sess.char
         st = self.compute_stats(sess)
-        if c["mp"] < 20:
-            return
-        c["mp"] -= 20
-        heal_amt = int(60 + c["ene"] * 1.4)
-        c["hp"] = min(st["maxHp"], c["hp"] + heal_amt)
-        self.emit({"type": "combat_fx", "kind": "heal", "x": c["x"], "y": c["y"], "color": "#55ff99", "text": f"+{heal_amt}"})
+        if now < sess.next_atk_at:
+            return self.build_self_payload(sess, toast="Aguarde a recarga da habilidade.")
+        if c["mp"] < skill["mp"]:
+            return self.build_self_payload(sess, toast="Mana insuficiente.")
+        if c["hp"] >= st["maxHp"]:
+            return self.build_self_payload(sess, toast="Sua vida já está cheia.")
+        c["mp"] -= skill["mp"]
+        sess.next_atk_at = now + skill["cd"]
+        self._heal_player(sess, int(60 + c["ene"] * 1.4), st["maxHp"], skill["color"])
+        return self.build_self_payload(sess)
+
+    def _heal_player(self, sess: PlayerSession, amount: int, max_hp: int, color: str) -> None:
+        c = sess.char
+        restored = max(0, min(amount, max_hp - c["hp"]))
+        if restored:
+            c["hp"] += restored
+            sess.dirty = True
+            self.emit({"type": "combat_fx", "kind": "heal", "x": c["x"], "y": c["y"], "color": color, "text": f"+{restored}"})
 
     # ---------------- Main 10Hz World Tick ----------------
 
@@ -727,8 +758,10 @@ class GameWorld:
             sess.target_monster_id = None
             target_mon = None
 
-        skill_def = self.game_db["skills"].get(str(sess.active_skill_id)) if sess.active_skill_id else None
-        atk_range = float(skill_def["range"]) if (skill_def and not skill_def.get("heal")) else (6.0 if c["classId"] in (0, 2, 5) else 2.6)
+        skill_def = self._known_skill(sess, sess.active_skill_id)
+        if skill_def and (skill_def.get("heal") or c["mp"] < skill_def["mp"]):
+            skill_def = None
+        atk_range = float(skill_def["range"]) if skill_def else (6.0 if c["classId"] in (0, 2, 5) else 2.6)
 
         if target_mon:
             dist = math.hypot(target_mon.x - c["x"], target_mon.y - c["y"])
@@ -815,6 +848,7 @@ class GameWorld:
         use_skill = skill_def is not None and not skill_def.get("heal") and c["mp"] >= skill_def["mp"]
         if use_skill:
             c["mp"] -= skill_def["mp"]
+            sess.dirty = True
             mult = float(skill_def["mult"])
             aoe = float(skill_def["aoe"])
             color = skill_def["color"]
@@ -830,7 +864,20 @@ class GameWorld:
         sess.next_atk_at = now + cd
 
         targets = [primary]
-        if aoe > 0:
+        chain = skill_def.get("chain", []) if use_skill else []
+        if chain:
+            remaining = [mon for mon in self.monsters.values() if mon.id != primary.id and mon.state != "dead"]
+            for _ in chain[1:]:
+                last = targets[-1]
+                nearby = [(math.hypot(mon.x - last.x, mon.y - last.y), mon.id, mon) for mon in remaining]
+                if not nearby:
+                    break
+                distance, _, closest = min(nearby)
+                if distance > aoe:
+                    break
+                targets.append(closest)
+                remaining.remove(closest)
+        elif aoe > 0:
             for mon in self.monsters.values():
                 if mon.id != primary.id and mon.state != "dead":
                     if math.hypot(mon.x - primary.x, mon.y - primary.y) <= aoe:
@@ -845,12 +892,15 @@ class GameWorld:
             "sx": c["x"], "sy": c["y"],
             "tx": primary.x, "ty": primary.y,
             "color": color,
-            "aoe": aoe,
+            "aoe": 0 if chain else aoe,
             "skillId": skill_def["id"] if use_skill else 0,
+            **({"chainTargets": [{"x": mon.x, "y": mon.y} for mon in targets[1:]]} if chain else {}),
         })
 
-        for mon in targets:
+        for index, mon in enumerate(targets):
             raw_dmg = random.randint(st["dmgMin"], st["dmgMax"]) * mult
+            if chain:
+                raw_dmg *= chain[index]
             is_crit = random.random() < 0.16
             if is_crit:
                 raw_dmg *= 1.45
@@ -868,6 +918,8 @@ class GameWorld:
                 "color": "#55ddff" if is_crit else "#ffdd55",
             })
 
+            if use_skill and skill_def.get("drainLife"):
+                self._heal_player(sess, int(c["ene"] / 15 + mon.level / 2.5), st["maxHp"], "#55ff99")
             if mon.hp <= 0:
                 self._on_monster_killed(sess, mon, now)
 
@@ -938,12 +990,12 @@ class GameWorld:
         # Gear matching monster DropLevel from IGCN ItemList.xml!
         eligible = [
             k for k, it in self.game_db["items"].items()
-            if it["section"] <= 11
-            and it.get("model")
+            if (it["section"] <= 11 and it.get("model") or it.get("learnSkill") is not None)
             and max(1, mon.level - 6) <= it.get("dropLevel", 999) <= (mon.level + 5)
         ]
         if eligible:
-            return random.choice(eligible), random.randint(0, 3)
+            key = random.choice(eligible)
+            return key, 0 if self.game_db["items"][key].get("learnSkill") is not None else random.randint(0, 3)
         return random.choice(["0:1", "5:0", "4:0", "14:1"]), random.randint(0, 2)
 
     def _grant_exp(self, sess: PlayerSession, amount: int) -> None:

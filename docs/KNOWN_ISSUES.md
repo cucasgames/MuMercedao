@@ -1,5 +1,7 @@
 # Bugs Conhecidos & Soluções — Mu Mercedes
 
+> Rodada de dados do servidor — O servidor web ainda usa a configuração atual de progressão inicial, dano e recarga para o conjunto de skills suportado. O catálogo completo do IGCN, AG, árvores de habilidade e requisitos de equipamento ainda não são universais. A disponibilidade natural do pergaminho Chain Lightning depende de monstros do nível adequado.
+
 > Atualização de 17/12/2026 — O estado em produção agora inclui os ajustes de câmera, rótulos e transparência em Lorencia e o novo HUD. Ainda faltam confirmar o enquadramento lado a lado com o cliente original e implementar AG, SD e atribuição E/R.
 
 > Atualização de 17/12/2026 — Os slots E/R estão visíveis e sem item atribuído. O HUD ainda não usa barras de AG e SD porque a API de jogo não transmite esses recursos.

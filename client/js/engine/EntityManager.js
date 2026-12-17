@@ -533,6 +533,11 @@ export class EntityManager {
             } else {
                 audio.play('swing', 0.35);
                 this._spawnSkillVfx(ev);
+                let previous = { x: ev.tx, y: ev.ty };
+                for (const target of ev.chainTargets || []) {
+                    this._spawnSkillVfx({ ...ev, sx: previous.x, sy: previous.y, tx: target.x, ty: target.y });
+                    previous = target;
+                }
             }
         }
     }

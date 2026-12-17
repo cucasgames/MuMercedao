@@ -181,7 +181,7 @@ class Database:
         elif class_id == 3:
             skills.append(41)  # Twisting Slash
         elif class_id == 5:
-            skills.append(214) # Chain Lightning
+            skills.append(214)  # Drain Life
 
         max_hp = int(class_info["baseHp"] + class_info["vit"] * class_info["vitToHp"])
         max_mp = int(class_info["baseMp"] + class_info["ene"] * class_info["eneToMp"])

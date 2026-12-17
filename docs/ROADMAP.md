@@ -1,5 +1,7 @@
 # 🗺️ Roadmap & Progresso — MuMercedao 3D
 
+> Rodada de dados do servidor — Priorizar dados de Lorencia. Cruzar posições de NPCs, catálogos e abas das lojas com o XML. A primeira rodada de skills está em feat/skills-igcn.
+
 > Atualização de 17/12/2026 — Seleção World94 com oito slots, correções de Lorencia e primeira versão do HUD em produção. Próximos ajustes do HUD incluem atribuição de E/R e implementação de AG/SD.
 
 > Atualização de 17/12/2026 — Primeira versão do HUD com sprites S22 validada na VPS de teste. Próximos itens do HUD incluem atribuição de E/R e barras de AG/SD quando os respectivos dados e mecânicas existirem no backend.

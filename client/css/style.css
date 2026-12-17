@@ -614,6 +614,7 @@ input { user-select: text; }
     background-position: top;
 }
 .slot-btn:not(:disabled):hover, .skill-btn:not(:disabled):hover, .hud-btn:hover { filter: brightness(1.25); }
+.skill-btn.no-mana .sk-key, .skill-btn.no-mana .sk-name { opacity: .55; }
 .skill-btn.active { box-shadow: inset 0 0 0 1px #ffcf58; color: #ffda74; }
 .skill-btn .sk-key { position: absolute; top: 3px; left: 4px; font-size: 9px; color: #ffdc75; }
 .skill-btn .sk-name {

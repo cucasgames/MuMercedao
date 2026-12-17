@@ -1,5 +1,7 @@
 # Handoff — Ponto Exato de Continuidade (Mu Mercedes)
 
+> Rodada de dados do servidor — Skills em feat/skills-igcn. O inventário de fontes IGCN está em SERVER_DATA.md. A próxima etapa é revisar lojas, posições e conversão dos NPCs restantes de Lorencia. Publicação das skills pendente.
+
 > Atualização de 17/12/2026 — Produção em 7a1d6d1, tag deploy/world94-hud-7a1d6d1. Backup verificado em /opt/mu-releases/public-7a1d6d1/before.tar.gz com before.sha256. O pacote passou pelo teste de oito slots na VPS, e 17 arquivos públicos foram comparados byte a byte via HTTPS após a publicação. O banco persistente fica fora do pacote. Próximos itens são definir a atribuição de E/R e o suporte do servidor para AG e SD.
 
 > Atualização de 17/12/2026 — HUD com glifos e molduras de Interface do cliente S22. Na instância de teste da VPS, Q e W reduziram a contagem de poções e a tecla 2 selecionou a segunda habilidade. Inventário abriu normalmente. O HUD e o chat caberam na janela de 390 pixels. E e R continuam sem atribuição. AG e SD dependem de mecânicas e valores autoritativos no servidor.

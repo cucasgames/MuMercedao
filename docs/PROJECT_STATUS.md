@@ -1,5 +1,7 @@
 # Status do Projeto — Mu Mercedes
 
+> Rodada de dados do servidor — A branch feat/skills-igcn importa 11 habilidades selecionadas do catálogo IGCN. A primeira entrega cobre seleção autoritativa, Heal, Drain Life e Chain Lightning, pergaminhos e feedback de mana no HUD.
+
 > Atualização de 17/12/2026 — A seleção World94, as correções de Lorencia e o HUD com sprites S22 estão publicados em 7a1d6d1. E/R aparecem sem item atribuído. AG e SD aguardam dados e mecânicas no servidor.
 
 > Atualização de 17/12/2026 — HUD de Lorencia integrado na branch feat/world94 com sprites de vida, mana e atalhos, além de EXP e cinco slots de habilidades. Validado na VPS de teste. Publicação pendente. As barras de AG e SD aguardam suporte do servidor.

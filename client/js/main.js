@@ -1,6 +1,6 @@
 import * as THREE from '../vendor/three.module.js';
 import { LorenciaTerrain, TERRAIN_SIZE } from './engine/TerrainBuilder.js?v=15';
-import { EntityManager } from './engine/EntityManager.js?v=12';
+import { EntityManager } from './engine/EntityManager.js?v=13';
 import { AudioManager } from './engine/AudioManager.js?v=11';
 import { CharSelectStage } from './engine/CharSelectStage.js?v=13';
 
@@ -63,7 +63,7 @@ class MuWebClient {
         try {
             const [st, db] = await Promise.all([
                 fetch('/api/status').then(r => r.json()),
-                fetch('assets/data/game_db.json?v=2').then(r => r.json()),
+                fetch('assets/data/game_db.json?v=3').then(r => r.json()),
             ]);
             this.gameDb = db;
             $('server-status-pill').textContent = `Mu Mercedes Season 22 · ${st.online} jogador(es) online · EXP ${st.rates.exp}x`;
@@ -330,7 +330,7 @@ class MuWebClient {
                 const ud = hits[0].object.userData;
                 if (ud.kind === 'monster') {
                     this.selectedMonsterId = ud.id;
-                    this.send({ type: 'attack', monsterId: ud.id, skillId: this.selfChar.activeSkillId });
+                    this.send({ type: 'attack', monsterId: ud.id });
                     return;
                 }
                 if (ud.kind === 'npc') {
@@ -847,6 +847,13 @@ class MuWebClient {
         zEl.textContent = safe ? 'SAFE ZONE' : 'ÁREA DE CAÇA';
         zEl.className = safe ? 'badge-safe' : 'badge-safe danger';
 
+        for (const button of $('skill-bar').children) {
+            const skill = this.gameDb.skills[button.dataset.skillId];
+            if (skill) {
+                button.classList.toggle('no-mana', c.mp < skill.mp);
+            }
+        }
+
         $('points-dot').classList.toggle('hidden', !(c.points > 0));
         this.updateHelperButton();
     }
@@ -908,7 +915,9 @@ class MuWebClient {
                 const active = c.activeSkillId === sid;
                 button.classList.toggle('active', active);
                 button.setAttribute('aria-pressed', String(active));
-                button.title = `${index + 1} · ${skill.name} (MP: ${skill.mp})`;
+                button.dataset.skillId = sid;
+                button.classList.toggle('no-mana', c.mp < skill.mp);
+                button.title = `${index + 1} · ${skill.name} · ${skill.mp} MP`;
                 button.addEventListener('click', () => this.selectSkill(sid));
             } else {
                 button.title = `${index + 1} · Slot de habilidade vazio`;
@@ -922,9 +931,7 @@ class MuWebClient {
 
     selectSkill(sid) {
         if (!this.selfChar) return;
-        this.selfChar.activeSkillId = sid;
         this.send({ type: 'set_skill', skillId: sid });
-        this.renderSkillBar();
     }
 
     drinkPotion(kind) {
@@ -1028,7 +1035,10 @@ class MuWebClient {
                 ${idef.icon ? `<img src="${idef.icon}" alt="">` : '<span>📦</span>'}
                 <div class="inv-nm">${idef.name}${lvl}</div>
             `;
-            div.title = idef.desc || `${idef.name}${lvl} · Dano ${idef.dmgMin}-${idef.dmgMax} · Def ${idef.defense}`;
+            const learnedSkill = this.gameDb.skills[String(idef.learnSkill)];
+            div.title = learnedSkill
+                ? `Aprender ${learnedSkill.name} · Nv. ${learnedSkill.reqLvl} · ${learnedSkill.reqEne} de Energia`
+                : idef.desc || `${idef.name}${lvl} · Dano ${idef.dmgMin}-${idef.dmgMax} · Def ${idef.defense}`;
             div.addEventListener('click', () => this.send({ type: 'use_item', uid: it.uid }));
             invGrid.appendChild(div);
         }

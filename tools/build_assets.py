@@ -745,7 +745,8 @@ def import_igcn_s22_database() -> dict:
         24:  {"aoe": 2.8, "mult": 1.45, "cd": 0.68, "color": "#66ff88"},  # Triple Shot
         26:  {"aoe": 0.0, "mult": 0.0,  "cd": 1.50, "color": "#55ffaa", "heal": True},  # Heal
         61:  {"aoe": 3.5, "mult": 1.80, "cd": 0.85, "color": "#ff8811"},  # Fire Burst
-        214: {"aoe": 4.0, "mult": 1.65, "cd": 0.85, "color": "#cc66ff"},  # Chain Lightning
+        214: {"aoe": 0.0, "mult": 1.65, "cd": 0.85, "color": "#cc66ff", "drainLife": True},
+        215: {"aoe": 4.0, "mult": 1.65, "cd": 0.85, "color": "#cc66ff", "chain": [1.0, 0.7, 0.5]},
     }
     skills: Dict[str, dict] = {}
     sk_root = ET.parse(S22_SERVER / "Skills" / "SkillList.xml").getroot()
@@ -767,6 +768,10 @@ def import_igcn_s22_database() -> dict:
             "classes": cls_list,
             **vis,
         }
+
+    for key, skill_id in {"15:19": 215, "15:20": 214}.items():
+        if key in items and str(skill_id) in skills:
+            items[key]["learnSkill"] = skill_id
 
     # 6. Authentic NPC Shops from IGCN Shops/NPC(*.xml)
     def parse_igcn_shop(filename: str) -> List[str]:
