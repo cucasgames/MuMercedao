@@ -693,15 +693,24 @@ input { user-select: text; }
     right: clamp(10px, 3vw, 42px);
     transform: translateY(-50%);
     width: clamp(110px, 20vw, 236px);
-    max-height: calc(100% - 170px);
+    max-height: calc(100% - 165px);
     overflow-y: auto;
+    scrollbar-color: #765a33 #14131d;
     display: grid;
     gap: 5px;
     pointer-events: auto;
 }
 .cs-slots .class-opt {
+    padding: 4px 7px;
+    color: #f0e2c0;
     text-align: left;
     overflow-wrap: anywhere;
+}
+.cs-slots .class-opt small {
+    line-height: 1.1;
+}
+.cs-slots .class-opt.selected {
+    color: var(--gold-bright);
 }
 .cs-slots .class-opt:disabled {
     opacity: 0.7;

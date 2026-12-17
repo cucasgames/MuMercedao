@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Integrado World94 à seleção, com lista de oito slots, um herói em exibição e aproximação da câmera durante a criação.
+
 - Habilitado HTTPS com Let's Encrypt no domínio DuckDNS. A instalação da VPS passou a preservar os demais sites do Nginx.
 
 - Limite de oito personagens por conta, informado pela API. Seleção provisória de oito posições, com um herói por vez.

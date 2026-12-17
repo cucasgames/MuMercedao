@@ -1,5 +1,7 @@
 # Status do Projeto — Mu Mercedes
 
+> Atualização de 17/12/2026 — World94 integrado em uma prévia na VPS. A seleção mostra um herói por vez e lista oito slots. Troca, cancelamento e criação do oitavo verificados com conta temporária.
+
 > Atualização de 17/12/2026 — HTTPS ativo no domínio mumercedes.duckdns.org, com certificado Let's Encrypt, redirecionamento de HTTP e renovação pelo Certbot.
 
 > Atualização de 17/12/2026 — O limite de oito personagens foi publicado em 6363b7d. O teste na VPS aceitou oito criações, rejeitou a nona sob concorrência e reutilizou uma vaga após exclusão. O endereço público serve os arquivos do pacote.
