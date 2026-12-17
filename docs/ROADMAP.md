@@ -1,5 +1,7 @@
 # 🗺️ Roadmap & Progresso — MuMercedao 3D
 
+> Atualização de 17/12/2026 — Primeira versão do HUD com sprites S22 validada na VPS de teste. Próximos itens do HUD incluem atribuição de E/R e barras de AG/SD quando os respectivos dados e mecânicas existirem no backend.
+
 > Atualização de 17/12/2026 — Os ajustes de câmera, rótulos, transparência e interface em Lorencia passaram pelo teste na VPS. O HUD é a próxima etapa.
 
 > Atualização de 17/12/2026 — World94 integrado e testado na VPS de teste. Falta a conferência visual do pedestal e da interface antes da publicação. A criação já tem aproximação de câmera e retorno à seleção.

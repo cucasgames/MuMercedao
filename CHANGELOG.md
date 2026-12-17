@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Integrados sprites do HUD Season 22 aos medidores de HP/MP, itens rápidos e cinco posições de habilidade. Ajustada a barra para janelas estreitas.
+
 - Ajustados o enquadramento inicial de Lorencia, os rótulos de NPCs, os materiais de luz e vegetação e a interface em janelas estreitas. O modelo oficial Smith01 substitui a composição incompleta de Hanzo.
 
 - Integrado World94 à seleção, com lista de oito slots, um herói em exibição e aproximação da câmera durante a criação.
