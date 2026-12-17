@@ -7,8 +7,12 @@ import json
 import secrets
 import sqlite3
 import time
+from contextlib import closing
 from pathlib import Path
 from typing import Any, Dict, List, Optional
+
+
+MAX_CHARACTERS_PER_ACCOUNT = 8
 
 
 def _hash_password(password: str, salt: str) -> str:
@@ -152,12 +156,6 @@ class Database:
         name = name.strip()
         if len(name) < 3 or len(name) > 14 or not name.replace("_", "").isalnum():
             raise ValueError("Nome do personagem deve ter 3-14 caracteres (letras, números ou _).")
-        existing = self.conn.execute(
-            "SELECT COUNT(*) as c FROM characters WHERE account_id = ?", (account_id,)
-        ).fetchone()["c"]
-        if existing >= 5:
-            raise ValueError("Limite máximo de 5 personagens por conta.")
-
         # Starter equipment & inventory
         sw_sec, sw_idx = class_info["starterWeapon"]
         starter_weapon = {
@@ -189,25 +187,30 @@ class Database:
         max_mp = int(class_info["baseMp"] + class_info["ene"] * class_info["eneToMp"])
         now = int(time.time())
         try:
-            cur = self.conn.execute(
-                """
-                INSERT INTO characters (
-                    account_id, name, class_id, level, resets, exp, points,
-                    str, agi, vit, ene, cmd, hp, mp, zen, map_id, x, y,
-                    inventory_json, equipment_json, skills_json, updated_at
-                ) VALUES (?, ?, ?, 1, 0, 0, 10, ?, ?, ?, ?, ?, ?, ?, 3500, 0, ?, ?, ?, ?, ?, ?)
-                """,
-                (
-                    account_id, name, class_id,
-                    class_info["str"], class_info["agi"], class_info["vit"],
-                    class_info["ene"], class_info["cmd"], max_hp, max_mp,
-                    float(spawn_xy[0]), float(spawn_xy[1]),
-                    json.dumps(inventory), json.dumps(equipment), json.dumps(skills), now,
-                ),
-            )
-            self.conn.commit()
+            with closing(sqlite3.connect(str(self.db_path))) as conn, conn:
+                cur = conn.execute(
+                    """
+                    INSERT INTO characters (
+                        account_id, name, class_id, level, resets, exp, points,
+                        str, agi, vit, ene, cmd, hp, mp, zen, map_id, x, y,
+                        inventory_json, equipment_json, skills_json, updated_at
+                    )
+                    SELECT ?, ?, ?, 1, 0, 0, 10, ?, ?, ?, ?, ?, ?, ?, 3500, 0, ?, ?, ?, ?, ?, ?
+                    WHERE (SELECT COUNT(*) FROM characters WHERE account_id = ?) < ?
+                    """,
+                    (
+                        account_id, name, class_id,
+                        class_info["str"], class_info["agi"], class_info["vit"],
+                        class_info["ene"], class_info["cmd"], max_hp, max_mp,
+                        float(spawn_xy[0]), float(spawn_xy[1]),
+                        json.dumps(inventory), json.dumps(equipment), json.dumps(skills), now,
+                        account_id, MAX_CHARACTERS_PER_ACCOUNT,
+                    ),
+                )
         except sqlite3.IntegrityError:
             raise ValueError("Já existe um personagem com esse nome.")
+        if cur.rowcount == 0:
+            raise ValueError(f"Limite máximo de {MAX_CHARACTERS_PER_ACCOUNT} personagens por conta.")
         return self.get_character(cur.lastrowid, account_id)
 
     def delete_character(self, char_id: int, account_id: int) -> bool:

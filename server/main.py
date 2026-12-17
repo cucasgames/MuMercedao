@@ -17,7 +17,7 @@ from pydantic import BaseModel
 
 sys.path.insert(0, str(Path(__file__).parent))
 import config
-from db import Database
+from db import Database, MAX_CHARACTERS_PER_ACCOUNT
 from world import GameWorld
 
 db = Database(config.DB_PATH)
@@ -120,7 +120,11 @@ def api_characters(token: str = Query(...)) -> Dict[str, Any]:
     acc = db.get_account_by_token(token)
     if not acc:
         raise HTTPException(status_code=401, detail="Sessão expirada. Faça login novamente.")
-    return {"account": acc, "characters": db.list_characters(acc["id"])}
+    return {
+        "account": acc,
+        "characters": db.list_characters(acc["id"]),
+        "maxCharacters": MAX_CHARACTERS_PER_ACCOUNT,
+    }
 
 
 @app.post("/api/characters/create")

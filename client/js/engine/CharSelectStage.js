@@ -7,13 +7,7 @@ import {
 } from './BMDLoader.js';
 
 const STAGE_ORIGIN = new THREE.Vector3(0, -4000, 0);
-const CHAR_SLOTS = [
-    { x: 0,    z: -55, rotY: 0.0 },
-    { x: -205, z: 5,   rotY: 0.25 },
-    { x: 205,  z: 5,   rotY: -0.25 },
-    { x: -395, z: 95,  rotY: 0.48 },
-    { x: 395,  z: 95,  rotY: -0.48 },
-];
+const HERO_SLOT = { x: 0, z: -55, rotY: 0 };
 
 const SELECT_ACTIONS = [1, 2, 4, 10, 113, 155];
 
@@ -99,16 +93,6 @@ export class CharSelectStage {
         );
         innerRune.position.y = 3;
         this.root.add(innerRune);
-
-        // Pedestal markers for the 5 character slots
-        for (const s of CHAR_SLOTS) {
-            const pad = new THREE.Mesh(
-                new THREE.RingGeometry(48, 60, 28).rotateX(-Math.PI / 2),
-                new THREE.MeshBasicMaterial({ color: 0x8e7c58, transparent: true, opacity: 0.32, side: THREE.DoubleSide, depthWrite: false }),
-            );
-            pad.position.set(s.x, 3, s.z);
-            this.root.add(pad);
-        }
 
         // Warm central firelight + animated 3D campfire flames + cool rim moonlight
         this.fireLight = new THREE.PointLight(0xff9944, 3.4, 1500, 1.4);
@@ -211,10 +195,9 @@ export class CharSelectStage {
         this.characters = characters || [];
         this._clearHeroes();
 
-        for (let i = 0; i < Math.min(this.characters.length, 5); i++) {
-            const ch = this.characters[i];
-            const slot = CHAR_SLOTS[i];
-            const entry = await this._spawnHeroMesh(ch, slot, this.heroesGroup, true);
+        for (const ch of this.characters) {
+            const entry = await this._spawnHeroMesh(ch, HERO_SLOT, this.heroesGroup, false);
+            entry.root.visible = false;
             this.heroEntries.push(entry);
         }
 
@@ -400,7 +383,7 @@ export class CharSelectStage {
         let selectedEntry = null;
         for (const e of this.heroEntries) {
             const isSel = e.char.id === charId;
-            if (e.labelEl) e.labelEl.classList.toggle('selected', isSel);
+            e.root.visible = isSel;
             if (isSel) selectedEntry = e;
         }
         if (selectedEntry) {
@@ -431,7 +414,7 @@ export class CharSelectStage {
 
     handleCanvasClick(raycaster, isDoubleClick = false) {
         if (!this.active || this.previewMode) return false;
-        const cols = this.heroEntries.map(e => e.col);
+        const cols = this.heroEntries.filter(e => e.root.visible).map(e => e.col);
         const hits = raycaster.intersectObjects(cols, false);
         if (hits.length > 0) {
             const cid = hits[0].object.userData.charId;

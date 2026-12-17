@@ -31,6 +31,8 @@
 
 ## 🟡 Implementado Localmente (Pendente Deploy Completo na VPS)
 
+- **Oito personagens por conta**. A API informa o limite, e a seleção atual mostra oito posições e um herói por vez. Validado com banco temporário e criações simultâneas.
+
 - **Etapa 1 — Cena 3D do Navio (`World95`) & Nova Tela de Servidor/Login (`65405af`)**:
   - `World95` (44 objetos, 16 modelos, `Camera_Angle_Position.bmd`) e `World94` (234 objetos, 32 modelos, `Camera_Angle_Position.bmd`) já foram convertidos para `client/assets/maps/{login,charselect}/` e `client/assets/{models,textures}/object{94,95}/`.
   - Tela de **Seleção de Servidor** e **Login** com marca **Mu Mercedes**, botões vermelhos lado a lado, painel **SERVER NEWS** e caixa de login limpa validada localmente no navegador (0 erros de console, 0 falhas HTTP).

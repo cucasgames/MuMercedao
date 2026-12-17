@@ -1,8 +1,8 @@
 # Handoff — Ponto Exato de Continuidade (Mu Mercedes)
 
-> Atualização de 17/12/2026 — Produção em ad2202b (tag deploy/navio-ad2202b). A cópia before.tar.gz preserva o cliente parcial anterior, não uma versão estável. Para recuperar o navio validado, conferir e extrair ad2202b.tar em diretório separado e sincronizar apenas client/ sem exclusões. Na branch feat/world94, testar o herói no pedestal com CharacterWorld.js antes de ligar o cenário a CharSelectStage.js. Manter cinco slots. As notas do Antigravity abaixo são históricas.
+> Atualização de 17/12/2026 — Produção em ad2202b (tag deploy/navio-ad2202b). A cópia before.tar.gz preserva o cliente parcial anterior, não uma versão estável. Para recuperar o navio validado, conferir e extrair ad2202b.tar em diretório separado e sincronizar apenas client/ sem exclusões. Na branch feat/world94, testar o herói no pedestal com CharacterWorld.js antes de ligar o cenário a CharSelectStage.js. O proprietário escolheu oito slots. O limite foi implementado e testado em banco temporário. A seleção atual usa um menu de personagens com oito posições. A apresentação do print e a ligação do cenário continuam pendentes. As notas do Antigravity abaixo são históricas.
 
-> 17/12/2026 — Base 1d553f0. Login validado localmente. Backup da VPS em /opt/mu-releases/navio-1d553f0/before.tar.gz com before.sha256. Próxima etapa local — World94 com cinco slots.
+> 17/12/2026 — Base 1d553f0. Login validado localmente. Backup da VPS em /opt/mu-releases/navio-1d553f0/before.tar.gz com before.sha256. Próxima etapa local — World94. O limite histórico de cinco foi substituído por oito.
 
 > **Data do handoff:** 2026-12-17  
 > **Motivo da pausa:** limite de cota da sessão atual; proprietário solicitou congelar novas features e preparar transferência completa via GitHub.
@@ -40,7 +40,7 @@ Os assets **já estão convertidos e versionados no repositório** (`client/asse
 2. Usar o `cameraConfig` descriptografado de `World94`:
    - Posição exata do herói no pedestal: `HERO POSITION = (14229.3, 12360.4, 158.4)` → Three.js `(14229.3, 158.4, 25600 - 12360.4)`.
    - Posição da câmera: `CAMERA POSITION = (15215.1, 12186.5, 529.4)` → Three.js `(15215.1, 529.4, 25600 - 12186.5)`, `FOV = 35`.
-3. Mostrar **1 personagem por vez** no pedestal central e colocar a **lista vertical de slots à direita** (classe, nome, nível e slots vazios `"Basic character slot"` — perguntar ao dono se prefere 5 ou 8 slots).
+3. Mostrar **1 personagem por vez** no pedestal central e colocar a **lista vertical de slots à direita** (classe, nome, nível e slots vazios `"Basic character slot"` — 8 slots aprovados pelo proprietário).
 4. Posicionar `Create` e `Menu` no canto inferior esquerdo, `Connect` e `Delete` no canto inferior direito, e barra de dicas rotativas em amarelo no rodapé.
 
 ### Passo C — Etapas Seguintes (conforme `docs/ROADMAP.md`)

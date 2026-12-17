@@ -6,6 +6,8 @@
 
 ## 1. Bugs Ativos (Ainda em Aberto)
 
+A seleção provisória exibe oito posições em um menu. A apresentação visual dos slots conforme a referência ainda está pendente.
+
 ### 1.1 `GET /assets/models/npc/manlower01.bmd` → HTTP 404
 - **Onde ocorre**: carregamento inicial dos NPCs de Lorencia (`EntityManager.js`).
 - **Causa provável**: no cliente Season 22, a peça inferior masculina de NPC usa outro nome de arquivo em `Data/NPC/` (ex.: `manpant01.bmd` ou similar).

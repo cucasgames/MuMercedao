@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Limite de oito personagens por conta, informado pela API. Seleção provisória de oito posições, com um herói por vez.
+
 - Adicionado CharacterWorld.js para carregar World94 e sua câmera. Prévia isolada com 72 recursos disponíveis e FOV de 35 graus.
 
 ## [deploy/navio-ad2202b] — 2026-12-17

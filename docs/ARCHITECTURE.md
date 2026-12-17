@@ -134,7 +134,7 @@ Subpastas principais dentro de `Cliente Test Season 22\Data\`:
 ## 5. API REST, WebSocket e Infraestrutura de Produção (VPS)
 - `GET /api/status` — jogadores online e rates do servidor.
 - `POST /api/register` / `POST /api/login` — autenticação com hash PBKDF2-SHA256 e retorno de `token`.
-- `GET /api/characters?token=...` — lista personagens da conta (até 5).
+- `GET /api/characters?token=...` — lista os personagens da conta e informa o limite em `maxCharacters` (8).
 - `POST /api/characters/create` / `POST /api/characters/delete` — criação e exclusão de personagens.
 - `WS /ws?token=...&charId=...` — loop de jogo a 10 Hz (`move`, `attack`, `skill`, `pickup`, `use_item`, `shop_buy`, `shop_sell`, `add_stat`, `toggle_autohunt`, `warp`, `chat`).
 
