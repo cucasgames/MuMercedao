@@ -25,6 +25,49 @@ class SkillTests(unittest.TestCase):
         char = self.db.create_character(self.account_id, f"SkillQA{class_id}", class_id, cls, (133, 128))
         return self.world.add_player(char, None)
 
+    def test_east_gate_blocks_manual_skill_and_pending_attacks(self):
+        p = self.player(0)
+        p.char.update(x=172.99, y=127)
+        m = next(iter(self.world.monsters.values()))
+        m.x, m.y, m.hp = 174, 127, 1000
+        before = (p.char["mp"], p.ag, p.next_atk_at, m.hp)
+        reply = self.world.handle_action(p, {"type": "attack", "monsterId": m.id})
+        self.assertIn("zona segura", reply["text"])
+        p.target_monster_id = m.id
+        p.state = "skill"
+        self.world._tick_player(p, 0.1, 100)
+        self.assertIsNone(p.target_monster_id)
+        self.assertEqual(p.state, "idle")
+        for skill in (None, self.world._known_skill(p, p.active_skill_id)):
+            self.world._perform_player_attack(p, m, self.world.compute_stats(p), skill, 100)
+        self.assertEqual(before, (p.char["mp"], p.ag, p.next_atk_at, m.hp))
+        self.assertFalse(any(ev["type"] == "combat_fx" for ev in self.world.pending_events))
+
+    def test_helper_crosses_gate_before_either_side_can_hit(self):
+        p = self.player(0)
+        m = next(iter(self.world.monsters.values()))
+        self.world.monsters = {m.id: m}
+        m.x = m.home_x = 174
+        m.y = m.home_y = 127
+        m.hp = 1000
+        m.atk_range = 2
+        self.world.handle_action(p, {"type": "toggle_autohunt", "enabled": True})
+        for tick in range(200):
+            if not self.world.is_safe_zone(int(p.char["x"]), int(p.char["y"])):
+                break
+            self.world._tick_player(p, 0.1, 100 + tick / 10)
+            self.assertEqual(m.hp, 1000)
+        self.assertEqual((p.char["x"], p.char["y"]), (173, 127))
+        self.world._tick_player(p, 0.1, 130)
+        self.assertLess(m.hp, 1000)
+        hp = p.char["hp"]
+        self.world._tick_monster(m, 0.1, 130)
+        self.assertLess(p.char["hp"], hp)
+        p.char["x"] = 172.99
+        hp = p.char["hp"]
+        self.world._tick_monster(m, 0.1, 133)
+        self.assertEqual(p.char["hp"], hp)
+
     def test_selection_returns_authoritative_state(self):
         player = self.player(1)
         self.assertEqual(self.world.handle_action(player, {"type": "set_skill", "skillId": 41})["char"]["activeSkillId"], 41)
@@ -57,6 +100,7 @@ class SkillTests(unittest.TestCase):
 
     def test_drain_life_heals_without_hitting_neighbors(self):
         player = self.player(5)
+        player.char.update(x=173, y=127)
         player.char.update(hp=20, mp=90)
         first, second = list(self.world.monsters.values())[:2]
         first.x = second.x = 170
@@ -71,6 +115,7 @@ class SkillTests(unittest.TestCase):
 
     def test_chain_hits_three_targets_with_falloff(self):
         player = self.player(5)
+        player.char.update(x=173, y=127)
         player.char["skills"].append(215)
         player.char["mp"] = 100
         mobs = list(self.world.monsters.values())[:4]
@@ -86,6 +131,7 @@ class SkillTests(unittest.TestCase):
 
     def test_one_animation_event_per_attacker_during_cooldown(self):
         player = self.player(1)
+        player.char.update(x=173, y=127)
         mon = next(iter(self.world.monsters.values()))
         mon.x = mon.home_x = player.char["x"] + 1
         mon.y = mon.home_y = player.char["y"]
@@ -106,6 +152,7 @@ class SkillTests(unittest.TestCase):
 
     def test_battle_points_limit_twisting_slash(self):
         player = self.player(1)
+        player.char.update(x=173, y=127)
         stats = self.world.compute_stats(player)
         self.assertEqual(stats["maxAg"], 25)
         self.assertEqual(player.ag, stats["maxAg"])

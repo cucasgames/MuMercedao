@@ -42,6 +42,8 @@
 
 ---
 
+> Combate ofensivo e aquisição automática bloqueados dentro da zona segura. Helper sai até (173,127).
+
 ## ✅ Implementado e Funcionando (Local e VPS)
 
 - **Pipeline de Conversão Season 22 (`tools/`)**:

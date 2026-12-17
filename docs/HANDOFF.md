@@ -41,6 +41,8 @@
 
 ---
 
+> Correção 658c11e isolada em fix/safezone, baseada em main. 14 testes na VPS. Produção 9a0025f ainda sem a correção.
+
 ## 1. Onde Exatamente Paramos
 
 Estávamos executando o plano de **5 etapas** para deixar as telas do **Mu Mercedes** no estilo dos prints de referência enviados pelo proprietário:
