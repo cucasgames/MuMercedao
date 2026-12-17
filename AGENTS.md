@@ -45,8 +45,12 @@ Antes de fazer qualquer mudança, leia nesta ordem:
 
 ---
 
-## 4. Armadilhas Técnicas Conhecidas (Resumo Rápido)
+## 4. Caminhos Locais & Decodificação de Arquivos MU (Resumo Rápido)
 
+- **Arquivos brutos do MU no PC do proprietário** (fora do Git):
+  - Cliente Full S22: `C:\Projetos\MuMercedes\IGCN\IGC.Server Suite-FULL-22.1.1.0 T2\Client\Cliente Test Season 22\Data\`
+  - XMLs/Terrains IGCN: `C:\Projetos\MuMercedes\IGCN\IGC.Server Suite-FULL-22.1.1.0 T2\Server\Files\Data\`
+- **Guia completo de abertura, decodificação e montagem** (`.bmd`, `EncTerrain*.obj/.map/.att`, `.OZB`, `.OZJ`, `.OZT`, `Camera_Angle_Position.bmd` e Three.js): ver **`docs/ARCHITECTURE.md` (Seções 3 e 4)** e os módulos prontos `tools/mu_crypto.py`, `tools/build_assets.py` e `tools/build_scenes.py`.
 - **Sistema de coordenadas**: MU `(px, py, pz)` (Z-up) → Three.js `(px, pz, 25600 - py)` (Y-up).
 - **Texturas `.OZJ`**: sempre remover exatamente os 24 primeiros bytes (`raw[24:]`), nunca buscar `\xff\xd8`.
 - **SkinnedMesh do MU**: vértices `.bmd` ficam em espaço local do osso → sempre usar matrizes `boneInverses` identidade em `THREE.Skeleton` e `sm.bind(skeleton, new THREE.Matrix4())`.
