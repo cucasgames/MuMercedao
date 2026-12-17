@@ -24,9 +24,10 @@ export async function loadCharacterWorld() {
     return {
         terrain, pedestal,
         facing: Math.atan2(eye.x - pedestal.x, eye.z - pedestal.z),
-        frame(camera) {
+        frame(camera, portrait) {
             camera.fov = config['CAMERA FOV'].FOV;
             camera.position.copy(eye);
+            if (portrait) camera.position.lerp(target, 0.56);
             camera.lookAt(target);
             camera.updateProjectionMatrix();
         },

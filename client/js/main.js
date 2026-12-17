@@ -2,7 +2,7 @@ import * as THREE from '../vendor/three.module.js';
 import { LorenciaTerrain, TERRAIN_SIZE } from './engine/TerrainBuilder.js?v=14';
 import { EntityManager } from './engine/EntityManager.js?v=10';
 import { AudioManager } from './engine/AudioManager.js?v=11';
-import { CharSelectStage } from './engine/CharSelectStage.js?v=11';
+import { CharSelectStage } from './engine/CharSelectStage.js?v=12';
 
 const $ = (id) => document.getElementById(id);
 
@@ -436,10 +436,6 @@ class MuWebClient {
             this.showAuthStage('servers');
         });
 
-        $('cs-slot-select').addEventListener('change', (event) => {
-            this.charStage?.selectChar(Number(event.target.value));
-        });
-
         $('btn-cs-connect')?.addEventListener('click', () => {
             if (!this.selectedStageChar) return;
             this.enterWorld(this.selectedStageChar.id);
@@ -450,6 +446,7 @@ class MuWebClient {
             $('create-error').textContent = '';
             $('new-char-name').value = '';
             $('char-create-modal').classList.remove('hidden');
+            $('cs-slots').classList.add('hidden');
             $('cs-empty-hint').classList.add('hidden');
             this.charStage?.showCreatePreview(this.selectedClassId);
             setTimeout(() => $('new-char-name').focus(), 60);
@@ -459,6 +456,7 @@ class MuWebClient {
             this.audio.play('click', 0.35);
             $('char-create-modal').classList.add('hidden');
             this.charStage?.exitCreatePreview();
+            $('cs-slots').classList.remove('hidden');
             if (!this.accountChars.length) $('cs-empty-hint').classList.remove('hidden');
         });
 
@@ -606,7 +604,11 @@ class MuWebClient {
 
     onSelectStageChar(ch) {
         this.selectedStageChar = ch;
-        $('cs-slot-select').value = ch ? String(ch.id) : '';
+        for (const slot of $('cs-slots').children) {
+            const selected = !!ch && slot.dataset.characterId === String(ch.id);
+            slot.classList.toggle('selected', selected);
+            slot.setAttribute('aria-pressed', String(selected));
+        }
         const connectBtn = $('btn-cs-connect');
         const deleteBtn = $('btn-cs-delete');
         const info = $('cs-selected-info');
@@ -634,25 +636,37 @@ class MuWebClient {
             $('cs-empty-hint').classList.toggle('hidden', this.accountChars.length > 0);
             const maxCharacters = data.maxCharacters ?? 5;
             $('btn-cs-create').disabled = this.accountChars.length >= maxCharacters;
-            const slots = $('cs-slot-select');
+            const slots = $('cs-slots');
+            slots.classList.remove('hidden');
             slots.replaceChildren();
+            $('btn-cs-create').disabled = true;
+            this.onSelectStageChar(null);
             for (let index = 0; index < maxCharacters; index++) {
                 const character = this.accountChars[index];
-                const text = character
-                    ? `${character.name} · Nv. ${character.level}`
-                    : `Slot ${index + 1} · Vazio`;
-                const option = new Option(text, character?.id ?? '');
-                option.disabled = !character;
-                slots.add(option);
+                const slot = document.createElement('button');
+                slot.type = 'button';
+                slot.className = 'class-opt';
+                slot.disabled = true;
+                slot.textContent = character?.name ?? `Slot ${index + 1} · Vazio`;
+                if (character) {
+                    const meta = document.createElement('small');
+                    const className = this.gameDb.classes[String(character.classId)]?.name ?? '';
+                    meta.textContent = `${className} · Nv. ${character.level}`;
+                    slot.append(meta);
+                    slot.dataset.characterId = character.id;
+                    slot.onclick = () => this.charStage.selectChar(character.id);
+                    slot.ondblclick = () => this.enterWorld(character.id);
+                }
+                slots.append(slot);
             }
-            slots.disabled = true;
             $('char-create-modal').classList.add('hidden');
 
             this.showAuthStage('chars');
             if (this.charStage) {
                 if (focusCharId) this.charStage.selectedCharId = focusCharId;
                 await this.charStage.show(this.accountChars);
-                slots.disabled = this.accountChars.length === 0;
+                for (const slot of slots.children) slot.disabled = !slot.dataset.characterId;
+                $('btn-cs-create').disabled = this.accountChars.length >= maxCharacters;
             }
             return true;
         } catch {

@@ -686,3 +686,24 @@ input { user-select: text; }
     color: #ffab91; font-size: 11px; cursor: pointer;
 }
 .sell-chip:hover { border-color: #ff7043; background: #2d1b1b; }
+
+.cs-slots {
+    position: absolute;
+    top: 50%;
+    right: clamp(10px, 3vw, 42px);
+    transform: translateY(-50%);
+    width: clamp(110px, 20vw, 236px);
+    max-height: calc(100% - 170px);
+    overflow-y: auto;
+    display: grid;
+    gap: 5px;
+    pointer-events: auto;
+}
+.cs-slots .class-opt {
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+.cs-slots .class-opt:disabled {
+    opacity: 0.7;
+    cursor: default;
+}

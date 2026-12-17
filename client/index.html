@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mu Mercedes — Season 22 Web 3D</title>
-    <link rel="stylesheet" href="css/style.css?v=11">
+    <link rel="stylesheet" href="css/style.css?v=12">
 </head>
 <body>
     <!-- 3D Viewport -->
@@ -143,10 +143,10 @@
                 </form>
             </div>
 
-            <!-- Bottom Classic MU Character Select Control Dock -->
+            <div id="cs-slots" class="cs-slots" role="group" aria-label="Personagens"></div>
+
+            <!-- Controles da seleção -->
             <div class="cs-bottom-dock">
-                <label for="cs-slot-select">Personagem</label>
-                <select id="cs-slot-select" disabled></select>
                 <div id="cs-selected-info" class="cs-selected-info">Selecione um personagem</div>
                 <div class="cs-btn-row">
                     <button id="btn-cs-connect" class="mu-sprite-connect" title="Entrar em Lorencia (Connect)" disabled></button>
@@ -329,6 +329,6 @@
         </div>
     </div>
 
-    <script type="module" src="js/main.js?v=16"></script>
+    <script type="module" src="js/main.js?v=17"></script>
 </body>
 </html>

@@ -6,6 +6,8 @@ import {
     bakeStaticBMD,
 } from './BMDLoader.js';
 
+import { loadCharacterWorld } from './CharacterWorld.js?v=1';
+
 const STAGE_ORIGIN = new THREE.Vector3(0, -4000, 0);
 const HERO_SLOT = { x: 0, z: -55, rotY: 0 };
 
@@ -59,7 +61,16 @@ export class CharSelectStage {
         this.selectRing = null;
         this.propsLoaded = false;
 
+        this.backdrop = new THREE.Group();
+        this.root.add(this.backdrop);
         this._buildSanctuaryBase();
+        // Keep lights, characters and selection indicators independent of the old scenery.
+        for (const mesh of this.root.children.filter(child => child.isMesh && child !== this.spotlightBeam && child !== this.selectRing)) {
+            this.backdrop.add(mesh);
+        }
+        for (const flame of this.flames) this.backdrop.add(flame.mesh);
+        this.stageRevision = 0;
+        this.previewRevision = 0;
     }
 
     _buildSanctuaryBase() {
@@ -155,7 +166,7 @@ export class CharSelectStage {
                     g.position.set(x, y, z);
                     g.rotation.y = rotY;
                     g.scale.setScalar(scale);
-                    this.root.add(g);
+                    this.backdrop.add(g);
                 } catch {}
             };
 
@@ -173,16 +184,45 @@ export class CharSelectStage {
     async show(characters) {
         this.active = true;
         this.previewMode = false;
-        this.root.visible = true;
+        this.root.visible = false;
+        this._clearPreview();
         this.heroesGroup.visible = true;
         this.previewGroup.visible = false;
         this.labelsContainer.classList.remove('hidden');
 
-        this._loadSanctuaryProps();
-        await this.setCharacters(characters);
+        const revision = ++this.stageRevision;
+        if (!this.worldPromise) {
+            this.worldPromise = loadCharacterWorld().then(world => {
+                world.terrain.rootGroup.visible = false;
+                this.scene.add(world.terrain.rootGroup);
+                return world;
+            }).catch(error => {
+                console.warn('World94 indisponível:', error);
+                this.worldPromise = null;
+                return null;
+            });
+        }
+        const world = await this.worldPromise;
+        if (revision !== this.stageRevision) return;
+        this.world = world;
+        this.root.visible = true;
+        this.backdrop.visible = !world;
+        this.fireLight.visible = !world;
+        this.root.position.copy(world?.pedestal || STAGE_ORIGIN);
+        if (world) world.terrain.rootGroup.visible = true;
+        else this._loadSanctuaryProps();
+        await this.setCharacters(characters, revision);
     }
 
     hide() {
+        this.stageRevision++;
+        this.previewRevision++;
+        if (this.world) this.world.terrain.rootGroup.visible = false;
+        if (this.camera) {
+            this.camera.fov = this.originalFov;
+            this.camera.updateProjectionMatrix();
+            this.camera = null;
+        }
         this.active = false;
         this.previewMode = false;
         this.root.visible = false;
@@ -191,12 +231,15 @@ export class CharSelectStage {
         this._clearPreview();
     }
 
-    async setCharacters(characters) {
+    async setCharacters(characters, revision) {
         this.characters = characters || [];
         this._clearHeroes();
 
         for (const ch of this.characters) {
-            const entry = await this._spawnHeroMesh(ch, HERO_SLOT, this.heroesGroup, false);
+            const slot = this.world ? { x: 0, z: 0, rotY: this.world.facing } : HERO_SLOT;
+            const entry = await this._spawnHeroMesh(ch, slot, new THREE.Group(), false);
+            if (revision !== this.stageRevision) return;
+            this.heroesGroup.add(entry.root);
             entry.root.visible = false;
             this.heroEntries.push(entry);
         }
@@ -229,14 +272,20 @@ export class CharSelectStage {
             resets: 0,
             equipment: { weapon: { key: `${sw[0]}:${sw[1]}`, level: 3 } },
         };
-        this.previewEntry = await this._spawnHeroMesh(fakeChar, { x: -120, z: 35, rotY: 0.2 }, this.previewGroup, false);
-        this.spotlightBeam.position.set(-120, 230, 35);
-        this.spotlightBeam.visible = true;
-        this.selectRing.position.set(-120, 5, 35);
-        this.selectRing.visible = true;
+        const revision = ++this.previewRevision;
+        const slot = this.world ? { x: 0, z: 0, rotY: this.world.facing } : { x: -120, z: 35, rotY: 0.2 };
+        const entry = await this._spawnHeroMesh(fakeChar, slot, new THREE.Group(), false);
+        if (revision !== this.previewRevision || !this.previewMode) return;
+        this.previewEntry = entry;
+        this.previewGroup.add(entry.root);
+        this.spotlightBeam.position.set(slot.x, 230, slot.z);
+        this.spotlightBeam.visible = !this.world;
+        this.selectRing.position.set(slot.x, 5, slot.z);
+        this.selectRing.visible = !this.world;
     }
 
     exitCreatePreview() {
+        this.previewRevision++;
         this.previewMode = false;
         this._clearPreview();
         this.previewGroup.visible = false;
@@ -388,9 +437,9 @@ export class CharSelectStage {
         }
         if (selectedEntry) {
             this.spotlightBeam.position.set(selectedEntry.root.position.x, 230, selectedEntry.root.position.z);
-            this.spotlightBeam.visible = true;
+            this.spotlightBeam.visible = !this.world;
             this.selectRing.position.set(selectedEntry.root.position.x, 5, selectedEntry.root.position.z);
-            this.selectRing.visible = true;
+            this.selectRing.visible = !this.world;
 
             if (playFlourish) {
                 const isCaster = selectedEntry.char.classId === 0 || selectedEntry.char.classId === 2 || selectedEntry.char.classId === 5;
@@ -449,18 +498,27 @@ export class CharSelectStage {
             this.selectRing.rotation.y += dt * 1.1;
         }
 
-        // Dramatic MU Character Select Camera!
-        const camX = STAGE_ORIGIN.x + Math.sin(t * 0.16) * 28;
-        const camY = STAGE_ORIGIN.y + (this.previewMode ? 175 : 235);
-        const camZ = STAGE_ORIGIN.z + (this.previewMode ? 430 : 660);
-        camera.position.lerp(new THREE.Vector3(camX, camY, camZ), 0.12);
-        camera.lookAt(
-            STAGE_ORIGIN.x + (this.previewMode ? -40 : 0),
-            STAGE_ORIGIN.y + 92,
-            STAGE_ORIGIN.z + 10,
-        );
+        if (!this.camera) {
+            this.camera = camera;
+            this.originalFov = camera.fov;
+        }
+        if (this.world) {
+            this.world.frame(camera, this.previewMode);
+            this.world.terrain.update(t);
+        } else {
+            const camX = STAGE_ORIGIN.x + Math.sin(t * 0.16) * 28;
+            const camY = STAGE_ORIGIN.y + (this.previewMode ? 175 : 235);
+            const camZ = STAGE_ORIGIN.z + (this.previewMode ? 430 : 660);
+            camera.position.lerp(new THREE.Vector3(camX, camY, camZ), 0.12);
+            camera.lookAt(
+                STAGE_ORIGIN.x + (this.previewMode ? -40 : 0),
+                STAGE_ORIGIN.y + 92,
+                STAGE_ORIGIN.z + 10,
+            );
 
-        // Update hero mixers & project 2D MU badges
+        }
+
+        // Atualiza a animação do personagem em exibição.
         const w = window.innerWidth;
         const h = window.innerHeight;
         const tmp = new THREE.Vector3();
@@ -470,7 +528,7 @@ export class CharSelectStage {
                 e.flourishUntil = 0;
                 this._switchAction(e, e.idleId);
             }
-            e.mixer.update(dt);
+            if (e.root.visible) e.mixer.update(dt);
             if (e.labelEl && !this.previewMode) {
                 tmp.copy(STAGE_ORIGIN).add(e.root.position);
                 tmp.y += 235;
