@@ -159,7 +159,7 @@ export function loadMuTexture(texName, baseDir, manifest) {
     const clean = (texName || '').replace(/\\/g, '/').split('/').pop().trim();
     const stem = clean.replace(/\.[^.]+$/, '').toLowerCase();
     const entry = manifest?.[stem];
-    if (!entry) return { texture: null, alpha: false };
+    if (!entry) return { texture: null, alpha: false, additive: false };
     const fullUrl = `${baseDir}/${entry.file}`;
     if (!textureCache.has(fullUrl)) {
         const tex = texLoader.load(fullUrl);
@@ -169,7 +169,7 @@ export function loadMuTexture(texName, baseDir, manifest) {
         tex.colorSpace = THREE.SRGBColorSpace;
         textureCache.set(fullUrl, tex);
     }
-    return { texture: textureCache.get(fullUrl), alpha: !!entry.alpha };
+    return { texture: textureCache.get(fullUrl), alpha: !!entry.alpha, additive: !!entry.additive };
 }
 
 function buildMeshGeometry(bmdMesh, boneOffset = 0) {
@@ -212,7 +212,22 @@ function buildMeshGeometry(bmdMesh, boneOffset = 0) {
 }
 
 export function createMaterialForMesh(texPath, texBaseDir, manifest, { tint = 0xffffff, emissive = 0x000000, emissiveIntensity = 0 } = {}) {
-    const { texture, alpha } = loadMuTexture(texPath, texBaseDir, manifest);
+    const cleanStem = (texPath || '').replace(/\\/g, '/').split('/').pop().replace(/\.[^.]+$/, '').toLowerCase();
+    // Hide MU invisible particle/emitter helper boxes (BosBB.OZJ)
+    if (cleanStem === 'bosbb' || cleanStem === 'posebox' || cleanStem === 'light01') {
+        return new THREE.MeshBasicMaterial({ visible: false });
+    }
+    const { texture, alpha, additive } = loadMuTexture(texPath, texBaseDir, manifest);
+    if (additive && texture) {
+        return new THREE.MeshBasicMaterial({
+            map: texture,
+            color: tint,
+            blending: THREE.AdditiveBlending,
+            transparent: true,
+            depthWrite: false,
+            side: THREE.DoubleSide,
+        });
+    }
     const mat = new THREE.MeshLambertMaterial({
         map: texture || null,
         color: texture ? tint : 0xb0b4c0,

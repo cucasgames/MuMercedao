@@ -1,5 +1,5 @@
 import * as THREE from '../../vendor/three.module.js';
-import { fetchBMD, bakeStaticBMD } from './BMDLoader.js';
+import { fetchBMD, bakeStaticBMD } from './BMDLoader.js?v=13';
 
 export const TERRAIN_SIZE = 256;
 export const TERRAIN_SCALE = 100;
@@ -189,8 +189,11 @@ export class LorenciaTerrain {
         this.light = b64ToBytes(data.light);
         this.mesh = null;
         this.material = null;
+        this.rootGroup = new THREE.Group();
+        this.rootGroup.name = `terrain_${data.name || 'world'}`;
         this.objectsGroup = new THREE.Group();
-        this.objectsGroup.name = 'lorencia_objects';
+        this.objectsGroup.name = `${data.name || 'lorencia'}_objects`;
+        this.rootGroup.add(this.objectsGroup);
         this.roofBuildings = [];
     }
 
@@ -300,17 +303,21 @@ export class LorenciaTerrain {
         });
 
         this.mesh = new THREE.Mesh(geo, this.material);
-        this.mesh.name = 'lorencia_terrain';
+        this.mesh.name = `${this.data.name || 'lorencia'}_terrain`;
+        this.rootGroup.add(this.mesh);
         return this.mesh;
     }
 
     async loadObjects(onProgress = null) {
+        const isLorencia = (this.data.mapId === 0);
+        const texDir = this.data.objectTextureDir || 'assets/textures/object1';
+
         // Group placed objects by type for ultra-fast InstancedMesh rendering!
         const byType = new Map();
         for (const rec of this.data.objects) {
             const otype = rec[0];
-            // Skip invisible helper boxes (e.g. PoseBox01 = 133, Light markers = 130..132)
-            if (otype === 133 || (otype >= 130 && otype <= 132)) continue;
+            // Skip invisible helper boxes in Lorencia (PoseBox01 = 133, Light markers = 130..132)
+            if (isLorencia && (otype === 133 || (otype >= 130 && otype <= 132))) continue;
             if (!this.data.objectModels[String(otype)]) continue;
             if (!byType.has(otype)) byType.set(otype, []);
             byType.get(otype).push(rec);
@@ -332,8 +339,8 @@ export class LorenciaTerrain {
                 const list = byType.get(otype);
                 try {
                     const bmd = await fetchBMD(url, { bindPoseOnly: true });
-                    const parts = bakeStaticBMD(bmd, 'assets/textures/object1', this.data.objectTextures);
-                    if (ROOF_OBJECT_TYPES.has(otype)) {
+                    const parts = bakeStaticBMD(bmd, texDir, this.data.objectTextures);
+                    if (isLorencia && ROOF_OBJECT_TYPES.has(otype)) {
                         // Individual meshes for building roofs so they fade smoothly when player enters!
                         for (let k = 0; k < list.length; k++) {
                             const [, px, py, pz, ax, ay, az, sc] = list[k];

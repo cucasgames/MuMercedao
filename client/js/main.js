@@ -1,5 +1,5 @@
 import * as THREE from '../vendor/three.module.js';
-import { LorenciaTerrain, TERRAIN_SIZE } from './engine/TerrainBuilder.js?v=11';
+import { LorenciaTerrain, TERRAIN_SIZE } from './engine/TerrainBuilder.js?v=13';
 import { EntityManager } from './engine/EntityManager.js?v=10';
 import { AudioManager } from './engine/AudioManager.js?v=11';
 import { CharSelectStage } from './engine/CharSelectStage.js?v=10';
@@ -11,6 +11,7 @@ class MuWebClient {
         this.audio = new AudioManager();
         this.gameDb = null;
         this.terrain = null;
+        this.loginTerrain = null;
         this.entities = null;
         this.charStage = null;
         this.selectedStageChar = null;
@@ -28,7 +29,7 @@ class MuWebClient {
 
         // Auth & Session
         this.authMode = 'login';
-        this.selectedServer = 'MuMercedao-1 (Normal · PvP)';
+        this.selectedServer = 'Mu Mercedes-1 (PvP)';
         this.token = localStorage.getItem('muweb_token') || '';
         this.username = localStorage.getItem('muweb_user') || '';
         this.selectedClassId = 1; // Dark Knight default
@@ -53,7 +54,7 @@ class MuWebClient {
                 fetch('assets/data/game_db.json').then(r => r.json()),
             ]);
             this.gameDb = db;
-            $('server-status-pill').textContent = `MuMercedao Season 22 · ${st.online} jogador(es) online · EXP ${st.rates.exp}x`;
+            $('server-status-pill').textContent = `Mu Mercedes Season 22 · ${st.online} jogador(es) online · EXP ${st.rates.exp}x`;
             const pct = Math.min(100, Math.max(12, 12 + st.online * 8));
             if ($('srv-load-1')) $('srv-load-1').style.width = `${pct}%`;
             if ($('srv-online-1')) $('srv-online-1').textContent = `${st.online} On`;
@@ -81,11 +82,19 @@ class MuWebClient {
     }
 
     showAuthStage(stage) {
+        const isLoginScene = (stage === 'servers' || stage === 'login');
         $('auth-screen').classList.toggle('stage-chars', stage === 'chars');
         $('server-select-box').classList.toggle('hidden', stage !== 'servers');
         $('login-box').classList.toggle('hidden', stage !== 'login');
         $('char-select-box').classList.toggle('hidden', stage !== 'chars');
         $('mu-logo-header').classList.toggle('hidden', stage === 'chars');
+        $('server-news-panel')?.classList.toggle('hidden', !isLoginScene);
+        if (this.loginTerrain) this.loginTerrain.rootGroup.visible = isLoginScene;
+        if (this.terrain) this.terrain.rootGroup.visible = false;
+        if (isLoginScene) {
+            this.scene.background = new THREE.Color(0x161c34);
+            this.scene.fog = new THREE.FogExp2(0x1b2242, 0.000045);
+        }
         if (stage !== 'chars' && this.charStage?.active) {
             this.charStage.hide();
             $('char-create-modal')?.classList.add('hidden');
@@ -138,11 +147,14 @@ class MuWebClient {
             if (this.charStage?.active) {
                 this.charStage.update(dt, sec, this.camera);
             } else {
+                if (this.loginTerrain?.rootGroup.visible) {
+                    this.loginTerrain.update(sec, null, dt);
+                }
                 const focusPos = (this.selfChar && this.entities)
                     ? this.entities.players.get(this.selfChar.id)?.root.position || null
                     : null;
-                if (this.terrain) this.terrain.update(sec, focusPos, dt);
-                if (this.entities) {
+                if (this.terrain?.rootGroup.visible) this.terrain.update(sec, focusPos, dt);
+                if (this.entities && this.terrain?.rootGroup.visible) {
                     this.entities.update(dt, this.camera, this.selectedMonsterId);
                 }
                 this.updateCamera(sec);
@@ -162,10 +174,23 @@ class MuWebClient {
 
         const terrainJson = await fetch('assets/maps/world1/terrain.json').then(r => r.json());
         this.terrain = new LorenciaTerrain(terrainJson);
-        setProg(30, 'Construindo terreno e luzes de Lorencia...');
-        const mesh = await this.terrain.buildMesh();
-        this.scene.add(mesh);
+        setProg(24, 'Construindo terreno e luzes de Lorencia...');
+        await this.terrain.buildMesh();
+        this.terrain.rootGroup.visible = false;
+        this.scene.add(this.terrain.rootGroup);
         this.buildMinimapBase();
+
+        setProg(36, 'Carregando cenário 3D do Navio (Tela de Login)...');
+        try {
+            const loginJson = await fetch('assets/maps/login/terrain.json').then(r => r.json());
+            this.loginTerrain = new LorenciaTerrain(loginJson);
+            await this.loginTerrain.buildMesh();
+            await this.loginTerrain.loadObjects();
+            this.loginTerrain.rootGroup.visible = true;
+            this.scene.add(this.loginTerrain.rootGroup);
+        } catch (err) {
+            console.warn('Login ship scene fallback:', err);
+        }
 
         setProg(50, 'Carregando esqueleto de personagens e NPCs...');
         this.entities = new EntityManager(this.scene, this.terrain, this.gameDb, $('labels-layer'));
@@ -181,10 +206,9 @@ class MuWebClient {
         );
 
         setProg(65, 'Montando casas, árvores e pontes 3D de Lorencia...');
-        const objGroup = await this.terrain.loadObjects((done, total) => {
+        await this.terrain.loadObjects((done, total) => {
             setProg(65 + Math.round((done / Math.max(1, total)) * 33), `Objetos 3D de Lorencia (${done}/${total})...`);
         });
-        this.scene.add(objGroup);
 
         this.worldReady = true;
         setProg(100, 'Pronto! Entrando no Continente MU...');
@@ -198,7 +222,24 @@ class MuWebClient {
             if (selfEnt) focus = selfEnt.root.position;
         }
         if (!focus) {
-            // Scenic Lorencia town square orbit on Login Screen!
+            if (this.loginTerrain?.rootGroup.visible) {
+                // Season 22 Ship-at-Sea Login Camera (World95 Camera_Angle_Position.bmd)
+                const cfg = this.loginTerrain.data.cameraConfig || {};
+                const hp = cfg['HERO POSITION'] || {};
+                const cp = cfg['CAMERA POSITION'] || {};
+                const swayX = Math.sin(t * 0.42) * 28;
+                const swayY = Math.cos(t * 0.65) * 12;
+                const tx = (hp['Position X'] ?? 21979) - 2100;
+                const ty = (hp['Position Z'] ?? 178.5) + 520;
+                const tz = 25600 - ((hp['Position Y'] ?? 10078) + 2200);
+                const cx = (cp['Position X'] ?? 24475.8) - 420 + swayX;
+                const cy = (cp['Position Z'] ?? 1834.5) - 240 + swayY;
+                const cz = 25600 - ((cp['Position Y'] ?? 7581.6) + 280);
+                this.camera.position.set(cx, cy, cz);
+                this.camera.lookAt(tx, ty, tz);
+                return;
+            }
+            // Fallback Lorencia orbit
             const center = this.terrain.tileToWorld(133, 128, 70);
             const ang = t * 0.14;
             this.camera.position.set(center.x + Math.sin(ang) * 1400, center.y + 920, center.z + Math.cos(ang) * 1400);
@@ -330,9 +371,11 @@ class MuWebClient {
             btn.addEventListener('click', () => {
                 this.audio.play('click', 0.45);
                 this.audio.playBgm('login');
-                this.selectedServer = btn.dataset.server || 'MuMercedao-1 (Normal)';
-                $('login-server-name').textContent = this.selectedServer;
+                this.selectedServer = btn.dataset.server || 'Mu Mercedes-1 (PvP)';
+                $('login-server-name').textContent = `[${this.selectedServer}]`;
                 $('auth-error').textContent = '';
+                this.authMode = 'login';
+                this._syncAuthModeUI();
                 this.showAuthStage('login');
                 setTimeout(() => ($('auth-user').value ? $('auth-pass') : $('auth-user')).focus(), 60);
             });
@@ -350,18 +393,15 @@ class MuWebClient {
 
         $('btn-login-credits')?.addEventListener('click', () => {
             this.audio.play('click', 0.35);
-            $('server-status-pill').textContent = 'MuMercedao Web 3D · IGCN Season 22.1.1.0 · Three.js + Python Multiplayer';
+            $('server-status-pill').textContent = 'Mu Mercedes Web 3D · IGCN Season 22.1.1.0 · Three.js + Python Multiplayer';
         });
 
-        // Stage 3: Dragon Login Box tabs (Entrar / Criar Conta)
-        document.querySelectorAll('.dragon-tab').forEach(btn => {
-            btn.addEventListener('click', () => {
-                this.audio.play('click', 0.35);
-                document.querySelectorAll('.dragon-tab').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                this.authMode = btn.dataset.mode;
-                $('auth-error').textContent = '';
-            });
+        // Stage 3: Clean Login Box mode toggle (Entrar / Criar conta)
+        $('btn-toggle-register')?.addEventListener('click', () => {
+            this.audio.play('click', 0.35);
+            this.authMode = (this.authMode === 'login') ? 'register' : 'login';
+            this._syncAuthModeUI();
+            $('auth-error').textContent = '';
         });
 
         $('auth-form').addEventListener('submit', async (e) => {
@@ -603,10 +643,25 @@ class MuWebClient {
 
     // ---------------- WebSocket Gameplay ----------------
 
+    _syncAuthModeUI() {
+        const isReg = this.authMode === 'register';
+        if ($('login-box-title')) $('login-box-title').textContent = isReg ? 'Criar Conta — Mu Mercedes' : 'MU Online';
+        if ($('auth-submit')) $('auth-submit').textContent = isReg ? 'Criar' : 'OK';
+        if ($('btn-toggle-register')) {
+            $('btn-toggle-register').textContent = isReg
+                ? 'Já tenho conta · Voltar ao Login'
+                : 'Não tem conta? Criar conta';
+        }
+    }
+
     enterWorld(charId) {
         this.audio.play('click', 0.45);
         this.audio.playBgm('lorencia');
         this.charStage?.hide();
+        if (this.loginTerrain) this.loginTerrain.rootGroup.visible = false;
+        if (this.terrain) this.terrain.rootGroup.visible = true;
+        this.scene.background = new THREE.Color(0x11151d);
+        this.scene.fog = new THREE.FogExp2(0x131822, 0.00013);
         const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
         const url = `${proto}//${location.host}/ws?token=${encodeURIComponent(this.token)}&charId=${charId}`;
         this.ws = new WebSocket(url);

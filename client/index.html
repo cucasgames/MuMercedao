@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MuMercedao — Season 22 Web 3D</title>
-    <link rel="stylesheet" href="css/style.css?v=8">
+    <title>Mu Mercedes — Season 22 Web 3D</title>
+    <link rel="stylesheet" href="css/style.css?v=11">
 </head>
 <body>
     <!-- 3D Viewport -->
@@ -29,77 +29,86 @@
         </div>
     </div>
 
-    <!-- STAGE 2 & 3 & 4: Authentic MU Login Scene (Server Select -> Dragon Login Box -> Character Select) -->
+    <!-- STAGE 2 & 3 & 4: Authentic MU Login Scene (Ship at Sea -> Server Select -> Login Box -> Character Select) -->
     <div id="auth-screen" class="hidden">
         <div class="auth-vignette"></div>
 
-        <!-- Top Official MU Season 22 Logo -->
+        <!-- Top Classic Metallic Logo: Mu Mercedes -->
         <div class="mu-top-logo-wrap" id="mu-logo-header">
-            <img src="assets/ui/logo_mu-logo.png" class="mu-s22-logo" alt="MU Season 22">
+            <div class="mu-brand-title">
+                <span class="brand-silver">Mu</span><span class="brand-gold">Mercedes</span>
+            </div>
+            <div class="mu-brand-sub">MU ONLINE · SEASON 22</div>
         </div>
 
-        <!-- STAGE 2: Server & Sub-Server Selection (Original MU Sprites!) -->
+        <!-- Right-Side Classic SERVER NEWS Panel (visible in Server Select & Login) -->
+        <aside id="server-news-panel" class="mu-news-panel">
+            <div class="news-header">SERVER NEWS</div>
+            <div class="news-title">Bem-vindo ao Mu Mercedes</div>
+            <div class="news-divider"></div>
+            <div class="news-body">
+                <p>Servidor <strong>Season 22 Web 3D</strong> jogável direto no navegador!</p>
+                <p>• EXP 12x · Drops &amp; Fórmulas IGCN</p>
+                <p>• MU Helper (Auto-Hunt) liberado</p>
+                <p>• Jogue solo ou com amigos online</p>
+            </div>
+            <div class="news-footer">Mu Mercedes</div>
+        </aside>
+
+        <!-- STAGE 2: Side-by-Side Red Metallic Server & Channel Selection -->
         <div id="server-select-box" class="mu-server-stage">
-            <div class="srv-group-col">
-                <div class="srv-deco-header">
-                    <div class="srv-deco-frame"></div>
-                    <button id="btn-srv-group" class="mu-sprite-btn-big active">
-                        <span>MuMercedao</span>
+            <div class="srv-row-layout">
+                <div class="srv-group-col">
+                    <button id="btn-srv-group" class="mu-red-btn active">
+                        <span>Mu Mercedes</span>
+                    </button>
+                    <div class="srv-connector" aria-hidden="true">▸</div>
+                </div>
+
+                <div class="srv-channels-col" id="srv-channels-list">
+                    <button class="mu-srv-row" data-server="Mu Mercedes-1 (PvP)">
+                        <span class="srv-row-name">Mu Mercedes-1 (PvP) Connect</span>
+                        <span class="srv-row-tag" id="srv-online-1">0 On</span>
+                        <div class="srv-load-track"><div class="srv-load-fill" id="srv-load-1" style="width: 18%;"></div></div>
+                    </button>
+
+                    <button class="mu-srv-row" data-server="Mu Mercedes-2 (Idle · Non-PvP)">
+                        <span class="srv-row-name">Mu Mercedes-2 (Idle)</span>
+                        <span class="srv-row-tag nonpvp">Non-PvP</span>
+                        <div class="srv-load-track"><div class="srv-load-fill" id="srv-load-2" style="width: 10%;"></div></div>
+                    </button>
+
+                    <button class="mu-srv-row" data-server="Mu Mercedes-3 (VIP · EXP 20x)">
+                        <span class="srv-row-name">Mu Mercedes-3 (VIP)</span>
+                        <span class="srv-row-tag vip">GOLD</span>
+                        <div class="srv-load-track"><div class="srv-load-fill" id="srv-load-3" style="width: 6%;"></div></div>
                     </button>
                 </div>
             </div>
-
-            <div class="srv-channels-col" id="srv-channels-list">
-                <div class="srv-channels-title">Selecione a Sala</div>
-
-                <button class="mu-srv-row" data-server="MuMercedao-1 (Normal · PvP)">
-                    <span class="srv-row-name">MuMercedao-1 (Normal)</span>
-                    <span class="srv-row-tag" id="srv-online-1">Online</span>
-                    <div class="srv-load-track"><div class="srv-load-fill" id="srv-load-1" style="width: 18%;"></div></div>
-                </button>
-
-                <button class="mu-srv-row" data-server="MuMercedao-2 (Idle · Non-PvP)">
-                    <span class="srv-row-name">MuMercedao-2 (Idle)</span>
-                    <span class="srv-row-tag nonpvp">Non-PvP</span>
-                    <div class="srv-load-track"><div class="srv-load-fill" id="srv-load-2" style="width: 10%;"></div></div>
-                </button>
-
-                <button class="mu-srv-row" data-server="MuMercedao-3 (VIP · EXP 20x)">
-                    <span class="srv-row-name">MuMercedao-3 (VIP)</span>
-                    <span class="srv-row-tag vip">GOLD</span>
-                    <div class="srv-load-track"><div class="srv-load-fill" id="srv-load-3" style="width: 6%;"></div></div>
-                </button>
-            </div>
-
-            <div class="srv-notice-bar">
-                <div class="srv-notice-divider"></div>
-                <div id="server-status-pill" class="srv-notice-text">Conectando ao servidor MuMercedao Season 22...</div>
-            </div>
         </div>
 
-        <!-- STAGE 3: Authentic MU Online Dragon Login Box (login_back.png 329x245) -->
-        <div id="login-box" class="mu-dragon-login hidden">
-            <div id="login-server-name" class="dragon-srv-label">MuMercedao-1 (Normal)</div>
+        <!-- STAGE 3: Clean Classic MU Online Login Box -->
+        <div id="login-box" class="mu-clean-login hidden">
+            <div class="login-box-header" id="login-box-title">MU Online</div>
+            <div id="login-server-name" class="login-srv-label">[Mu Mercedes-1 (PvP)]</div>
 
-            <div class="dragon-tabs">
-                <button type="button" class="dragon-tab active" data-mode="login">Entrar</button>
-                <button type="button" class="dragon-tab" data-mode="register">Criar Conta</button>
-            </div>
-
-            <form id="auth-form" class="dragon-form">
-                <div class="dragon-field">
-                    <label for="auth-user">ID</label>
+            <form id="auth-form" class="login-form">
+                <div class="login-field">
+                    <label for="auth-user">Account</label>
                     <input type="text" id="auth-user" placeholder="Usuário" autocomplete="username" required>
                 </div>
-                <div class="dragon-field">
-                    <label for="auth-pass">Senha</label>
+                <div class="login-field">
+                    <label for="auth-pass">Password</label>
                     <input type="password" id="auth-pass" placeholder="Senha" autocomplete="current-password" required>
                 </div>
                 <div id="auth-error" class="dragon-error"></div>
 
-                <div class="dragon-actions">
-                    <button type="submit" id="auth-submit" class="mu-sprite-ok" title="Conectar (OK)"></button>
-                    <button type="button" id="btn-back-servers" class="mu-sprite-cancel" title="Voltar aos Servidores"></button>
+                <div class="login-actions">
+                    <button type="submit" id="auth-submit" class="mu-box-btn primary">OK</button>
+                    <button type="button" id="btn-back-servers" class="mu-box-btn">Cancel</button>
+                </div>
+                <div class="login-mode-row">
+                    <button type="button" id="btn-toggle-register" class="login-link-btn">Não tem conta? Criar conta</button>
                 </div>
             </form>
         </div>
@@ -146,12 +155,18 @@
             </div>
         </div>
 
-        <!-- Classic Bottom-Left Menu & Audio Controls on Login Screen -->
-        <div class="login-corner-btns">
-            <button id="btn-login-menu" class="mu-sprite-menu" title="Alternar Música de Login"></button>
-            <button id="btn-login-credits" class="mu-sprite-credit" title="Sobre o Servidor"></button>
+        <!-- Classic Bottom Bar: Menu (left), Notice (center), Credit + Version (right) -->
+        <div class="login-bottom-bar" id="login-bottom-bar">
+            <button id="btn-login-menu" class="mu-corner-btn" title="Alternar Música de Login">Menu</button>
+            <div class="login-notice-box">
+                <div id="server-status-pill" class="login-notice-main">Mu Mercedes Season 22 · Conectando...</div>
+                <div class="login-notice-copy">Mu Mercedes Web 3D · Inspirado no MU Online Clássico</div>
+            </div>
+            <div class="login-bottom-right">
+                <button id="btn-login-credits" class="mu-corner-btn" title="Sobre o Servidor">Credit</button>
+                <div class="login-version-tag">Ver S22</div>
+            </div>
         </div>
-        <div class="login-version-tag">MuMercedao · Season 22.1.1.0 Web 3D</div>
     </div>
 
     <!-- In-Game HUD -->
@@ -312,6 +327,6 @@
         </div>
     </div>
 
-    <script type="module" src="js/main.js?v=12"></script>
+    <script type="module" src="js/main.js?v=14"></script>
 </body>
 </html>
