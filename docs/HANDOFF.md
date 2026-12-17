@@ -1,5 +1,7 @@
 # Handoff — Ponto Exato de Continuidade (Mu Mercedes)
 
+> Atualização de 17/12/2026 — Produção em ad2202b (tag deploy/navio-ad2202b). A cópia before.tar.gz preserva o cliente parcial anterior, não uma versão estável. Para recuperar o navio validado, conferir e extrair ad2202b.tar em diretório separado e sincronizar apenas client/ sem exclusões. Na branch feat/world94, testar o herói no pedestal com CharacterWorld.js antes de ligar o cenário a CharSelectStage.js. Manter cinco slots. As notas do Antigravity abaixo são históricas.
+
 > 17/12/2026 — Base 1d553f0. Login validado localmente. Backup da VPS em /opt/mu-releases/navio-1d553f0/before.tar.gz com before.sha256. Próxima etapa local — World94 com cinco slots.
 
 > **Data do handoff:** 2026-12-17  

@@ -1,6 +1,12 @@
 # Changelog — Mu Mercedes
 
-> 17/12/2026 — [Unreleased] — Renovadas as URLs dos módulos de login após publicação parcial para evitar cache antigo.
+## [Unreleased]
+
+- Adicionado CharacterWorld.js para carregar World94 e sua câmera. Prévia isolada com 72 recursos disponíveis e FOV de 35 graus.
+
+## [deploy/navio-ad2202b] — 2026-12-17
+
+- Concluída a publicação da Etapa 1 com atualização do cache dos módulos de login.
 
 Todas as alterações notáveis do projeto são documentadas neste arquivo.
 

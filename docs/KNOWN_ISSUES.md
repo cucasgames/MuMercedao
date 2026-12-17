@@ -1,5 +1,7 @@
 # Bugs Conhecidos & Soluções — Mu Mercedes
 
+> Atualização de 17/12/2026 — World94 — na prévia isolada, o círculo luminoso aparece à esquerda do centro. Conferir a posição dos pés do herói antes da integração.
+
 > 17/12/2026 — A seleção de canal altera o nome no login. O servidor ainda mantém um mundo único com taxas globais.
 
 ## 1. Bugs Ativos (Ainda em Aberto)
