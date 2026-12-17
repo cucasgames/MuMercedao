@@ -454,6 +454,9 @@ class GameWorld:
             return None
 
         if action == "attack":
+            if self.is_safe_zone(int(c["x"]), int(c["y"])):
+                sess.target_monster_id = None
+                return {"type": "toast", "text": "Saia da zona segura para atacar."}
             mid = msg.get("monsterId")
             if type(mid) is int and mid in self.monsters and self.monsters[mid].state != "dead":
                 sess.target_monster_id = mid
@@ -477,8 +480,8 @@ class GameWorld:
             if sess.auto_hunt:
                 if self.is_safe_zone(int(c["x"]), int(c["y"])):
                     # Walk out to East Gate Spiders automatically!
-                    sess.anchor_x, sess.anchor_y = 164.0, 127.0
-                    sess.path = self.find_path(int(c["x"]), int(c["y"]), 164, 127)
+                    sess.anchor_x, sess.anchor_y = 173.0, 127.0
+                    sess.path = self.find_path(int(c["x"]), int(c["y"]), 173, 127)
                 else:
                     sess.anchor_x, sess.anchor_y = c["x"], c["y"]
             else:
@@ -840,7 +843,12 @@ class GameWorld:
             sess.dirty = False
 
         # Auto-Hunt (MU Helper)
-        if sess.auto_hunt:
+        if self.is_safe_zone(int(c["x"]), int(c["y"])):
+            # Preserve movement through the gate, including the Helper's exit path.
+            sess.target_monster_id = None
+            if sess.state in ("attack", "skill"):
+                sess.state = "idle"
+        elif sess.auto_hunt:
             self._tick_autohunt(sess, st, now)
 
         # Follow target monster if attacking
@@ -939,6 +947,9 @@ class GameWorld:
         now: float,
     ) -> None:
         c = sess.char
+        if self.is_safe_zone(int(c["x"]), int(c["y"])):
+            sess.target_monster_id = None
+            return
         use_skill = skill_def is not None and self._can_use_attack_skill(sess, skill_def)
         if use_skill:
             c["mp"] -= skill_def["mp"]
