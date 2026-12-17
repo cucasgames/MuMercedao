@@ -381,7 +381,8 @@ export class EntityManager {
             ent.backBone.add(holder);
             const shaft = section === 5 || section === 3 || section === 4;
             holder.rotation.set(0, 0.65, shaft ? Math.PI / 2 : -Math.PI / 2);
-            holder.position.set(shaft ? -8 : 28, -23, shaft ? 5 : -21);
+            const shieldOnBack = ent.grip && ent.data.equipment.shield && !ent.data.equipment.wing;
+            holder.position.set(shaft ? -8 : 28, shieldOnBack ? -32 : -23, shaft ? 5 : -21);
         } else {
             ent.rHandBone.add(holder);
             holder.position.set(0, 0, 0);
