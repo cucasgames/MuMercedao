@@ -1,5 +1,7 @@
 # 🗺️ Roadmap & Progresso — MuMercedao 3D
 
+> 18/12 · Effect importado integralmente. Levantar referências por mapa, conferir emissores e reproduzir no jogo com as configurações EIN.
+
 > Verificar os efeitos de Skill e Effect em combate. Associar somente recursos comprovados. Fire01 é meteoro e Ball01 é uma bola de futebol.
 
 > Vincular os corpos de evolução já importados às futuras mudanças de classe validadas no servidor. Validar skills e armas específicas por classe.

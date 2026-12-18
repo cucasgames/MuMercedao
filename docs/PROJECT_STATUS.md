@@ -1,5 +1,7 @@
 # Status do Projeto — Mu Mercedes
 
+> 18/12 · Effect S22 no VPS. Guia F1 com 333 BMD (324 com malhas), 373 configurações EIN e 860 texturas incluindo 14 dependências. Recursos sob demanda.
+
 > Skill S22 importada. 237 modelos, 12 animações sem malha, 440 texturas e atlas. F1 → Modelos de Skill carrega a prévia por demanda. K e HUD usam IconNumber para as 11 habilidades ativas.
 
 > Player importado recursivamente com 689 BMDs, 498 texturas e 60 aparências nas 16 classes. A criação só salva a classe base. A prévia é local.

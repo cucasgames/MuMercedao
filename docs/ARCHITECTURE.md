@@ -1,5 +1,7 @@
 # Arquitetura — Mu Mercedes
 
+> 18/12 · tools/build_assets.py compartilha _convert_visual_library entre Skill e Effect. Catálogo em assets/data/effect_library.json, configurações em assets/data/effect/*.json com webTexture em cada emissor, texturas em assets/textures/effect/ e modelos em assets/models/effect/.
+
 ## 1. Visão Geral
 
 **Mu Mercedes** é um jogo **3D Web Multiplayer** com arquitetura cliente-servidor autoritativa:
