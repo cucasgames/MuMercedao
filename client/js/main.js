@@ -1,8 +1,8 @@
-import { skillIcon } from './engine/SkillAssets.js?v=2';
-import { bindGuide, addLocalLines, reference } from './localGuide.js?v=3';
+import { skillIcon } from './engine/SkillAssets.js?v=3';
+import { bindGuide, addLocalLines, reference } from './localGuide.js?v=4';
 import * as THREE from '../vendor/three.module.js';
 import { LorenciaTerrain, TERRAIN_SIZE } from './engine/TerrainBuilder.js?v=16';
-import { EntityManager } from './engine/EntityManager.js?v=23';
+import { EntityManager } from './engine/EntityManager.js?v=24';
 import { AudioManager } from './engine/AudioManager.js?v=12';
 import { CharSelectStage } from './engine/CharSelectStage.js?v=20';
 

@@ -3,16 +3,16 @@ import { fetchBMD, buildSkeletonAndClips, bakeStaticBMD, buildAnimatedModel } fr
 
 const textureDir = 'assets/textures/skill';
 const modelDir = 'assets/models/skill/';
-let manifest, library;
+const manifests = {}, libraries = {};
 function json(url) {
     return fetch(url).then(r => {
         if (!r.ok) throw Error('HTTP ' + r.status + ' · ' + url);
         return r.json();
     });
 }
-function textures() {
-    return manifest ??= json('assets/textures/skill_manifest.json?v=1').catch(e => {
-        manifest = null;
+function textures(folder="skill") {
+    return manifests[folder] ??= json('assets/textures/'+folder+'_manifest.json?v=1').catch(e => {
+        manifests[folder] = null;
         throw e;
     });
 }
@@ -58,17 +58,34 @@ export function tripleShot(manager, ev) {
     }
 }
 
-export async function modelRows() {
-    const data = await (library ??= json('assets/data/skill_library.json?v=1').catch(e => {
-        library = null;
+export async function modelRows(folder='skill', category='models') {
+    if (category === 'textures') {
+        return Object.entries(await textures(folder)).map(([name,t])=>({
+            name, texture:t.file, description:t.alpha ? 'OZT · PNG' : 'OZJ · JPG'
+        }));
+    }
+    const data = await (libraries[folder] ??= json('assets/data/'+folder+'_library.json?v=1').catch(e => {
+        libraries[folder] = null;
         throw e;
     }));
+    if (category === 'presets') {
+        return Object.entries(data.presets).map(([name,p])=>({
+            name, preset:name, texture:p.webTexture,
+            description:[p.Name,p.Type === 0 ? 'Partículas' : 'Billboard',p.Duration+' s',
+                         p.Looping ? 'Em ciclo' : 'Uma vez',p.webTexture].join(' · ')
+        }));
+    }
     const label = (n,one,many) => n + ' ' + (n===1 ? one : many);
     return Object.entries(data.models).map(([file,model])=>({
-        name:file, file, meshes:model.meshes,
+        name:file, file, folder, meshes:model.meshes,
         description:[model.meshes ? label(model.meshes,'malha','malhas') : 'Animação sem malha',label(model.bones,'osso','ossos'),
                      label(model.actions,'ação','ações'),label(model.frames,'quadro','quadros')].join(' · ')
     }));
+}
+
+export function effectPreset(file) {
+    if (!/^[a-z0-9_ .-]+[.]ein$/i.test(file)) throw Error('Arquivo EIN inválido');
+    return json('assets/data/effect/'+encodeURIComponent(file.slice(0,-4))+'.json?v=1');
 }
 
 // One on-demand viewer for the whole panel. Textures remain in BMDLoader's shared cache.
@@ -89,14 +106,14 @@ export function closeModel() {
     current = null;
 }
 
-export async function previewModel(button, file) {
+export async function previewModel(button, file, folder='skill') {
     const same = current?.button === button;
     closeModel();
     if (same) return;
     const id = revision;
     button.textContent = 'Carregando…';
     try {
-        const [bmd,table] = await Promise.all([fetchBMD(modelDir+file),textures()]);
+        const [bmd,table] = await Promise.all([fetchBMD('assets/models/'+folder+'/'+file),textures(folder)]);
         if (id !== revision || !button.isConnected) {
             button.textContent = 'Ver modelo';
             return;
@@ -108,7 +125,7 @@ export async function previewModel(button, file) {
         }
         const scene = new THREE.Scene();
         const camera = new THREE.PerspectiveCamera(36,1.8,.01,100000);
-        const mesh = buildAnimatedModel(bmd,textureDir,table);
+        const mesh = buildAnimatedModel(bmd,'assets/textures/'+folder,table);
         const mixer = new THREE.AnimationMixer(mesh.group);
         current = {mesh,mixer,button};
         const clip = mesh.clips.values().next().value;

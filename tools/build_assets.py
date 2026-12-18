@@ -438,20 +438,28 @@ def convert_players_and_items() -> dict:
 
 
 def convert_skill_library(node=None):
-    """Export the Skill folder without treating the legacy skill.bmd table as geometry."""
+    return _convert_visual_library("Skill",node)
+
+
+def convert_effect_library(node=None):
+    return _convert_visual_library("Effect",node)
+
+
+def _convert_visual_library(folder,node):
+    layer = folder.lower()
     from audit_data import read_models, model
-    source = S22_CLIENT / "Skill"
-    models = OUT_CLIENT / "models" / "skill"
-    textures = OUT_CLIENT / "textures" / "skill"
+    source = S22_CLIENT / folder
+    models = OUT_CLIENT / "models" / layer
+    textures = OUT_CLIENT / "textures" / layer
     directory = OUT_CLIENT / "data"
     for dest in (models, textures, directory):
         dest.mkdir(exist_ok=True, parents=True)
     manifest, library, legacy = {}, {}, []
-    inputs = []
+    inputs, presets = [], {}
     for path in sorted(source.rglob("*")):
         suffix = path.suffix.lower()
         if suffix == ".bmd":
-            if path.name.lower() == "skill.bmd" and path.parent == source:
+            if folder == "Skill" and path.name.lower() == "skill.bmd" and path.parent == source:
                 data = path.read_bytes()
                 if len(data) % 38:
                     raise ValueError("Unexpected legacy skill table")
@@ -462,17 +470,20 @@ def convert_skill_library(node=None):
                         legacy.append({"slot":off//38, "name":name, "values":list(record[32:])})
             else:
                 inputs.append({"src":path, "path":path.relative_to(source).as_posix().lower()})
+        elif suffix == ".ein" and folder == "Effect":
+            presets[path.relative_to(source).as_posix().lower()] = json.loads(path.read_bytes())
         elif suffix in (".ozj",".ozt"):
-            stem = path.stem.lower()
+            stem = path.relative_to(source).with_suffix("").as_posix().lower()
             ext = ".jpg" if suffix == ".ozj" else ".tga"
             key = stem + ext
             if key in manifest:
-                raise ValueError(f"Conflicting Skill texture: {path}")
+                raise ValueError(f"Conflicting {folder} texture: {path}")
             out = stem + (".jpg" if suffix==".ozj" else ".png")
             convert = convert_ozj_to_jpg if suffix==".ozj" else convert_ozt_to_png
+            (textures/out).parent.mkdir(exist_ok=True,parents=True)
             convert(path,textures/out)
             manifest[key] = {"file":out, "alpha":suffix==".ozt"}
-    shared = [S22_CLIENT/n for n in ("Effect","Item/texture","Item","Monster","Object31","NPC","Object1","Object9")]
+    shared = [S22_CLIENT/n for n in ("Effect","Item/texture","Item","Monster","Object31","NPC","Object1","Object9","Skill","Item/Jewel/Texture")]
     def entries():
         for row in inputs:
             yield row,row["src"].read_bytes()
@@ -502,12 +513,36 @@ def convert_skill_library(node=None):
                          "frames":meta["quadros"], "textures":refs}
     if not inputs or len(inputs)!=len(library):
         raise ValueError([r for r in inputs if "nota" in r])
-    xml = ET.parse(S22_SERVER/"Skills/SkillList.xml")
-    icons = {el.get("Index"):int(el.get("IconNumber","-1")) for el in xml.iter("Skill")}
-    convert_ozj_to_jpg(S22_CLIENT/"Interface/newui_skill00.OZJ",textures/"icons.jpg")
-    (directory/"skill_library.json").write_text(json.dumps({"models":library,"legacy":legacy,"icons":icons},indent=2),encoding="utf8")
-    (OUT_CLIENT/"textures/skill_manifest.json").write_text(json.dumps(manifest,sort_keys=True),encoding="utf8")
-    print("Skill:",len(library),"models,",len(manifest),"texture keys,",len(legacy),"legacy names")
+    payload = {"models":library}
+    if folder == "Skill":
+        xml = ET.parse(S22_SERVER/"Skills/SkillList.xml")
+        icons = {el.get("Index"):int(el.get("IconNumber","-1")) for el in xml.iter("Skill")}
+        convert_ozj_to_jpg(S22_CLIENT/"Interface/newui_skill00.OZJ",textures/"icons.jpg")
+        payload.update(legacy=legacy,icons=icons)
+    else:
+        def resolve(effect):
+            ref = Path(effect["Texture"].replace(chr(92),"/"))
+            if ref.is_absolute() or ".." in ref.parts or ref.parts[0].lower() != "data":
+                raise ValueError(ref)
+            key = ref.with_suffix(".jpg" if ref.suffix.lower()==".ozj" else ".tga").name.lower()
+            if key not in manifest:
+                fallback = {}
+                if not convert_texture_for_bmd(key,[S22_CLIENT/ref.parent.relative_to(ref.parts[0])],textures,fallback):
+                    raise ValueError(ref)
+                manifest[key] = fallback[Path(key).stem]
+            effect["webTexture"] = manifest[key]["file"]
+            for child in effect.get("Children") or []:
+                resolve(child)
+        payload["presets"] = {}
+        for name,effect in presets.items():
+            resolve(effect)
+            dest = directory/"effect"/name
+            dest.parent.mkdir(exist_ok=True,parents=True)
+            dest.with_suffix(".json").write_text(json.dumps(effect,allow_nan=False),encoding="utf8")
+            payload["presets"][name] = {k:effect[k] for k in ("Name","Type","Duration","Looping","webTexture")}
+    (directory/f"{layer}_library.json").write_text(json.dumps(payload,indent=2),encoding="utf8")
+    (OUT_CLIENT/f"textures/{layer}_manifest.json").write_text(json.dumps(manifest,sort_keys=True),encoding="utf8")
+    print(folder,len(library),"models,",len(manifest),"texture keys,",len(presets),"presets")
     return library
 
 
@@ -1020,6 +1055,7 @@ def main() -> None:
     convert_world1()
     convert_players_and_items()
     convert_skill_library()
+    convert_effect_library()
     convert_monsters_and_npcs()
     copy_audio_and_icons()
     import_igcn_s22_database()

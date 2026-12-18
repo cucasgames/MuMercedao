@@ -1,0 +1,5775 @@
+{
+  "models": {
+    "backlight.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "chrome01.jpg"
+      ]
+    },
+    "htrackt2.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "spinmark02_1.jpg"
+      ]
+    },
+    "01spa_skill.bmd": {
+      "meshes": 0,
+      "bones": 9,
+      "actions": 1,
+      "frames": 9,
+      "textures": []
+    },
+    "02_buff_obj.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "swordeff2_blue.jpg"
+      ]
+    },
+    "03_buff_obj.bmd": {
+      "meshes": 1,
+      "bones": 5,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "line_of_big_r.jpg"
+      ]
+    },
+    "04_buff_obj.bmd": {
+      "meshes": 0,
+      "bones": 6,
+      "actions": 1,
+      "frames": 20,
+      "textures": []
+    },
+    "05_buff_obj.bmd": {
+      "meshes": 5,
+      "bones": 16,
+      "actions": 1,
+      "frames": 14,
+      "textures": [
+        "sharke_arrows_blue.jpg",
+        "sharke_arrows_yellow.jpg",
+        "sharke_arrows_red.jpg",
+        "sharke_arrows_puple.jpg",
+        "sharke_arrows_geen.jpg"
+      ]
+    },
+    "2cha_buff_skill.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "monolines02_sub.jpg"
+      ]
+    },
+    "2cha_buff_skill_bodyfire.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "fire_15fmono.jpg"
+      ]
+    },
+    "2cha_remu_01.bmd": {
+      "meshes": 2,
+      "bones": 7,
+      "actions": 1,
+      "frames": 15,
+      "textures": [
+        "maginc_text_mono.jpg",
+        "gra4.jpg"
+      ]
+    },
+    "3cha_kskill.bmd": {
+      "meshes": 1,
+      "bones": 3,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "conmocionlance.jpg"
+      ]
+    },
+    "ak_skill_sword.bmd": {
+      "meshes": 3,
+      "bones": 5,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "sword_ak.jpg",
+        "volcano_of_stone2_render.jpg",
+        "swordeff_mono2_temp.jpg"
+      ]
+    },
+    "ak_skill_sword_s01.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "alpha_ringx128_mono.jpg"
+      ]
+    },
+    "alchemist_skill_magic.bmd": {
+      "meshes": 2,
+      "bones": 4,
+      "actions": 1,
+      "frames": 15,
+      "textures": [
+        "alchemist_skill_01.jpg",
+        "alchemist_skill_02.jpg"
+      ]
+    },
+    "alchemist_wind.bmd": {
+      "meshes": 1,
+      "bones": 7,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "wind_sq_512.jpg"
+      ]
+    },
+    "alchemist_wind_shork02.bmd": {
+      "meshes": 0,
+      "bones": 7,
+      "actions": 1,
+      "frames": 101,
+      "textures": []
+    },
+    "arrowsre06.bmd": {
+      "meshes": 1,
+      "bones": 2,
+      "actions": 1,
+      "frames": 11,
+      "textures": [
+        "shiny05.jpg"
+      ]
+    },
+    "atshild.bmd": {
+      "meshes": 1,
+      "bones": 18,
+      "actions": 1,
+      "frames": 8,
+      "textures": [
+        "magicmono_r.jpg"
+      ]
+    },
+    "atshild2.bmd": {
+      "meshes": 1,
+      "bones": 2,
+      "actions": 1,
+      "frames": 8,
+      "textures": [
+        "magicmono_r.jpg"
+      ]
+    },
+    "attributes_cylinder01.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "force_pillar.jpg"
+      ]
+    },
+    "auto_area_final01.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "auto_areas01_r.jpg"
+      ]
+    },
+    "auto_area_final02.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "auto_areas02_r.jpg"
+      ]
+    },
+    "bat_van01.bmd": {
+      "meshes": 1,
+      "bones": 12,
+      "actions": 1,
+      "frames": 4,
+      "textures": [
+        "bet_grilsshot2.jpg"
+      ]
+    },
+    "bladetonedo.bmd": {
+      "meshes": 1,
+      "bones": 5,
+      "actions": 1,
+      "frames": 10,
+      "textures": [
+        "shockwave.jpg"
+      ]
+    },
+    "blood_stomsword_big2.bmd": {
+      "meshes": 2,
+      "bones": 10,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "blood_stomsword_blue.jpg",
+        "swordeff_mono.jpg"
+      ]
+    },
+    "blood_stomsword_plane02.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "arrows02.jpg"
+      ]
+    },
+    "blood_stomsword_small2.bmd": {
+      "meshes": 2,
+      "bones": 18,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "blood_stomsword_blue.jpg",
+        "swordeff_mono.jpg"
+      ]
+    },
+    "blow_cylinder.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "damage1mono.jpg"
+      ]
+    },
+    "bottomcollider.bmd": {
+      "meshes": 4,
+      "bones": 9,
+      "actions": 1,
+      "frames": 5,
+      "textures": [
+        "maskingstone2.jpg",
+        "macardk2.jpg",
+        "swordeff_mono3.jpg",
+        "swordeff_mono2.jpg"
+      ]
+    },
+    "buffcasting_tornadoshape.bmd": {
+      "meshes": 1,
+      "bones": 12,
+      "actions": 1,
+      "frames": 11,
+      "textures": [
+        "magic_ground1.jpg"
+      ]
+    },
+    "bullet_fire_eff_mono.bmd": {
+      "meshes": 1,
+      "bones": 10,
+      "actions": 1,
+      "frames": 5,
+      "textures": [
+        "swordeff_mono2.jpg"
+      ]
+    },
+    "bullet_normal.bmd": {
+      "meshes": 2,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "swordeff_mono2line.jpg",
+        "bullet_diffuse.jpg"
+      ]
+    },
+    "burn_attack.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "swordeff_mono3.jpg"
+      ]
+    },
+    "burn_attack_ball.bmd": {
+      "meshes": 4,
+      "bones": 9,
+      "actions": 1,
+      "frames": 7,
+      "textures": [
+        "maskingstone2.jpg",
+        "swordeff_mono3.jpg",
+        "macardk2.jpg",
+        "swordeff_mono2.jpg"
+      ]
+    },
+    "bursta01.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "dust01.tga"
+      ]
+    },
+    "bursta02.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "jointthunder01.jpg"
+      ]
+    },
+    "bursta03.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "dust01.tga"
+      ]
+    },
+    "bursta04.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "alpha01.tga"
+      ]
+    },
+    "bursta06.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "alpha_line3.jpg"
+      ]
+    },
+    "cantasarrow.bmd": {
+      "meshes": 2,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "swordeff.jpg",
+        "fantab.jpg"
+      ]
+    },
+    "cd_02effect.bmd": {
+      "meshes": 3,
+      "bones": 54,
+      "actions": 1,
+      "frames": 12,
+      "textures": [
+        "cd_effect04_a.jpg",
+        "cd_effect05_a.jpg",
+        "cd_effect03_a.jpg"
+      ]
+    },
+    "cd_effect02_pinlight.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "snow_chip01_mono.jpg"
+      ]
+    },
+    "cd_effect02_pinlight_2.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "snow_chip01_mono.jpg"
+      ]
+    },
+    "change_up_eff.bmd": {
+      "meshes": 3,
+      "bones": 19,
+      "actions": 1,
+      "frames": 11,
+      "textures": [
+        "clouds2.jpg",
+        "shockwave.jpg",
+        "flare01.jpg"
+      ]
+    },
+    "changup_nasa.bmd": {
+      "meshes": 1,
+      "bones": 14,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "magicmono.jpg"
+      ]
+    },
+    "cherryblossom/skura_iteam_event.bmd": {
+      "meshes": 0,
+      "bones": 3,
+      "actions": 1,
+      "frames": 21,
+      "textures": []
+    },
+    "choarms_06.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "choarms_06.jpg"
+      ]
+    },
+    "chusukgam.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "chucuckeffitem.jpg"
+      ]
+    },
+    "chusukseung1.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "chucuckeffitem.jpg"
+      ]
+    },
+    "chusukseung2.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "chucuckeffitem.jpg"
+      ]
+    },
+    "chysukmoon.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "chysukmoon.jpg"
+      ]
+    },
+    "circle_shields.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "circle_shields.jpg"
+      ]
+    },
+    "clinderlight.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "gra.jpg"
+      ]
+    },
+    "crasha01.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "alpha_line2.jpg"
+      ]
+    },
+    "crasha02.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "wind1.jpg"
+      ]
+    },
+    "cs_skill_part1.bmd": {
+      "meshes": 1,
+      "bones": 10,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "cs_skill_sdr.jpg"
+      ]
+    },
+    "cs_skill_part2.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "shockwave2.jpg"
+      ]
+    },
+    "cunfusion_stone.bmd": {
+      "meshes": 3,
+      "bones": 22,
+      "actions": 1,
+      "frames": 40,
+      "textures": [
+        "sharke_arrows.jpg",
+        "ice_type02.jpg",
+        "hs_cunfusestone01.jpg"
+      ]
+    },
+    "cunfusion_stone_summon.bmd": {
+      "meshes": 1,
+      "bones": 6,
+      "actions": 1,
+      "frames": 20,
+      "textures": [
+        "gra3_2.jpg"
+      ]
+    },
+    "cylinder_force.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "monolines.jpg"
+      ]
+    },
+    "damage_ring_2.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "damage_ring_2.jpg"
+      ]
+    },
+    "dark_gruond_effect.bmd": {
+      "meshes": 2,
+      "bones": 4,
+      "actions": 1,
+      "frames": 11,
+      "textures": [
+        "alpha_line3.jpg",
+        "super_magic.jpg"
+      ]
+    },
+    "dark_gruond_grow.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "super_magic.jpg"
+      ]
+    },
+    "darkangel_effect.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "hikorora.jpg"
+      ]
+    },
+    "darknessking_staff.bmd": {
+      "meshes": 1,
+      "bones": 2,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "darknessking_staff.jpg"
+      ]
+    },
+    "darkplasmaball.bmd": {
+      "meshes": 1,
+      "bones": 4,
+      "actions": 1,
+      "frames": 6,
+      "textures": [
+        "alpha_line2mono2.jpg"
+      ]
+    },
+    "down_left_punch.bmd": {
+      "meshes": 1,
+      "bones": 2,
+      "actions": 1,
+      "frames": 9,
+      "textures": [
+        "flare.jpg"
+      ]
+    },
+    "down_right_punch.bmd": {
+      "meshes": 1,
+      "bones": 2,
+      "actions": 1,
+      "frames": 8,
+      "textures": [
+        "flare.jpg"
+      ]
+    },
+    "dragon_kick_dummy.bmd": {
+      "meshes": 0,
+      "bones": 3,
+      "actions": 1,
+      "frames": 19,
+      "textures": []
+    },
+    "dual_chlinder.bmd": {
+      "meshes": 2,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "gra4.jpg",
+        "gra3.jpg"
+      ]
+    },
+    "effect_ball_wing.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "damage_ring_mono.jpg"
+      ]
+    },
+    "effect_pins01.bmd": {
+      "meshes": 1,
+      "bones": 18,
+      "actions": 1,
+      "frames": 6,
+      "textures": [
+        "!swordeff.jpg"
+      ]
+    },
+    "elshildring.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "macardkmono.jpg"
+      ]
+    },
+    "elshildring2.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "macardkmono.jpg"
+      ]
+    },
+    "empact01.bmd": {
+      "meshes": 1,
+      "bones": 2,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "empact01.jpg"
+      ]
+    },
+    "emptycartridge.bmd": {
+      "meshes": 1,
+      "bones": 3,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "bullet_body.jpg"
+      ]
+    },
+    "eventroofe.bmd": {
+      "meshes": 1,
+      "bones": 51,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "maskingstone.jpg"
+      ]
+    },
+    "eventshild.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "cloudlight2.jpg"
+      ]
+    },
+    "eventsungmul.bmd": {
+      "meshes": 2,
+      "bones": 3,
+      "actions": 1,
+      "frames": 11,
+      "textures": [
+        "lava.jpg",
+        "hollstone.tga"
+      ]
+    },
+    "fb_bud01.bmd": {
+      "meshes": 4,
+      "bones": 5,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "divinspirit_red.jpg",
+        "gsw_line.jpg",
+        "buds_tail02.jpg",
+        "shockwave2_1.jpg"
+      ]
+    },
+    "fb_bud02.bmd": {
+      "meshes": 3,
+      "bones": 3,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "divinspirit_blue.jpg",
+        "gsw_line.jpg",
+        "buds_tail02.jpg"
+      ]
+    },
+    "fb_bud03.bmd": {
+      "meshes": 3,
+      "bones": 3,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "divinspirit_red_blue.jpg",
+        "gsw_line.jpg",
+        "buds_tail02.jpg"
+      ]
+    },
+    "fb_ground.bmd": {
+      "meshes": 3,
+      "bones": 18,
+      "actions": 1,
+      "frames": 10,
+      "textures": [
+        "buds_tail02.jpg",
+        "volcano_stoneblack.jpg",
+        "gra3.jpg"
+      ]
+    },
+    "fire_arrow.bmd": {
+      "meshes": 2,
+      "bones": 6,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "fire_arrow.jpg",
+        "devil_arrow.jpg"
+      ]
+    },
+    "fire_shock.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "fire_shock.jpg"
+      ]
+    },
+    "fire_wall_knight.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "fire_15fmono.jpg"
+      ]
+    },
+    "flamestrike.bmd": {
+      "meshes": 2,
+      "bones": 10,
+      "actions": 1,
+      "frames": 14,
+      "textures": [
+        "firehik02.jpg",
+        "flamestani.jpg"
+      ]
+    },
+    "flt_cross_sc2.bmd": {
+      "meshes": 2,
+      "bones": 9,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "ring_effect_01.jpg",
+        "twlighthik01.jpg"
+      ]
+    },
+    "force_pillar_blue.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "force_pillar_blue.jpg"
+      ]
+    },
+    "g_spin03_pin.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "flare_puple.jpg"
+      ]
+    },
+    "g_spin04_cylinder.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "monolines02_sub.jpg"
+      ]
+    },
+    "g_spin05_sword_shot.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "swordeff_mono2.jpg"
+      ]
+    },
+    "ground_crack_line01.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "line_of_big.jpg"
+      ]
+    },
+    "ground_crack_line02.bmd": {
+      "meshes": 2,
+      "bones": 2,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "chrome01.jpg",
+        "line_of_big.jpg"
+      ]
+    },
+    "ground_crack_line03.bmd": {
+      "meshes": 2,
+      "bones": 2,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "line_of_big.jpg",
+        "chrome01.jpg"
+      ]
+    },
+    "grow_shork01.bmd": {
+      "meshes": 2,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "motion_mono.jpg",
+        "swordeff_mono2_temp.jpg"
+      ]
+    },
+    "grow_shork02.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "damage1mono.jpg"
+      ]
+    },
+    "grow_shork03.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "shiningpeakbody_2.jpg"
+      ]
+    },
+    "grow_shork04.bmd": {
+      "meshes": 1,
+      "bones": 7,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "wind_sq_512.jpg"
+      ]
+    },
+    "grow_shork04_s.bmd": {
+      "meshes": 0,
+      "bones": 7,
+      "actions": 1,
+      "frames": 1,
+      "textures": []
+    },
+    "gs_effect01.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "clouds3.jpg"
+      ]
+    },
+    "gunman_ice_stone01_chip.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "ice_stance.jpg"
+      ]
+    },
+    "gunman_ice_stone01_chip2.bmd": {
+      "meshes": 2,
+      "bones": 2,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "ice_stance.jpg",
+        "jointlaser01_icemono.jpg"
+      ]
+    },
+    "gunman_ice_stone02_big.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "ice_stance.jpg"
+      ]
+    },
+    "h_strike_wind01.bmd": {
+      "meshes": 4,
+      "bones": 5,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "magic_ground2.jpg",
+        "flare01_red.jpg",
+        "impack03.jpg",
+        "magic_ground3.jpg"
+      ]
+    },
+    "h_strike_wind02.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "damage1mono.jpg"
+      ]
+    },
+    "halfsphere.bmd": {
+      "meshes": 1,
+      "bones": 3,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "magic_ground1_3.jpg"
+      ]
+    },
+    "hammer05_effect.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "hammer05_01.jpg"
+      ]
+    },
+    "hammer05_effect1.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "hammer05_01.jpg"
+      ]
+    },
+    "hammer05_effect3.bmd": {
+      "meshes": 2,
+      "bones": 1,
+      "actions": 1,
+      "frames": 10,
+      "textures": [
+        "hammer05_031.jpg",
+        "hammer05_03.jpg"
+      ]
+    },
+    "hammer05_effect4.bmd": {
+      "meshes": 3,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "hammer18_01.jpg",
+        "hammer18_03.jpg",
+        "hammer18_02.jpg"
+      ]
+    },
+    "hand_ball_re.bmd": {
+      "meshes": 3,
+      "bones": 3,
+      "actions": 1,
+      "frames": 10,
+      "textures": [
+        "marks_m04.jpg",
+        "gmmzine2.jpg",
+        "macardkmono.jpg"
+      ]
+    },
+    "hand_buffs.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "fire_15frame2.jpg"
+      ]
+    },
+    "htrackt.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "spinmark02.jpg"
+      ]
+    },
+    "htrackt_pin.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "pin_lights02.jpg"
+      ]
+    },
+    "ice_of_nix.bmd": {
+      "meshes": 1,
+      "bones": 8,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "ice_type02.jpg"
+      ]
+    },
+    "ice_of_nix01.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "ice_type02.jpg"
+      ]
+    },
+    "ice_of_nix02.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "ice_type02.jpg"
+      ]
+    },
+    "ice_of_nix03.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "ice_type02.jpg"
+      ]
+    },
+    "ice_stone00.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "firehik_mono02.jpg"
+      ]
+    },
+    "ice_stone01.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "firehik_mono02.jpg"
+      ]
+    },
+    "ice_stone02.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "firehik_mono02.jpg"
+      ]
+    },
+    "ice_stone03.bmd": {
+      "meshes": 1,
+      "bones": 2,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "firehik_mono02.jpg"
+      ]
+    },
+    "ice_stoneb01.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "ice_type02.jpg"
+      ]
+    },
+    "ice_stoneb02.bmd": {
+      "meshes": 2,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "ice_type02.jpg",
+        "volcano_stone.jpg"
+      ]
+    },
+    "impact_e01.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "monolines02.jpg"
+      ]
+    },
+    "impact_e02.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "monolines02.jpg"
+      ]
+    },
+    "impact_e03.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "alpha_line2mono2.jpg"
+      ]
+    },
+    "impact_foce03.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "monolines02.jpg"
+      ]
+    },
+    "inferno_monoring.bmd": {
+      "meshes": 1,
+      "bones": 5,
+      "actions": 1,
+      "frames": 10,
+      "textures": [
+        "inferno_mono.jpg"
+      ]
+    },
+    "ironobj.bmd": {
+      "meshes": 2,
+      "bones": 2,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "whitemark_r.jpg",
+        "motion_blur.jpg"
+      ]
+    },
+    "jacq_skill03.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "windstorm_red.jpg"
+      ]
+    },
+    "jacq_skill03_mono.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "windstorm_mono.jpg"
+      ]
+    },
+    "jacq_skill03_smallmono.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "windstorm2_mono.jpg"
+      ]
+    },
+    "jacq_skill03_smallred.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "windstorm2_red.jpg"
+      ]
+    },
+    "jacq_skill03_twmono.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "twlight9_mono.jpg"
+      ]
+    },
+    "japan_gold01.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "japan_gold01.jpg"
+      ]
+    },
+    "judgement_spear_a01.bmd": {
+      "meshes": 6,
+      "bones": 19,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "shockwave2_1.jpg",
+        "swordeffor2.jpg",
+        "flamestani.jpg",
+        "m8lancea_01.jpg",
+        "m8lanceb_render.jpg",
+        "shockwave2.jpg"
+      ]
+    },
+    "judgement_spear_a02.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "shockwave2.jpg"
+      ]
+    },
+    "karanebos_sword_framestrike.bmd": {
+      "meshes": 2,
+      "bones": 10,
+      "actions": 1,
+      "frames": 13,
+      "textures": [
+        "firehik02.jpg",
+        "flamestani.jpg"
+      ]
+    },
+    "knight_plancrack2.bmd": {
+      "meshes": 2,
+      "bones": 5,
+      "actions": 1,
+      "frames": 11,
+      "textures": [
+        "grandmark2.jpg",
+        "alpha_line3.jpg"
+      ]
+    },
+    "knight_plancrack_a.bmd": {
+      "meshes": 2,
+      "bones": 5,
+      "actions": 1,
+      "frames": 5,
+      "textures": [
+        "grandmark2.jpg",
+        "lines2.jpg"
+      ]
+    },
+    "knight_plancrack_b.bmd": {
+      "meshes": 2,
+      "bones": 5,
+      "actions": 1,
+      "frames": 5,
+      "textures": [
+        "grandmark.jpg",
+        "lines2.jpg"
+      ]
+    },
+    "knight_plancrack_dragon.bmd": {
+      "meshes": 3,
+      "bones": 11,
+      "actions": 1,
+      "frames": 10,
+      "textures": [
+        "grandmark2.jpg",
+        "lines2.jpg",
+        "grandmark.jpg"
+      ]
+    },
+    "knight_plancrack_grand.bmd": {
+      "meshes": 3,
+      "bones": 11,
+      "actions": 1,
+      "frames": 5,
+      "textures": [
+        "grandmark2.jpg",
+        "lines2.jpg",
+        "grandmark.jpg"
+      ]
+    },
+    "knight_shild_sphere.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "sphere_night.jpg"
+      ]
+    },
+    "kundune_arrow.bmd": {
+      "meshes": 3,
+      "bones": 5,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "ad006.jpg",
+        "gra2_2.jpg",
+        "sharke_arrows02.jpg"
+      ]
+    },
+    "lava_mono_obj.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "lava_mono.jpg"
+      ]
+    },
+    "levia_001.bmd": {
+      "meshes": 2,
+      "bones": 3,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "watermarkhik01_screen_502.jpg",
+        "gra2_3.jpg"
+      ]
+    },
+    "lf_engin01.bmd": {
+      "meshes": 11,
+      "bones": 37,
+      "actions": 4,
+      "frames": 40,
+      "textures": [
+        "item3128_engine_s.jpg",
+        "hs_6silverheart_b.jpg",
+        "fire_15fmono.jpg",
+        "flarered.jpg",
+        "flareblue.jpg",
+        "rgb_mix.jpg",
+        "blur02_mono.jpg",
+        "gra3.jpg",
+        "hs_6silverheart_bpouple.jpg",
+        "swordeffor2.jpg",
+        "swordeff.jpg"
+      ]
+    },
+    "light_pin01.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "damage1mono.jpg"
+      ]
+    },
+    "light_pin02.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "monolines02.jpg"
+      ]
+    },
+    "light_pin_a.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "pin_lights02.jpg"
+      ]
+    },
+    "lightning_type01.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "pannilleff02_r.jpg"
+      ]
+    },
+    "lightofbird_attack.bmd": {
+      "meshes": 1,
+      "bones": 75,
+      "actions": 2,
+      "frames": 19,
+      "textures": [
+        "sdkdattackbird01_r.jpg"
+      ]
+    },
+    "lm_engin01.bmd": {
+      "meshes": 11,
+      "bones": 37,
+      "actions": 4,
+      "frames": 40,
+      "textures": [
+        "item1130_engine_s.jpg",
+        "hs_6silverheart_b.jpg",
+        "fire_15fmono.jpg",
+        "flarered.jpg",
+        "flareblue.jpg",
+        "rgb_mix.jpg",
+        "blur02_mono.jpg",
+        "gra3.jpg",
+        "hs_6silverheart_bpouple.jpg",
+        "swordeffor2.jpg",
+        "swordeff.jpg"
+      ]
+    },
+    "load_silverster_lance.bmd": {
+      "meshes": 2,
+      "bones": 3,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "rsylvesterg.jpg",
+        "rsylvester_lance.jpg"
+      ]
+    },
+    "lord_silverster_lance_panel.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "kwave_2.jpg"
+      ]
+    },
+    "m_zin_skill05.bmd": {
+      "meshes": 3,
+      "bones": 6,
+      "actions": 1,
+      "frames": 20,
+      "textures": [
+        "m_zine_05.jpg",
+        "m_zine_05_1.jpg",
+        "flare03.jpg"
+      ]
+    },
+    "m_zin_skill_05_s01.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "swordeff_mono.jpg"
+      ]
+    },
+    "macardk2.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "macardk2.jpg"
+      ]
+    },
+    "magic_ground1.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "magic_ground1.jpg"
+      ]
+    },
+    "magic_ground1_3.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "magic_ground1_3.jpg"
+      ]
+    },
+    "magic_ground4_red.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "magic_ground4_red.jpg"
+      ]
+    },
+    "magic_powerup.bmd": {
+      "meshes": 1,
+      "bones": 12,
+      "actions": 1,
+      "frames": 11,
+      "textures": [
+        "magic_ground1.jpg"
+      ]
+    },
+    "magic_type01.bmd": {
+      "meshes": 2,
+      "bones": 2,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "magic_type01.jpg",
+        "lightmarks.jpg"
+      ]
+    },
+    "magic_type02.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "bloodhow.jpg"
+      ]
+    },
+    "magic_type_rotae01.bmd": {
+      "meshes": 3,
+      "bones": 11,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "mzine_typer2.jpg",
+        "bloodhow.jpg",
+        "lightmarks.jpg"
+      ]
+    },
+    "magicgroundbn.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "mzine_01.jpg"
+      ]
+    },
+    "magicpin01.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "wind1.tga"
+      ]
+    },
+    "magicpin03_new.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "alpha_line03.tga"
+      ]
+    },
+    "magicpina01_new.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "wind1.tga"
+      ]
+    },
+    "magicpina02.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "alpha_line03.tga"
+      ]
+    },
+    "magie_blue_ground.bmd": {
+      "meshes": 2,
+      "bones": 7,
+      "actions": 1,
+      "frames": 8,
+      "textures": [
+        "grandmark.jpg",
+        "lines2.jpg"
+      ]
+    },
+    "mark_export02.bmd": {
+      "meshes": 1,
+      "bones": 5,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "marks_m03.jpg"
+      ]
+    },
+    "marks_cylinder.bmd": {
+      "meshes": 1,
+      "bones": 2,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "lines2.jpg"
+      ]
+    },
+    "mastery_clow_effect7.bmd": {
+      "meshes": 3,
+      "bones": 4,
+      "actions": 1,
+      "frames": 10,
+      "textures": [
+        "fire_15fmono.jpg",
+        "fire_15fmono_blue.jpg",
+        "black_gold_crom05.jpg"
+      ]
+    },
+    "mf_engin01.bmd": {
+      "meshes": 11,
+      "bones": 37,
+      "actions": 4,
+      "frames": 40,
+      "textures": [
+        "item3128_engine_s.jpg",
+        "hs_6silverheart_b.jpg",
+        "fire_15fmono.jpg",
+        "flarered.jpg",
+        "flareblue.jpg",
+        "rgb_mix.jpg",
+        "blur02_mono.jpg",
+        "gra3.jpg",
+        "hs_6silverheart_bpouple.jpg",
+        "swordeffor2.jpg",
+        "swordeff.jpg"
+      ]
+    },
+    "min_elf_skill_ring01.bmd": {
+      "meshes": 1,
+      "bones": 4,
+      "actions": 1,
+      "frames": 10,
+      "textures": [
+        "circle_shields.jpg"
+      ]
+    },
+    "min_elf_skill_ring02.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "shockwave.jpg"
+      ]
+    },
+    "min_elf_skill_ring03.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "wave.jpg"
+      ]
+    },
+    "min_elf_skill_ring04.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "monolines02.jpg"
+      ]
+    },
+    "min_elf_skill_ring05.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "shockwave2.jpg"
+      ]
+    },
+    "min_elf_skill_ring06.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "sand01.jpg"
+      ]
+    },
+    "min_elf_skill_ring07.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "flamestan_mono.jpg"
+      ]
+    },
+    "min_elf_skill_ring08.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "monolines02.jpg"
+      ]
+    },
+    "mixelf_skillob01.bmd": {
+      "meshes": 4,
+      "bones": 5,
+      "actions": 1,
+      "frames": 4,
+      "textures": [
+        "gra5.jpg",
+        "force_pillar2.jpg",
+        "magic_art07.jpg",
+        "swordeff_mono3.jpg"
+      ]
+    },
+    "mixelf_skillob02.bmd": {
+      "meshes": 2,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "monolines02.jpg",
+        "swordeff_mono3.jpg"
+      ]
+    },
+    "mixelf_skillp01.bmd": {
+      "meshes": 2,
+      "bones": 3,
+      "actions": 1,
+      "frames": 10,
+      "textures": [
+        "cursorpin02.jpg",
+        "ark.jpg"
+      ]
+    },
+    "mixelf_stand01.bmd": {
+      "meshes": 2,
+      "bones": 8,
+      "actions": 1,
+      "frames": 10,
+      "textures": [
+        "poer_ring_4side2.jpg",
+        "magic_art03.jpg"
+      ]
+    },
+    "mm_engin01.bmd": {
+      "meshes": 11,
+      "bones": 37,
+      "actions": 4,
+      "frames": 40,
+      "textures": [
+        "item1131_engine_s.jpg",
+        "hs_6silverheart_b.jpg",
+        "fire_15fmono.jpg",
+        "flarered.jpg",
+        "flareblue.jpg",
+        "rgb_mix.jpg",
+        "blur02_mono.jpg",
+        "gra3.jpg",
+        "hs_6silverheart_bpouple.jpg",
+        "swordeffor2.jpg",
+        "swordeff.jpg"
+      ]
+    },
+    "mobiusstrip.bmd": {
+      "meshes": 1,
+      "bones": 10,
+      "actions": 1,
+      "frames": 6,
+      "textures": [
+        "sharke_arrows01.jpg"
+      ]
+    },
+    "movetargetposeffect.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 18,
+      "textures": [
+        "gra.jpg"
+      ]
+    },
+    "multishot01.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 10,
+      "textures": [
+        "shockwave.jpg"
+      ]
+    },
+    "multishot01_k.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 10,
+      "textures": [
+        "shockwave.jpg"
+      ]
+    },
+    "multishot02.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 5,
+      "textures": [
+        "shockwave.jpg"
+      ]
+    },
+    "multishot02_k.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 5,
+      "textures": [
+        "shockwave.jpg"
+      ]
+    },
+    "multishot03.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 10,
+      "textures": [
+        "damage01mono.jpg"
+      ]
+    },
+    "multishot03_k.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 10,
+      "textures": [
+        "damage01mono.jpg"
+      ]
+    },
+    "mzin_alca.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "macardk3.jpg"
+      ]
+    },
+    "mzin_alca1.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "m_zine_05_1.jpg"
+      ]
+    },
+    "mzin_alca2_shockwave.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "magic_ground1_3.jpg"
+      ]
+    },
+    "mzin_alca3_fl.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "flare_mono.jpg"
+      ]
+    },
+    "mzine_typer4.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "mzine_typer4.jpg"
+      ]
+    },
+    "newdoor break_01.bmd": {
+      "meshes": 1,
+      "bones": 24,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "door_01.jpg"
+      ]
+    },
+    "newyearsun.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "flame_chrome.jpg"
+      ]
+    },
+    "nightwater01.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "swordeff_mono.jpg"
+      ]
+    },
+    "nixdie.bmd": {
+      "meshes": 1,
+      "bones": 23,
+      "actions": 1,
+      "frames": 5,
+      "textures": [
+        "nixdie_render.jpg"
+      ]
+    },
+    "npc_doppel_skill.bmd": {
+      "meshes": 6,
+      "bones": 85,
+      "actions": 1,
+      "frames": 8,
+      "textures": [
+        "npc_dopleganger_cloth.jpg",
+        "npc_dopleganger_head.jpg",
+        "npc_dopleganger_body.jpg",
+        "ice_type02.jpg",
+        "npc_dopleganger_wing.tga",
+        "sharke_arrows.jpg"
+      ]
+    },
+    "npcgagoil_crack01.bmd": {
+      "meshes": 2,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "goblintail021.jpg",
+        "goblincrack.jpg"
+      ]
+    },
+    "npcgagoil_crack02.bmd": {
+      "meshes": 2,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "goblinbody3111.jpg",
+        "goblincrack.jpg"
+      ]
+    },
+    "npcgagoil_crack03.bmd": {
+      "meshes": 2,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "goblinbody3111.jpg",
+        "goblincrack.jpg"
+      ]
+    },
+    "npcgagoil_ruin.bmd": {
+      "meshes": 3,
+      "bones": 5,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "goblintail021.jpg",
+        "goblincrack.jpg",
+        "goblinbody3111.jpg"
+      ]
+    },
+    "obsidian.bmd": {
+      "meshes": 2,
+      "bones": 2,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "line_fire.jpg",
+        "flare_mono.jpg"
+      ]
+    },
+    "obsidiana.bmd": {
+      "meshes": 2,
+      "bones": 3,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "jointthunder01.jpg",
+        "alpha_motion.tga"
+      ]
+    },
+    "pgunbossspin.bmd": {
+      "meshes": 1,
+      "bones": 2,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "sword_blur.jpg"
+      ]
+    },
+    "phoenix_shot_effect.bmd": {
+      "meshes": 0,
+      "bones": 8,
+      "actions": 1,
+      "frames": 19,
+      "textures": []
+    },
+    "piece01_01.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "door_01.jpg"
+      ]
+    },
+    "piece01_02.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "door_01.jpg"
+      ]
+    },
+    "piece01_03.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "door_01.jpg"
+      ]
+    },
+    "piece01_04.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "door_01.jpg"
+      ]
+    },
+    "piece01_05.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "door_01.jpg"
+      ]
+    },
+    "piece01_06.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "door_01.jpg"
+      ]
+    },
+    "piece01_07.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "door_01.jpg"
+      ]
+    },
+    "piece01_08.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "door_01.jpg"
+      ]
+    },
+    "pin_lights02_cunfusion.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "pin_lights02.jpg"
+      ]
+    },
+    "plan_01.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "magic_ground1.jpg"
+      ]
+    },
+    "plane001.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "magic_ground1_3.jpg"
+      ]
+    },
+    "plate_01.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "bostar3_r.jpg"
+      ]
+    },
+    "plate_01_cross.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "shockwave2.jpg"
+      ]
+    },
+    "plate_01v.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "bostar3_r.jpg"
+      ]
+    },
+    "plate_effectobj.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "shockwave.jpg"
+      ]
+    },
+    "plate_skill01.bmd": {
+      "meshes": 1,
+      "bones": 2,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "enemy_ring02.jpg"
+      ]
+    },
+    "plate_skill02.bmd": {
+      "meshes": 1,
+      "bones": 2,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "enemy_ring02.jpg"
+      ]
+    },
+    "questionmark_1.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "qsm.jpg"
+      ]
+    },
+    "questionmark_2.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "gradationback.jpg"
+      ]
+    },
+    "rail_gun.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "line_left_redorange.jpg"
+      ]
+    },
+    "remu_3rd_01.bmd": {
+      "meshes": 2,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "macardk2.jpg",
+        "magic_ground12.jpg"
+      ]
+    },
+    "remu_3rd_02.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "volcano_stone_bg.jpg"
+      ]
+    },
+    "remu_3rd_03.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "line_fire.jpg"
+      ]
+    },
+    "remu_3rd_04.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "alpha_line2_mono.jpg"
+      ]
+    },
+    "ringofpower.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "wave.jpg"
+      ]
+    },
+    "ringtyperout.bmd": {
+      "meshes": 1,
+      "bones": 4,
+      "actions": 1,
+      "frames": 10,
+      "textures": [
+        "monolines.jpg"
+      ]
+    },
+    "rune_skill5_01_sphere.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "auto_areas02_mono.jpg"
+      ]
+    },
+    "rune_skill5_02_plane.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "m_zine_05_1.jpg"
+      ]
+    },
+    "rune_skill5_03_shild_t1.bmd": {
+      "meshes": 2,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "mhoujin_r.jpg",
+        "flare_mono.jpg"
+      ]
+    },
+    "rune_skillb01.bmd": {
+      "meshes": 1,
+      "bones": 13,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "magic_art04_sub5.jpg"
+      ]
+    },
+    "rune_skillball.bmd": {
+      "meshes": 1,
+      "bones": 9,
+      "actions": 1,
+      "frames": 10,
+      "textures": [
+        "magic_art04_sub5.jpg"
+      ]
+    },
+    "runicspherecasterexternalstring.bmd": {
+      "meshes": 1,
+      "bones": 13,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "magic_art04_sub2.jpg"
+      ]
+    },
+    "runicsphereinnersphere.bmd": {
+      "meshes": 1,
+      "bones": 9,
+      "actions": 1,
+      "frames": 10,
+      "textures": [
+        "magic_art04_sub2.jpg"
+      ]
+    },
+    "runicsphereoutsidesphere.bmd": {
+      "meshes": 1,
+      "bones": 2,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "chawing_renderbright.jpg"
+      ]
+    },
+    "sapiatttres.bmd": {
+      "meshes": 1,
+      "bones": 9,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "swordeff.jpg"
+      ]
+    },
+    "sapiatttres2.bmd": {
+      "meshes": 1,
+      "bones": 2,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "swordeff.jpg"
+      ]
+    },
+    "scorpion.bmd": {
+      "meshes": 1,
+      "bones": 21,
+      "actions": 1,
+      "frames": 6,
+      "textures": [
+        "scorpiona.tga"
+      ]
+    },
+    "serufan_magic.bmd": {
+      "meshes": 1,
+      "bones": 4,
+      "actions": 1,
+      "frames": 11,
+      "textures": [
+        "mzine_typer3.jpg"
+      ]
+    },
+    "shield_up.bmd": {
+      "meshes": 1,
+      "bones": 2,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "cloudlight_red.jpg"
+      ]
+    },
+    "shiningpeakbody.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "shiningpeakbody.jpg"
+      ]
+    },
+    "shiningpeakpin.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "motion_mono.jpg"
+      ]
+    },
+    "shiningpeakspinmagic.bmd": {
+      "meshes": 2,
+      "bones": 3,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "firehik_mono02.jpg",
+        "marks_m03.jpg"
+      ]
+    },
+    "shockwave01.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "damage1mono.jpg"
+      ]
+    },
+    "shockwave02.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "damage1mono.jpg"
+      ]
+    },
+    "shockwave04.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "shockwave2.jpg"
+      ]
+    },
+    "shockwave_ground01.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "kwave.jpg"
+      ]
+    },
+    "shockwave_spin01.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "damage1.jpg"
+      ]
+    },
+    "shorkwave_gun01.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "alpha_line2mono2.jpg"
+      ]
+    },
+    "skill_remu_a01.bmd": {
+      "meshes": 1,
+      "bones": 11,
+      "actions": 1,
+      "frames": 15,
+      "textures": [
+        "remu_mzine01.tga"
+      ]
+    },
+    "skill_remu_a02.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "empact01.jpg"
+      ]
+    },
+    "skill_remu_a03.bmd": {
+      "meshes": 2,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "pin_niddle.jpg",
+        "mzine_typer3.jpg"
+      ]
+    },
+    "skill_remu_a04.bmd": {
+      "meshes": 1,
+      "bones": 3,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "line_of_big_r.jpg"
+      ]
+    },
+    "skura_iteam_event.bmd": {
+      "meshes": 0,
+      "bones": 3,
+      "actions": 1,
+      "frames": 21,
+      "textures": []
+    },
+    "slime_chip.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "youmuk01aeff.jpg"
+      ]
+    },
+    "so_bmall.bmd": {
+      "meshes": 7,
+      "bones": 8,
+      "actions": 1,
+      "frames": 60,
+      "textures": [
+        "somasi10.jpg",
+        "somasi06b_r.jpg",
+        "somasi03b_r.jpg",
+        "somasi09b_r.jpg",
+        "somasi08_r.jpg",
+        "somasi05_r.jpg",
+        "somasi02_r.jpg"
+      ]
+    },
+    "so_masiall.bmd": {
+      "meshes": 7,
+      "bones": 5,
+      "actions": 1,
+      "frames": 20,
+      "textures": [
+        "somasi06_r.jpg",
+        "somasi05_r.jpg",
+        "somasi04_r.jpg",
+        "somasi03_r.jpg",
+        "somasi01_r.jpg",
+        "somasi02_r.jpg",
+        "somasi07_r.jpg"
+      ]
+    },
+    "so_rmall.bmd": {
+      "meshes": 7,
+      "bones": 8,
+      "actions": 1,
+      "frames": 60,
+      "textures": [
+        "somasi10r.jpg",
+        "somasi06_r.jpg",
+        "somasi03_r.jpg",
+        "somasi09_r.jpg",
+        "somasi08r_r.jpg",
+        "somasi05r_r.jpg",
+        "somasi02r_r.jpg"
+      ]
+    },
+    "sojghmj01.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "so_jghwall04.jpg"
+      ]
+    },
+    "sojghmj02.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "so_jghwall04.jpg"
+      ]
+    },
+    "sojghmj03.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "so_jghwall04.jpg"
+      ]
+    },
+    "sojghmoon02.bmd": {
+      "meshes": 2,
+      "bones": 4,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "so_jghwall03.jpg",
+        "so_jghwall04.jpg"
+      ]
+    },
+    "songbo.bmd": {
+      "meshes": 2,
+      "bones": 2,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "bostar2_r.jpg",
+        "bostar3_r.jpg"
+      ]
+    },
+    "sphere01.bmd": {
+      "meshes": 1,
+      "bones": 2,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "magic_ground1_3.jpg"
+      ]
+    },
+    "sphere02.bmd": {
+      "meshes": 1,
+      "bones": 2,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "mzine_typer3.jpg"
+      ]
+    },
+    "spin_cross.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "line_fire.jpg"
+      ]
+    },
+    "spirit_hook.bmd": {
+      "meshes": 6,
+      "bones": 10,
+      "actions": 1,
+      "frames": 12,
+      "textures": [
+        "spirithook.jpg",
+        "monolines02.jpg",
+        "marks_m02.jpg",
+        "spirithook_sub.jpg",
+        "monolines02_sub.jpg",
+        "marks_m02_sub.jpg"
+      ]
+    },
+    "st_effect_fn.bmd": {
+      "meshes": 5,
+      "bones": 15,
+      "actions": 1,
+      "frames": 10,
+      "textures": [
+        "maginc_text_mono.jpg",
+        "m_zine_04_1.jpg",
+        "m_zine_04_2.jpg",
+        "mzine_typer2.jpg",
+        "swordeff2_blue.jpg"
+      ]
+    },
+    "stardr01.bmd": {
+      "meshes": 1,
+      "bones": 2,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "star01_r.jpg"
+      ]
+    },
+    "stardr02.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 20,
+      "textures": [
+        "startest02_r.jpg"
+      ]
+    },
+    "suhwanzin1.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "testmsop.jpg"
+      ]
+    },
+    "suhwanzin11.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "testmsop.jpg"
+      ]
+    },
+    "suhwanzin111.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "testmsop.jpg"
+      ]
+    },
+    "suhwanzin2.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "monolines.jpg"
+      ]
+    },
+    "suhwanzin22.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "monolines.jpg"
+      ]
+    },
+    "suhwanzin222.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "monolines.jpg"
+      ]
+    },
+    "suhwanzin4.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "monolines.jpg"
+      ]
+    },
+    "superpower.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "swordeff_mono.jpg"
+      ]
+    },
+    "swordeff_blue.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "swordeff_blue.jpg"
+      ]
+    },
+    "swordeff_mono2line_cs.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "swordeff_mono2line.jpg"
+      ]
+    },
+    "swordeff_red.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "swordeff_red.jpg"
+      ]
+    },
+    "swordeffor2_cs.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "swordeffor2.jpg"
+      ]
+    },
+    "swordswingeffl.bmd": {
+      "meshes": 1,
+      "bones": 6,
+      "actions": 1,
+      "frames": 8,
+      "textures": [
+        "gsw_skill_darkred.jpg"
+      ]
+    },
+    "swordswingeffr.bmd": {
+      "meshes": 1,
+      "bones": 6,
+      "actions": 1,
+      "frames": 8,
+      "textures": [
+        "gsw_skill_red.jpg"
+      ]
+    },
+    "twlight_ven.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "twlight_ven.jpg"
+      ]
+    },
+    "van_object02_skill.bmd": {
+      "meshes": 3,
+      "bones": 5,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "marks_m03.jpg",
+        "empact01.jpg",
+        "macardkmono.jpg"
+      ]
+    },
+    "van_object03_skill.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "elite_monster_ground02.jpg"
+      ]
+    },
+    "van_object04_skill.bmd": {
+      "meshes": 2,
+      "bones": 7,
+      "actions": 1,
+      "frames": 26,
+      "textures": [
+        "ark.jpg",
+        "empact01.jpg"
+      ]
+    },
+    "van_swordline01.bmd": {
+      "meshes": 0,
+      "bones": 4,
+      "actions": 1,
+      "frames": 7,
+      "textures": []
+    },
+    "volcano_ak.bmd": {
+      "meshes": 3,
+      "bones": 14,
+      "actions": 1,
+      "frames": 21,
+      "textures": [
+        "volcano_stoneblack.jpg",
+        "volcano_stoneblack.tga",
+        "ice0024_m2.jpg"
+      ]
+    },
+    "volcano_of_monk.bmd": {
+      "meshes": 2,
+      "bones": 12,
+      "actions": 1,
+      "frames": 9,
+      "textures": [
+        "volcano_of_stone.tga",
+        "volcano_stone.jpg"
+      ]
+    },
+    "volcano_pillar.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "swordeff_mono2_temp.jpg"
+      ]
+    },
+    "volcano_stone.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "volcano_stone.jpg"
+      ]
+    },
+    "volcano_stone_arrow.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "sharke_arrows_mazenta.jpg"
+      ]
+    },
+    "volcano_stoneblack2.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "volcano_stoneblack.jpg"
+      ]
+    },
+    "water_billobard.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "water_board.jpg"
+      ]
+    },
+    "waterchilder_a01.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "watermark_mono2.jpg"
+      ]
+    },
+    "waterchilder_a02.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "spinmark01.jpg"
+      ]
+    },
+    "waterchilder_a03.bmd": {
+      "meshes": 1,
+      "bones": 19,
+      "actions": 1,
+      "frames": 16,
+      "textures": [
+        "watermark_mono2.jpg"
+      ]
+    },
+    "waterchilder_a04.bmd": {
+      "meshes": 1,
+      "bones": 4,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "water_maigc.jpg"
+      ]
+    },
+    "waterchilder_a04base.bmd": {
+      "meshes": 2,
+      "bones": 7,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "water_maigc.jpg",
+        "flareblue.jpg"
+      ]
+    },
+    "waterchilder_dark01.bmd": {
+      "meshes": 3,
+      "bones": 12,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "water_maigc.jpg",
+        "lightmarks.jpg",
+        "flare01.jpg"
+      ]
+    },
+    "wave_a01.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "wave.jpg"
+      ]
+    },
+    "whirlwind_2.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "whirlwind_01.jpg"
+      ]
+    },
+    "whirlwind_2_blue.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "whirlwind_01_blue.jpg"
+      ]
+    },
+    "whirlwind_3.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "whirlwind_03.jpg"
+      ]
+    },
+    "whirlwind_center.bmd": {
+      "meshes": 2,
+      "bones": 3,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "whirlwind_02.jpg",
+        "whirlwind_02_blue.jpg"
+      ]
+    },
+    "whirlwind_center2.bmd": {
+      "meshes": 1,
+      "bones": 3,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "whirlwind_02.jpg"
+      ]
+    },
+    "whirlwind_se.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "whirlwind_se.jpg"
+      ]
+    },
+    "wind_foce.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "ground_wind.jpg"
+      ]
+    },
+    "wind_foce_mirror.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "ground_wind.jpg"
+      ]
+    },
+    "wind_spin02.bmd": {
+      "meshes": 1,
+      "bones": 7,
+      "actions": 1,
+      "frames": 21,
+      "textures": [
+        "flare.jpg"
+      ]
+    },
+    "wind_spin03.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "swordeffor2.jpg"
+      ]
+    },
+    "wolf_head_effect.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "blur02.jpg"
+      ]
+    },
+    "wolf_head_effect2.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "piercing.jpg"
+      ]
+    },
+    "wratha01.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "alpha_line.jpg"
+      ]
+    },
+    "wratha02.bmd": {
+      "meshes": 1,
+      "bones": 2,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "dust01.tga"
+      ]
+    }
+  },
+  "presets": {
+    "crack01-red01.ein": {
+      "Name": "crack01-red01",
+      "Type": 1,
+      "Duration": 8.0,
+      "Looping": true,
+      "webTexture": "ground_crack_light01.jpg"
+    },
+    "crack02-red01.ein": {
+      "Name": "crack02-red01",
+      "Type": 1,
+      "Duration": 8.0,
+      "Looping": true,
+      "webTexture": "hs_crack_light01.jpg"
+    },
+    "dandelionup.ein": {
+      "Name": "Billboard",
+      "Type": 1,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "dandelionup_3.jpg"
+    },
+    "explosion01-blue01.ein": {
+      "Name": "explosion01-blue01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "damage01mono.jpg"
+    },
+    "explosion01-white01.ein": {
+      "Name": "explosion01-white01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "damage01mono.jpg"
+    },
+    "explosion02-blue01.ein": {
+      "Name": "explosion02-blue01",
+      "Type": 1,
+      "Duration": 1.0,
+      "Looping": true,
+      "webTexture": "damage01mono.jpg"
+    },
+    "fire01-blue01.ein": {
+      "Name": "fire01-blue01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "firehik_mono03.jpg"
+    },
+    "fire01-green01.ein": {
+      "Name": "fire01-green01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "firehik_mono03.jpg"
+    },
+    "fire01-magenta01.ein": {
+      "Name": "fire01-magenta01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "firehik_mono03.jpg"
+    },
+    "fire01-red01.ein": {
+      "Name": "fire01-red01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "firehik03.jpg"
+    },
+    "fire01-red02.ein": {
+      "Name": "fire01-red02",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "firehik_mono03.jpg"
+    },
+    "fire01-red03.ein": {
+      "Name": "fire01-red03",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "firehik03.jpg"
+    },
+    "fire01-red04.ein": {
+      "Name": "fire01-red04",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "firehik_mono03.jpg"
+    },
+    "fire01-white01.ein": {
+      "Name": "fire01-white01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "firehik_mono03.jpg"
+    },
+    "fire01-yellow01.ein": {
+      "Name": "fire01-yellow01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "firehik_mono03.jpg"
+    },
+    "fire02-red01.ein": {
+      "Name": "fire02-red01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "firehik03.jpg"
+    },
+    "fire02-red02.ein": {
+      "Name": "fire02-red02",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "firehik03.jpg"
+    },
+    "fire02-red03.ein": {
+      "Name": "fire02-red03",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "firehik03.jpg"
+    },
+    "fire03-red01.ein": {
+      "Name": "fire03-red01",
+      "Type": 0,
+      "Duration": 10.0,
+      "Looping": true,
+      "webTexture": "firered.jpg"
+    },
+    "fire04-red01.ein": {
+      "Name": "fire04-red01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "fi01.jpg"
+    },
+    "fire05-cyan01.ein": {
+      "Name": "fire05-cyan01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "fantab.jpg"
+    },
+    "fire06-blue01.ein": {
+      "Name": "fire06-blue01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "firehik_mono01.jpg"
+    },
+    "fire06-green01.ein": {
+      "Name": "fire06-green01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "firehik_mono01.jpg"
+    },
+    "fire06-magenta01.ein": {
+      "Name": "fire06-magenta01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "firehik_mono01.jpg"
+    },
+    "fire06-red01.ein": {
+      "Name": "fire06-red01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "firehik_mono01.jpg"
+    },
+    "fire07-red01.ein": {
+      "Name": "fire07-red01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "firehik_mono01.jpg"
+    },
+    "fire08-blue01.ein": {
+      "Name": "fire08-blue01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "firehik_mono03.jpg"
+    },
+    "fire08-red01.ein": {
+      "Name": "fire08-red01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "fantaf.jpg"
+    },
+    "fire09-red01.ein": {
+      "Name": "fire09-red01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "firehik03.jpg"
+    },
+    "fire10-cyan01.ein": {
+      "Name": "fire10-cyan01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "firehik_mono03.jpg"
+    },
+    "fire10-red01.ein": {
+      "Name": "fire10-red01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "firehik_mono03.jpg"
+    },
+    "fire11-magenta01.ein": {
+      "Name": "fire11-magenta01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "firehik_mono03.jpg"
+    },
+    "fire11-red01.ein": {
+      "Name": "fire11-red01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "firehik_mono03.jpg"
+    },
+    "fire12-red01.ein": {
+      "Name": "fire12-red01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "firehik01.jpg"
+    },
+    "fire13-magenta01.ein": {
+      "Name": "fire13-magenta01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "firehik_mono03.jpg"
+    },
+    "fog01-black01.ein": {
+      "Name": "fog01-black01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "smoke05.png"
+    },
+    "fog01-blue10.ein": {
+      "Name": "fog01-blue10",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "clouds2.jpg"
+    },
+    "fog01-blue11.ein": {
+      "Name": "fog01-blue11",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "cra_04.jpg"
+    },
+    "fog02-blue01.ein": {
+      "Name": "fog02-blue01",
+      "Type": 0,
+      "Duration": 1.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "fog02-green01.ein": {
+      "Name": "fog02-green01",
+      "Type": 0,
+      "Duration": 1.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "fog02-magenta01.ein": {
+      "Name": "fog02-magenta01",
+      "Type": 0,
+      "Duration": 1.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "fog02-red01.ein": {
+      "Name": "fog02-red01",
+      "Type": 0,
+      "Duration": 1.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "fog02-white01.ein": {
+      "Name": "fog02-white01",
+      "Type": 0,
+      "Duration": 1.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "fog02-yellow01.ein": {
+      "Name": "fog02-yellow01",
+      "Type": 0,
+      "Duration": 1.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "fog03-blue01.ein": {
+      "Name": "fog03-blue01",
+      "Type": 0,
+      "Duration": 7.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "fog04-white01.ein": {
+      "Name": "fog04-white01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "fog05-white01.ein": {
+      "Name": "fog05-white01",
+      "Type": 0,
+      "Duration": 10.0,
+      "Looping": true,
+      "webTexture": "clouds.jpg"
+    },
+    "fog06-black01.ein": {
+      "Name": "fog06-black01",
+      "Type": 0,
+      "Duration": 9.0,
+      "Looping": true,
+      "webTexture": "ground_smoke.png"
+    },
+    "fog07-white01.ein": {
+      "Name": "fog07-white01",
+      "Type": 0,
+      "Duration": 30.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "fog07-white03.ein": {
+      "Name": "fog07-white03",
+      "Type": 0,
+      "Duration": 1.0,
+      "Looping": true,
+      "webTexture": "clouds5.jpg"
+    },
+    "fog07-white04.ein": {
+      "Name": "fog07-white04",
+      "Type": 1,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "shockwave.jpg"
+    },
+    "fog08-black01.ein": {
+      "Name": "fog08-black01",
+      "Type": 0,
+      "Duration": 1.0,
+      "Looping": true,
+      "webTexture": "fi02.png"
+    },
+    "fog08-blue01.ein": {
+      "Name": "fog08-blue01",
+      "Type": 0,
+      "Duration": 1.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "fog08-white01.ein": {
+      "Name": "fog08-white01",
+      "Type": 0,
+      "Duration": 1.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "fog09-blue01.ein": {
+      "Name": "fog09-blue01",
+      "Type": 0,
+      "Duration": 1.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "fog10-black01.ein": {
+      "Name": "fog10-black01",
+      "Type": 0,
+      "Duration": 10.0,
+      "Looping": true,
+      "webTexture": "smoke05.png"
+    },
+    "fog10-black02.ein": {
+      "Name": "fog10-black02",
+      "Type": 0,
+      "Duration": 10.0,
+      "Looping": true,
+      "webTexture": "smoke05.png"
+    },
+    "fog10-black03.ein": {
+      "Name": "fog10-black03",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "smoke05.png"
+    },
+    "fog10-black04.ein": {
+      "Name": "fog10-black04",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "smoke05.png"
+    },
+    "fog11-blue01.ein": {
+      "Name": "fog11-blue01",
+      "Type": 0,
+      "Duration": 1.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "fog11-red01.ein": {
+      "Name": "fog11-red01",
+      "Type": 0,
+      "Duration": 1.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "fog11-white01.ein": {
+      "Name": "fog11-white01",
+      "Type": 0,
+      "Duration": 1.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "fog12-white01.ein": {
+      "Name": "fog12-white01",
+      "Type": 0,
+      "Duration": 10.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "fog13-white01.ein": {
+      "Name": "fog13-white01",
+      "Type": 0,
+      "Duration": 1.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "fog14-white01.ein": {
+      "Name": "fog14-white01",
+      "Type": 0,
+      "Duration": 1.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "fog15-red01.ein": {
+      "Name": "fog15-red01",
+      "Type": 0,
+      "Duration": 1.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "fog16-red01.ein": {
+      "Name": "fog16-red01",
+      "Type": 0,
+      "Duration": 1.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "fog17-red01.ein": {
+      "Name": "fog17-red01",
+      "Type": 0,
+      "Duration": 1.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "fog20-black01.ein": {
+      "Name": "fog20-black01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "hs_clouds01.png"
+    },
+    "fog21-black01.ein": {
+      "Name": "fog21-black01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "hs_clouds01.png"
+    },
+    "ghost01-white01.ein": {
+      "Name": "ghost01-white01",
+      "Type": 0,
+      "Duration": 10.0,
+      "Looping": true,
+      "webTexture": "ghosteffect01.jpg"
+    },
+    "ghost02-white01.ein": {
+      "Name": "ghost02-white01",
+      "Type": 0,
+      "Duration": 10.0,
+      "Looping": true,
+      "webTexture": "ghosteffect01.jpg"
+    },
+    "haze01-magenta01.ein": {
+      "Name": "haze01-magenta01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "haze02-blue01.ein": {
+      "Name": "haze02-blue01so",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "haze02-cyan01.ein": {
+      "Name": "haze02-cyan01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "haze03-white01.ein": {
+      "Name": "haze03-white01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "waterfall2.jpg"
+    },
+    "haze04-magenta01.ein": {
+      "Name": "haze04-magenta01",
+      "Type": 0,
+      "Duration": 7.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "haze05-magenta01.ein": {
+      "Name": "haze05-magenta01",
+      "Type": 0,
+      "Duration": 1.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "haze05-red01.ein": {
+      "Name": "haze05-red01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "haze05-red02.ein": {
+      "Name": "haze05-red02",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "haze06-blue01.ein": {
+      "Name": "haze06-blue01",
+      "Type": 0,
+      "Duration": 10.0,
+      "Looping": true,
+      "webTexture": "clouds.jpg"
+    },
+    "haze07-yellow01.ein": {
+      "Name": "haze07-yellow01",
+      "Type": 0,
+      "Duration": 10.0,
+      "Looping": true,
+      "webTexture": "clouds.jpg"
+    },
+    "haze08-black01.ein": {
+      "Name": "haze08-black01",
+      "Type": 0,
+      "Duration": 10.0,
+      "Looping": true,
+      "webTexture": "clouds001.png"
+    },
+    "haze08-blue01.ein": {
+      "Name": "haze08-blue01",
+      "Type": 0,
+      "Duration": 1.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "haze10-green01.ein": {
+      "Name": "haze10-green01",
+      "Type": 0,
+      "Duration": 9.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "haze11-blue01.ein": {
+      "Name": "haze02-sdtest011",
+      "Type": 0,
+      "Duration": 10.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "haze11-blue02.ein": {
+      "Name": "haze02-sdtest014",
+      "Type": 0,
+      "Duration": 10.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "haze11-yellow01.ein": {
+      "Name": "haze02-sdtest012",
+      "Type": 0,
+      "Duration": 10.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "haze12-blue01.ein": {
+      "Name": "haze12-blue01",
+      "Type": 0,
+      "Duration": 1.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "haze12-red01.ein": {
+      "Name": "haze12-red01",
+      "Type": 0,
+      "Duration": 1.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "haze13-magenta01.ein": {
+      "Name": "haze13-magenta01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "clouds_magenta.jpg"
+    },
+    "haze14-red01.ein": {
+      "Name": "haze14-red01",
+      "Type": 0,
+      "Duration": 10.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "hs_fire14-red01.ein": {
+      "Name": "hs_fire14-red01",
+      "Type": 1,
+      "Duration": 1.350000023841858,
+      "Looping": true,
+      "webTexture": "fire_01.jpg"
+    },
+    "hs_lighting07-yellow01.ein": {
+      "Name": "hs_Lighting07-yellow01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "lighting_mega01.jpg"
+    },
+    "hs_lighting08-yellow01.ein": {
+      "Name": "hs_Lighting08-yellow01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "lighting_mega01.jpg"
+    },
+    "hs_smoke29-red01.ein": {
+      "Name": "hs_smoke29-red01",
+      "Type": 0,
+      "Duration": 3.0,
+      "Looping": true,
+      "webTexture": "smoke01.png"
+    },
+    "hs_smoke30-white01.ein": {
+      "Name": "hs_smoke30-white01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "hs_smoke31-red01.ein": {
+      "Name": "hs_smoke31-red01",
+      "Type": 0,
+      "Duration": 30.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "hs_smoke31-white01.ein": {
+      "Name": "hs_smoke31-white01",
+      "Type": 0,
+      "Duration": 30.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "hs_smoke31-yellow01.ein": {
+      "Name": "hs_smoke31-yellow01",
+      "Type": 0,
+      "Duration": 30.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "hs_smoke32-green01.ein": {
+      "Name": "hs_smoke32-green01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "hs_smoke01_green01.jpg"
+    },
+    "hs_smoke37-white01.ein": {
+      "Name": "hs_smoke37-white01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "hs_sparkle40-yellow01.ein": {
+      "Name": "hs_sparkle40-yellow01",
+      "Type": 0,
+      "Duration": 1.5,
+      "Looping": true,
+      "webTexture": "swordeffor2.jpg"
+    },
+    "hs_twinkle29-blue01.ein": {
+      "Name": "hs_twinkle29-blue01",
+      "Type": 1,
+      "Duration": 3.0,
+      "Looping": true,
+      "webTexture": "hs_lightmarks_blue01.jpg"
+    },
+    "hs_twinkle29-green01.ein": {
+      "Name": "hs_twinkle29-green01",
+      "Type": 1,
+      "Duration": 3.0,
+      "Looping": true,
+      "webTexture": "hs_lightmarks_green01.jpg"
+    },
+    "hs_twinkle29-magenta01.ein": {
+      "Name": "hs_twinkle29-magenta01",
+      "Type": 1,
+      "Duration": 3.0,
+      "Looping": true,
+      "webTexture": "hs_lightmarks_magenta01.jpg"
+    },
+    "hs_twinkle29-red01.ein": {
+      "Name": "hs_twinkle29-red01",
+      "Type": 1,
+      "Duration": 3.0,
+      "Looping": true,
+      "webTexture": "hs_lightmarks_red01.jpg"
+    },
+    "hs_twinkle29-yellow01.ein": {
+      "Name": "hs_twinkle29-yellow01",
+      "Type": 1,
+      "Duration": 3.0,
+      "Looping": true,
+      "webTexture": "hs_lightmarks_yellow01.jpg"
+    },
+    "hs_twinkle29-yellow02.ein": {
+      "Name": "hs_twinkle29-yellow02",
+      "Type": 1,
+      "Duration": 3.0,
+      "Looping": true,
+      "webTexture": "hs_lightmarks_yellow02.jpg"
+    },
+    "hs_twinkle30-blue01.ein": {
+      "Name": "hs_twinkle30-blue01",
+      "Type": 1,
+      "Duration": 3.0,
+      "Looping": true,
+      "webTexture": "hs_lightmarks_blue01.jpg"
+    },
+    "hs_twinkle30-green01.ein": {
+      "Name": "hs_twinkle30-green01",
+      "Type": 1,
+      "Duration": 3.0,
+      "Looping": true,
+      "webTexture": "hs_lightmarks_green01.jpg"
+    },
+    "hs_twinkle30-magenta01.ein": {
+      "Name": "hs_twinkle30-magenta01",
+      "Type": 1,
+      "Duration": 3.0,
+      "Looping": true,
+      "webTexture": "hs_lightmarks_magenta01.jpg"
+    },
+    "hs_twinkle30-red01.ein": {
+      "Name": "hs_twinkle30-red01",
+      "Type": 1,
+      "Duration": 3.0,
+      "Looping": true,
+      "webTexture": "hs_lightmarks_red01.jpg"
+    },
+    "hs_twinkle30-white01.ein": {
+      "Name": "hs_twinkle30-white01",
+      "Type": 1,
+      "Duration": 3.0,
+      "Looping": true,
+      "webTexture": "lightmarks.jpg"
+    },
+    "hs_twinkle30-yellow01.ein": {
+      "Name": "hs_twinkle30-yellow01",
+      "Type": 1,
+      "Duration": 3.0,
+      "Looping": true,
+      "webTexture": "hs_lightmarks_yellow01.jpg"
+    },
+    "hs_twinkle31-blue01.ein": {
+      "Name": "hs_twinkle31-blue01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "magic_ground2.jpg"
+    },
+    "hs_water03-white01.ein": {
+      "Name": "hs_water03-white01",
+      "Type": 1,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "wave_mono.jpg"
+    },
+    "hs_water03-yellow01.ein": {
+      "Name": "hs_water03-yellow01",
+      "Type": 1,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "wave_yellow01.jpg"
+    },
+    "hs_wfire016-blue01.ein": {
+      "Name": "hs_Wfire016-blue01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "hs_firehik03b.jpg"
+    },
+    "hs_wfire016-red01.ein": {
+      "Name": "hs_Wfire016-red01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "firehik03.jpg"
+    },
+    "hs_wfire017-red01.ein": {
+      "Name": "hs_Wfire017-red01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "firehik03.jpg"
+    },
+    "hs_wfire018-red01.ein": {
+      "Name": "hs_Wfire018-red01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "firehik03.jpg"
+    },
+    "hs_wfire018-red02.ein": {
+      "Name": "hs_Wfire018-red02",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "firehik03.jpg"
+    },
+    "hs_wfire02-red04.ein": {
+      "Name": "hs_Wfire02-red04",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "firehik03.jpg"
+    },
+    "hs_wfire15-red01.ein": {
+      "Name": "hs_Wfire15-red01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "firehik03.jpg"
+    },
+    "hs_wsmoke33-green01.ein": {
+      "Name": "hs_Wsmoke33-green01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "hs_smoke01_green01.jpg"
+    },
+    "hs_wsmoke33-white01.ein": {
+      "Name": "hs_Wsmoke33-white01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "hs_wsmoke34-green01.ein": {
+      "Name": "hs_Wsmoke34-green01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "hs_smoke01_green01.jpg"
+    },
+    "hs_wsmoke34-white01.ein": {
+      "Name": "hs_Wsmoke34-white01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "hs_wsmoke35-white01.ein": {
+      "Name": "hs_Wsmoke35-white01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "hs_wsmoke36-white01.ein": {
+      "Name": "hs_Wsmoke36-white01",
+      "Type": 0,
+      "Duration": 30.0,
+      "Looping": true,
+      "webTexture": "smokelines01.jpg"
+    },
+    "hs_wsmoke38-magenta01.ein": {
+      "Name": "hs_Wsmoke38-magenta01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "hs_wsparkle39-red01.ein": {
+      "Name": "hs_Wsparkle39-red01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "hs_spark01_red01.jpg"
+    },
+    "hs_wsparkle41-red01.ein": {
+      "Name": "hs_Wsparkle41-red01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "hs_spark01_red01.jpg"
+    },
+    "hs_wtwinkle28-blue01.ein": {
+      "Name": "hs_Wtwinkle28-blue01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "impack01.jpg"
+    },
+    "leaf_ebillboard.ein": {
+      "Name": "leaf_eBillboard",
+      "Type": 1,
+      "Duration": 1.0,
+      "Looping": true,
+      "webTexture": "flare01.jpg"
+    },
+    "leaf_particle_f.ein": {
+      "Name": "leaf_particle_f",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "sakuras01.jpg"
+    },
+    "leaf_particle_f2.ein": {
+      "Name": "leaf_particle_f2",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "leaf_tree.png"
+    },
+    "leaf_particle_f2e.ein": {
+      "Name": "leaf_particle_f2e",
+      "Type": 1,
+      "Duration": 1.0,
+      "Looping": true,
+      "webTexture": "flare01_red.jpg"
+    },
+    "leaf_particle_f3.ein": {
+      "Name": "leaf_partilce_f3",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "leaf_yellow.png"
+    },
+    "leaf_particle_f3e.ein": {
+      "Name": "leaf_particle_f3e",
+      "Type": 1,
+      "Duration": 1.0,
+      "Looping": true,
+      "webTexture": "flare01.jpg"
+    },
+    "leaf_particle_fe.ein": {
+      "Name": "leaf_particle_fe",
+      "Type": 1,
+      "Duration": 1.0,
+      "Looping": true,
+      "webTexture": "flare01.jpg"
+    },
+    "lighting01-blue01.ein": {
+      "Name": "Lighting01-blue01",
+      "Type": 0,
+      "Duration": 1.0,
+      "Looping": true,
+      "webTexture": "lighting_mega01.jpg"
+    },
+    "lighting01-blue02.ein": {
+      "Name": "Lighting01-blue02",
+      "Type": 0,
+      "Duration": 1.0,
+      "Looping": true,
+      "webTexture": "lighting_mega01.jpg"
+    },
+    "lighting01-red01.ein": {
+      "Name": "Lighting01-red01",
+      "Type": 0,
+      "Duration": 1.0,
+      "Looping": true,
+      "webTexture": "lighting_mega01.jpg"
+    },
+    "lighting01-red02.ein": {
+      "Name": "Lighting01-red02",
+      "Type": 0,
+      "Duration": 1.0,
+      "Looping": true,
+      "webTexture": "lighting_mega01.jpg"
+    },
+    "lighting02-blue01.ein": {
+      "Name": "lighting02-blue01",
+      "Type": 0,
+      "Duration": 0.009999999776482582,
+      "Looping": true,
+      "webTexture": "backlight.jpg"
+    },
+    "lighting02-blue02.ein": {
+      "Name": "lighting02-blue02",
+      "Type": 0,
+      "Duration": 1.0,
+      "Looping": true,
+      "webTexture": "backlight.jpg"
+    },
+    "lighting02-yellow03.ein": {
+      "Name": "lighting02-yellow03",
+      "Type": 0,
+      "Duration": 0.009999999776482582,
+      "Looping": true,
+      "webTexture": "backlight.jpg"
+    },
+    "lighting03-blue01.ein": {
+      "Name": "Lighting03-blue01",
+      "Type": 0,
+      "Duration": 1.0,
+      "Looping": true,
+      "webTexture": "pannilleff02_r.jpg"
+    },
+    "lighting04-blue01.ein": {
+      "Name": "Lighting04-blue01",
+      "Type": 0,
+      "Duration": 1.0,
+      "Looping": true,
+      "webTexture": "pannilleff02_r.jpg"
+    },
+    "lighting05-red01.ein": {
+      "Name": "Lighting05-red01",
+      "Type": 0,
+      "Duration": 1.0,
+      "Looping": true,
+      "webTexture": "lighting_mega01.jpg"
+    },
+    "lighting06-red01.ein": {
+      "Name": "Lighting06-red01",
+      "Type": 0,
+      "Duration": 1.0,
+      "Looping": true,
+      "webTexture": "lighting_mega01.jpg"
+    },
+    "music_particle.ein": {
+      "Name": "music_particle",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "music_partilce01.jpg"
+    },
+    "music_particle_f1.ein": {
+      "Name": "music_particle_f1",
+      "Type": 1,
+      "Duration": 1.0,
+      "Looping": true,
+      "webTexture": "flare01.jpg"
+    },
+    "sd_fog02-white01.ein": {
+      "Name": "sd_fog02-white03",
+      "Type": 0,
+      "Duration": 1.0,
+      "Looping": true,
+      "webTexture": "waterfall3.jpg"
+    },
+    "sd_fog02-white02.ein": {
+      "Name": "sd_fog02-white04",
+      "Type": 0,
+      "Duration": 1.0,
+      "Looping": true,
+      "webTexture": "waterfall3.jpg"
+    },
+    "sd_fog02-white03.ein": {
+      "Name": "sd_fog02-white05",
+      "Type": 0,
+      "Duration": 1.0,
+      "Looping": true,
+      "webTexture": "spark04.jpg"
+    },
+    "sd_ohohroraya-green01.ein": {
+      "Name": "sd_ohohroraya-green01",
+      "Type": 0,
+      "Duration": 1.0,
+      "Looping": true,
+      "webTexture": "sd_ohohroraya02.jpg"
+    },
+    "sd_ohohroraya-purple01.ein": {
+      "Name": "sd_ohohroraya-purple01",
+      "Type": 0,
+      "Duration": 1.0,
+      "Looping": true,
+      "webTexture": "sd_ohohroraya01.jpg"
+    },
+    "sd_smoke01-purple01.ein": {
+      "Name": "sd_smoke01-purple01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "fi02.png"
+    },
+    "sd_smoke26-purple01.ein": {
+      "Name": "sd_smoke26-purple01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "sd_sparkle03-yellow01.ein": {
+      "Name": "sd_sparkle03-yellow01",
+      "Type": 0,
+      "Duration": 10.0,
+      "Looping": true,
+      "webTexture": "flare.jpg"
+    },
+    "sd_twinkle28-red02.ein": {
+      "Name": "twinkle28-red02",
+      "Type": 1,
+      "Duration": 0.5,
+      "Looping": true,
+      "webTexture": "lightmarks.jpg"
+    },
+    "sd_twinkle29-purple01.ein": {
+      "Name": "sd_twinkle29-purple01",
+      "Type": 1,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "twlight10.jpg"
+    },
+    "sd_twlight01.ein": {
+      "Name": "sd_twlight01",
+      "Type": 1,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "sd_twlight01.jpg"
+    },
+    "sd_twlight02.ein": {
+      "Name": "sd_twlight02",
+      "Type": 1,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "sd_twlight03.jpg"
+    },
+    "sd_twlight03.ein": {
+      "Name": "sd_twlight03",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "flareblue.jpg"
+    },
+    "sd_twlight04.ein": {
+      "Name": "sd_twlight04",
+      "Type": 1,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "sd_twlight04.jpg"
+    },
+    "sd_twlight05.ein": {
+      "Name": "sd_twlight05",
+      "Type": 1,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "sd_twlight06.jpg"
+    },
+    "sd_twlight06.ein": {
+      "Name": "sd_twlight03",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "flareblue.jpg"
+    },
+    "smoke01-red01.ein": {
+      "Name": "smoke01-red01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "fi02.png"
+    },
+    "smoke02-black01.ein": {
+      "Name": "Smoke02-black01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "fi02.png"
+    },
+    "smoke03-magenta01.ein": {
+      "Name": "smoke03-magenta01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "smoke03-magenta02.ein": {
+      "Name": "smoke03-magenta02",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "smoke04-red01.ein": {
+      "Name": "smoke04-red01",
+      "Type": 0,
+      "Duration": 10.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "smoke05-red01.ein": {
+      "Name": "smoke05-red01",
+      "Type": 0,
+      "Duration": 2.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "smoke06-white01.ein": {
+      "Name": "smoke06-white01",
+      "Type": 0,
+      "Duration": 30.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "smoke07-green01.ein": {
+      "Name": "smoke07-green01",
+      "Type": 0,
+      "Duration": 10.0,
+      "Looping": true,
+      "webTexture": "map_smoke1.jpg"
+    },
+    "smoke07-green02.ein": {
+      "Name": "smoke07-green02",
+      "Type": 0,
+      "Duration": 10.0,
+      "Looping": true,
+      "webTexture": "backlight.jpg"
+    },
+    "smoke07-green03.ein": {
+      "Name": "smoke07-green03",
+      "Type": 0,
+      "Duration": 10.0,
+      "Looping": true,
+      "webTexture": "backlight.jpg"
+    },
+    "smoke07-green04.ein": {
+      "Name": "smoke07-green04",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "backlight.jpg"
+    },
+    "smoke07-green05.ein": {
+      "Name": "smoke07-green05",
+      "Type": 0,
+      "Duration": 10.0,
+      "Looping": true,
+      "webTexture": "backlight.jpg"
+    },
+    "smoke07-green06.ein": {
+      "Name": "smoke07-green06",
+      "Type": 0,
+      "Duration": 10.0,
+      "Looping": true,
+      "webTexture": "backlight.jpg"
+    },
+    "smoke07-green07.ein": {
+      "Name": "smoke07-green07",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "backlight.jpg"
+    },
+    "smoke07-green08.ein": {
+      "Name": "smoke07-green08",
+      "Type": 0,
+      "Duration": 10.0,
+      "Looping": true,
+      "webTexture": "backlight.jpg"
+    },
+    "smoke07-green09.ein": {
+      "Name": "smoke07-green09",
+      "Type": 0,
+      "Duration": 10.0,
+      "Looping": true,
+      "webTexture": "backlight.jpg"
+    },
+    "smoke07-green10.ein": {
+      "Name": "smoke07-green10",
+      "Type": 0,
+      "Duration": 10.0,
+      "Looping": true,
+      "webTexture": "backlight.jpg"
+    },
+    "smoke07-green11.ein": {
+      "Name": "smoke07-green11",
+      "Type": 0,
+      "Duration": 10.0,
+      "Looping": true,
+      "webTexture": "backlight.jpg"
+    },
+    "smoke07-green12.ein": {
+      "Name": "smoke07-green12",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "backlight.jpg"
+    },
+    "smoke07-green13.ein": {
+      "Name": "smoke07-green13",
+      "Type": 0,
+      "Duration": 10.0,
+      "Looping": true,
+      "webTexture": "backlight.jpg"
+    },
+    "smoke07-green14.ein": {
+      "Name": "smoke07-green14",
+      "Type": 0,
+      "Duration": 10.0,
+      "Looping": true,
+      "webTexture": "backlight.jpg"
+    },
+    "smoke07-green15.ein": {
+      "Name": "smoke07-green15",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "backlight.jpg"
+    },
+    "smoke07-green16.ein": {
+      "Name": "smoke07-green16",
+      "Type": 0,
+      "Duration": 10.0,
+      "Looping": true,
+      "webTexture": "backlight.jpg"
+    },
+    "smoke07-green17.ein": {
+      "Name": "smoke07-green17",
+      "Type": 0,
+      "Duration": 10.0,
+      "Looping": true,
+      "webTexture": "backlight.jpg"
+    },
+    "smoke07-green18.ein": {
+      "Name": "smoke07-green18",
+      "Type": 0,
+      "Duration": 10.0,
+      "Looping": true,
+      "webTexture": "backlight.jpg"
+    },
+    "smoke07-green19.ein": {
+      "Name": "smoke07-green19",
+      "Type": 0,
+      "Duration": 10.0,
+      "Looping": true,
+      "webTexture": "backlight.jpg"
+    },
+    "smoke08-green01.ein": {
+      "Name": "smoke08-green01",
+      "Type": 0,
+      "Duration": 1.0,
+      "Looping": true,
+      "webTexture": "fi02.png"
+    },
+    "smoke09-red01.ein": {
+      "Name": "smoke09-red01",
+      "Type": 0,
+      "Duration": 2.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "smoke10-magenta01.ein": {
+      "Name": "smoke10-magenta01",
+      "Type": 0,
+      "Duration": 1.0,
+      "Looping": true,
+      "webTexture": "fi02.png"
+    },
+    "smoke11-red01.ein": {
+      "Name": "smoke11-red01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "smoke12-red01.ein": {
+      "Name": "smoke12-red01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "smoke13-black01.ein": {
+      "Name": "smoke13-black01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "ground_smoke_dark.png"
+    },
+    "smoke14-gray01.ein": {
+      "Name": "smoke14-gray01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "fi02.png"
+    },
+    "smoke15-black01.ein": {
+      "Name": "smoke15-black01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "fi02.png"
+    },
+    "smoke16-white01.ein": {
+      "Name": "smoke16-white01",
+      "Type": 0,
+      "Duration": 30.0,
+      "Looping": true,
+      "webTexture": "smokelines01.jpg"
+    },
+    "smoke17-red01.ein": {
+      "Name": "smoke17-red01",
+      "Type": 0,
+      "Duration": 2.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "smoke18-red01.ein": {
+      "Name": "smoke18-red01",
+      "Type": 0,
+      "Duration": 2.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "smoke19-red01.ein": {
+      "Name": "smoke19-red01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "smoke20-red01.ein": {
+      "Name": "smoke20-red01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "smoke20-red02.ein": {
+      "Name": "smoke20-red02",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "smoke21-red01.ein": {
+      "Name": "Smoke21-red01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "smoke22-red01.ein": {
+      "Name": "smoke22-red01",
+      "Type": 0,
+      "Duration": 30.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "smoke22-white01.ein": {
+      "Name": "smoke22-white01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "waterfall2.jpg"
+    },
+    "smoke23-green01.ein": {
+      "Name": "smoke23-green01",
+      "Type": 0,
+      "Duration": 30.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "smoke24-red01.ein": {
+      "Name": "smoke24-red01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "snow01-white01.ein": {
+      "Name": "snow01-white01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "snowseff02.jpg"
+    },
+    "snow02-white01.ein": {
+      "Name": "snow02-white01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "snowseff02.jpg"
+    },
+    "spark01_particle.ein": {
+      "Name": "Spark01_particle",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "flareblue.jpg"
+    },
+    "spark_paritlce.ein": {
+      "Name": "spark_paritlce",
+      "Type": 1,
+      "Duration": 1.0,
+      "Looping": true,
+      "webTexture": "flare01.jpg"
+    },
+    "spark_paritlce01.ein": {
+      "Name": "spark_paritlce01",
+      "Type": 1,
+      "Duration": 1.0,
+      "Looping": true,
+      "webTexture": "flare01.jpg"
+    },
+    "spark_particle01.ein": {
+      "Name": "spark_particle01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "pin_star.jpg"
+    },
+    "sparkle01-blue01.ein": {
+      "Name": "sparkle01-blue01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "flareblue.jpg"
+    },
+    "sparkle02-green01.ein": {
+      "Name": "sparkle02-green01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "impack01.jpg"
+    },
+    "sparkle02-white01.ein": {
+      "Name": "sparkle02-white01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "impack01.jpg"
+    },
+    "sparkle03-blue01.ein": {
+      "Name": "sparkle03-blue01",
+      "Type": 0,
+      "Duration": 10.0,
+      "Looping": true,
+      "webTexture": "flareblue.jpg"
+    },
+    "sparkle03-green01.ein": {
+      "Name": "sparkle03-green01",
+      "Type": 0,
+      "Duration": 10.0,
+      "Looping": true,
+      "webTexture": "flareblue.jpg"
+    },
+    "sparkle04-blue01.ein": {
+      "Name": "sparkle04-blue01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "waterfall1.jpg"
+    },
+    "sparkle04-blue02.ein": {
+      "Name": "sparkle04-blue02",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "waterfall1.jpg"
+    },
+    "sparkle05-red01.ein": {
+      "Name": "sparkle05-red01",
+      "Type": 0,
+      "Duration": 8.0,
+      "Looping": true,
+      "webTexture": "red_ball.jpg"
+    },
+    "sparkle06-blue01.ein": {
+      "Name": "sparkle06-blue01",
+      "Type": 0,
+      "Duration": 10.0,
+      "Looping": true,
+      "webTexture": "flareblue.jpg"
+    },
+    "sparkle06-red02.ein": {
+      "Name": "sparkle06-red02",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "flareblue.jpg"
+    },
+    "sparkle07-white01.ein": {
+      "Name": "sparkle07-white01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "waterfall3.jpg"
+    },
+    "sparkle08-yellow01.ein": {
+      "Name": "sparkle08-yellow01",
+      "Type": 0,
+      "Duration": 3.0,
+      "Looping": true,
+      "webTexture": "flare.jpg"
+    },
+    "sparkle09-white01.ein": {
+      "Name": "sparkle09-white01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "water.jpg"
+    },
+    "sparkle10-white01.ein": {
+      "Name": "sparkle10-white01",
+      "Type": 0,
+      "Duration": 1.0,
+      "Looping": true,
+      "webTexture": "waterfall3.jpg"
+    },
+    "sparkle11-white01.ein": {
+      "Name": "sparkle11-white01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "water.jpg"
+    },
+    "sparkle12-red01.ein": {
+      "Name": "sparkle12-red01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "red_ball.jpg"
+    },
+    "sparkle13-yellow01.ein": {
+      "Name": "sparkle13-yellow01",
+      "Type": 0,
+      "Duration": 1.0,
+      "Looping": true,
+      "webTexture": "red_ball.jpg"
+    },
+    "sparkle14-blue01.ein": {
+      "Name": "sparkle14-blue01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "swordeffor2.jpg"
+    },
+    "sparkle14-yellow01.ein": {
+      "Name": "sparkle14-yellow01",
+      "Type": 0,
+      "Duration": 3.0,
+      "Looping": true,
+      "webTexture": "swordeffor2.jpg"
+    },
+    "sparkle15-green01.ein": {
+      "Name": "sparkle15-green01",
+      "Type": 0,
+      "Duration": 1.0,
+      "Looping": true,
+      "webTexture": "flareblue.jpg"
+    },
+    "sparkle16-white01.ein": {
+      "Name": "sparkle16-white01",
+      "Type": 0,
+      "Duration": 10.0,
+      "Looping": true,
+      "webTexture": "hs_stonea.png"
+    },
+    "sparkle17-cyan01.ein": {
+      "Name": "sparkle17-cyan01",
+      "Type": 0,
+      "Duration": 10.0,
+      "Looping": true,
+      "webTexture": "hswaterdrop_r.jpg"
+    },
+    "sparkle17-white01.ein": {
+      "Name": "sparkle17-white01",
+      "Type": 0,
+      "Duration": 2.0,
+      "Looping": true,
+      "webTexture": "water.jpg"
+    },
+    "sparkle18-cyan01.ein": {
+      "Name": "sparkle18-cyan01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "ring_of_gradation.jpg"
+    },
+    "sparkle19-blue01.ein": {
+      "Name": "sparkle06-sdtest002",
+      "Type": 0,
+      "Duration": 10.0,
+      "Looping": true,
+      "webTexture": "flareblue.jpg"
+    },
+    "sparkle20-cyan01.ein": {
+      "Name": "sparkle20-cyan01",
+      "Type": 0,
+      "Duration": 10.0,
+      "Looping": true,
+      "webTexture": "flareblue.jpg"
+    },
+    "sparkle20-red01.ein": {
+      "Name": "sparkle20-red01",
+      "Type": 0,
+      "Duration": 10.0,
+      "Looping": true,
+      "webTexture": "flareblue.jpg"
+    },
+    "sparkle21-blue01.ein": {
+      "Name": "Sparkle21-blue01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "spark01_mono.jpg"
+    },
+    "sparkle21-green01.ein": {
+      "Name": "Sparkle21-green01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "spark01_mono.jpg"
+    },
+    "sparkle21-magenta01.ein": {
+      "Name": "Sparkle21-magenta01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "spark01_mono.jpg"
+    },
+    "sparkle21-red01.ein": {
+      "Name": "Sparkle21-red01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "spark01_mono.jpg"
+    },
+    "sparkle21-yellow01.ein": {
+      "Name": "Sparkle21-yellow01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "spark01_mono.jpg"
+    },
+    "sparkle22-blue01.ein": {
+      "Name": "sparkle22-blue01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "flareblue.jpg"
+    },
+    "sparkle23-blue01.ein": {
+      "Name": "sparkle23-blue01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "waterfall1.jpg"
+    },
+    "sparkle24-green01.ein": {
+      "Name": "sparkle24-green01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "impack01.jpg"
+    },
+    "sparkle25-white01.ein": {
+      "Name": "sparkle25-white01",
+      "Type": 0,
+      "Duration": 1.0,
+      "Looping": true,
+      "webTexture": "water.jpg"
+    },
+    "sparkle26-white01.ein": {
+      "Name": "sparkle26-white01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "water.jpg"
+    },
+    "sparkle27-white01.ein": {
+      "Name": "sparkle27-white01",
+      "Type": 0,
+      "Duration": 8.0,
+      "Looping": true,
+      "webTexture": "waterfall3.jpg"
+    },
+    "sparkle28-yellow01.ein": {
+      "Name": "sparkle28-yellow01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "flare01_yellow.jpg"
+    },
+    "sparkle29-yellow01.ein": {
+      "Name": "sparkle29-yellow01",
+      "Type": 0,
+      "Duration": 4.0,
+      "Looping": true,
+      "webTexture": "flare01_yellow.jpg"
+    },
+    "sparkle31-yellow01.ein": {
+      "Name": "sparkle31-yellow01",
+      "Type": 0,
+      "Duration": 4.0,
+      "Looping": true,
+      "webTexture": "flare01_yellow.jpg"
+    },
+    "sparkle34-green01.ein": {
+      "Name": "sparkle34-green01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "flareblue.jpg"
+    },
+    "sparkle35-red01.ein": {
+      "Name": "sparkle35-red01",
+      "Type": 0,
+      "Duration": 10.0,
+      "Looping": true,
+      "webTexture": "hswaterdrop_r.jpg"
+    },
+    "sparkle36-red01.ein": {
+      "Name": "sparkle36-red01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "ring_of_gradation.jpg"
+    },
+    "sparkle37-red01.ein": {
+      "Name": "sparkle37-red01",
+      "Type": 0,
+      "Duration": 1.0,
+      "Looping": true,
+      "webTexture": "water.jpg"
+    },
+    "sparkle38-red01.ein": {
+      "Name": "sparkle38-red01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "water.jpg"
+    },
+    "sparkling01-white01.ein": {
+      "Name": "sparkling01-white01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "waterfall3.jpg"
+    },
+    "sparkling02-yellow01.ein": {
+      "Name": "sparkling02-yellow01",
+      "Type": 0,
+      "Duration": 3.0,
+      "Looping": true,
+      "webTexture": "flare.jpg"
+    },
+    "sparkling03-white01.ein": {
+      "Name": "sparkling03-white01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "water.jpg"
+    },
+    "sparkling04-white01.ein": {
+      "Name": "sparkling04-white01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "waterfall3.jpg"
+    },
+    "twinkle01-cyan01.ein": {
+      "Name": "twinkle01-cyan01",
+      "Type": 1,
+      "Duration": 4.0,
+      "Looping": true,
+      "webTexture": "shiny04.jpg"
+    },
+    "twinkle02-yellow01.ein": {
+      "Name": "twinkle02-yellow01",
+      "Type": 1,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "flare.jpg"
+    },
+    "twinkle03-blue01.ein": {
+      "Name": "twinkle03-blue01",
+      "Type": 1,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "spark04.jpg"
+    },
+    "twinkle03-white01.ein": {
+      "Name": "twinkle03-white01",
+      "Type": 1,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "spark04.jpg"
+    },
+    "twinkle04-blue01.ein": {
+      "Name": "twinkle04-blue01",
+      "Type": 1,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "twlight6.jpg"
+    },
+    "twinkle04-red03.ein": {
+      "Name": "twinkle04-red03",
+      "Type": 1,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "twlight8.jpg"
+    },
+    "twinkle04-yellow01.ein": {
+      "Name": "twinkle04-yellow01",
+      "Type": 1,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "flare.jpg"
+    },
+    "twinkle05-blue01.ein": {
+      "Name": "twinkle05-blue01",
+      "Type": 1,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "flareblue.jpg"
+    },
+    "twinkle05-green01.ein": {
+      "Name": "twinkle05-green01",
+      "Type": 1,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "flareblue.jpg"
+    },
+    "twinkle05-green02.ein": {
+      "Name": "twinkle05-green02",
+      "Type": 1,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "flare_mono.jpg"
+    },
+    "twinkle05-red01.ein": {
+      "Name": "twinkle05-red01",
+      "Type": 1,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "flareblue.jpg"
+    },
+    "twinkle05-red02.ein": {
+      "Name": "twinkle05-red02",
+      "Type": 1,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "flarered.jpg"
+    },
+    "twinkle05-yellow01.ein": {
+      "Name": "twinkle05-yellow01",
+      "Type": 1,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "flareblue.jpg"
+    },
+    "twinkle06-white01.ein": {
+      "Name": "twinkle06-white01",
+      "Type": 1,
+      "Duration": 3.0,
+      "Looping": true,
+      "webTexture": "impack01.jpg"
+    },
+    "twinkle07-cyan01.ein": {
+      "Name": "twinkle07-cyan01",
+      "Type": 1,
+      "Duration": 0.5,
+      "Looping": true,
+      "webTexture": "flare01.jpg"
+    },
+    "twinkle08-yellow01.ein": {
+      "Name": "twinkle08-yellow01",
+      "Type": 1,
+      "Duration": 0.5,
+      "Looping": true,
+      "webTexture": "lightmarks.jpg"
+    },
+    "twinkle09-green01.ein": {
+      "Name": "twinkle09-green01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "magic_ground2.jpg"
+    },
+    "twinkle10-blue01.ein": {
+      "Name": "twinkle10-blue01",
+      "Type": 1,
+      "Duration": 0.5,
+      "Looping": true,
+      "webTexture": "lightmarks.jpg"
+    },
+    "twinkle10-red01.ein": {
+      "Name": "twinkle10-red01",
+      "Type": 1,
+      "Duration": 0.5,
+      "Looping": true,
+      "webTexture": "lightmarks.jpg"
+    },
+    "twinkle10-red02.ein": {
+      "Name": "twinkle10-red02",
+      "Type": 1,
+      "Duration": 0.5,
+      "Looping": true,
+      "webTexture": "lightmarks.jpg"
+    },
+    "twinkle11-yellow01.ein": {
+      "Name": "twinkle11-yellow01",
+      "Type": 1,
+      "Duration": 0.5,
+      "Looping": true,
+      "webTexture": "lightmarks.jpg"
+    },
+    "twinkle12-red01.ein": {
+      "Name": "twinkle12-red01",
+      "Type": 1,
+      "Duration": 0.5,
+      "Looping": true,
+      "webTexture": "lightmarks.jpg"
+    },
+    "twinkle12-red02.ein": {
+      "Name": "twinkle12-red02",
+      "Type": 1,
+      "Duration": 0.5,
+      "Looping": true,
+      "webTexture": "lightmarks.jpg"
+    },
+    "twinkle12-red03.ein": {
+      "Name": "twinkle12-red03",
+      "Type": 1,
+      "Duration": 0.5,
+      "Looping": true,
+      "webTexture": "lightmarks.jpg"
+    },
+    "twinkle13-red01.ein": {
+      "Name": "twinkle13-red01",
+      "Type": 1,
+      "Duration": 0.5,
+      "Looping": true,
+      "webTexture": "lightmarks.jpg"
+    },
+    "twinkle13-red02.ein": {
+      "Name": "twinkle13-red02",
+      "Type": 1,
+      "Duration": 0.5,
+      "Looping": true,
+      "webTexture": "lightmarks.jpg"
+    },
+    "twinkle14-blue01.ein": {
+      "Name": "twinkle14-blue01",
+      "Type": 1,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "flareblue.jpg"
+    },
+    "twinkle14-red01.ein": {
+      "Name": "twinkle14-red02",
+      "Type": 1,
+      "Duration": 0.5,
+      "Looping": true,
+      "webTexture": "lightmarks.jpg"
+    },
+    "twinkle15-blue01.ein": {
+      "Name": "twinkle15-blue01",
+      "Type": 1,
+      "Duration": 3.0,
+      "Looping": true,
+      "webTexture": "shiny05.jpg"
+    },
+    "twinkle16-magenta01.ein": {
+      "Name": "twinkle16-magenta01",
+      "Type": 1,
+      "Duration": 3.0,
+      "Looping": true,
+      "webTexture": "bluewave0001_r.jpg"
+    },
+    "twinkle17-red01.ein": {
+      "Name": "twinkle17-red01",
+      "Type": 1,
+      "Duration": 0.5,
+      "Looping": true,
+      "webTexture": "lightmarks.jpg"
+    },
+    "twinkle18-red01.ein": {
+      "Name": "twinkle18-red01",
+      "Type": 1,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "magic_ground1_3.jpg"
+    },
+    "twinkle19-red01.ein": {
+      "Name": "twinkle19-red01",
+      "Type": 1,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "magic_ground1_3.jpg"
+    },
+    "twinkle20-blue01.ein": {
+      "Name": "twinkle20-blue01",
+      "Type": 1,
+      "Duration": 0.5,
+      "Looping": true,
+      "webTexture": "lightmarks.jpg"
+    },
+    "twinkle20-red01.ein": {
+      "Name": "twinkle20-red01",
+      "Type": 1,
+      "Duration": 0.5,
+      "Looping": true,
+      "webTexture": "lightmarks.jpg"
+    },
+    "twinkle21-red01.ein": {
+      "Name": "twinkle21-red01",
+      "Type": 1,
+      "Duration": 4.0,
+      "Looping": true,
+      "webTexture": "hs_hieroglyphics02.jpg"
+    },
+    "twinkle22-red01.ein": {
+      "Name": "twinkle22-red01",
+      "Type": 1,
+      "Duration": 4.0,
+      "Looping": true,
+      "webTexture": "hs_hieroglyphics02.jpg"
+    },
+    "twinkle23-blue01.ein": {
+      "Name": "twinkle23-blue01",
+      "Type": 1,
+      "Duration": 3.0,
+      "Looping": true,
+      "webTexture": "lightmarks.jpg"
+    },
+    "twinkle23-blue02.ein": {
+      "Name": "twinkle23-blue02",
+      "Type": 1,
+      "Duration": 3.0,
+      "Looping": true,
+      "webTexture": "lightmarks.jpg"
+    },
+    "twinkle23-blue03.ein": {
+      "Name": "twinkle23-blue03",
+      "Type": 1,
+      "Duration": 3.0,
+      "Looping": true,
+      "webTexture": "lightmarks.jpg"
+    },
+    "twinkle24-blue01.ein": {
+      "Name": "twinkle24-blue01",
+      "Type": 1,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "flare_mono.jpg"
+    },
+    "twinkle24-magenta01.ein": {
+      "Name": "twinkle24-magenta01",
+      "Type": 1,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "flare_mono.jpg"
+    },
+    "twinkle24-white01.ein": {
+      "Name": "twinkle24-white01",
+      "Type": 1,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "flare_mono.jpg"
+    },
+    "twinkle24-yellow01.ein": {
+      "Name": "twinkle24-yellow01",
+      "Type": 1,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "flare_mono.jpg"
+    },
+    "twinkle25-blue01.ein": {
+      "Name": "twinkle25-blue01",
+      "Type": 1,
+      "Duration": 3.0,
+      "Looping": true,
+      "webTexture": "lightmarks.jpg"
+    },
+    "twinkle25-green01.ein": {
+      "Name": "twinkle25-green01",
+      "Type": 1,
+      "Duration": 3.0,
+      "Looping": true,
+      "webTexture": "lightmarks.jpg"
+    },
+    "twinkle25-magenta01.ein": {
+      "Name": "twinkle25-magenta01",
+      "Type": 1,
+      "Duration": 3.0,
+      "Looping": true,
+      "webTexture": "lightmarks.jpg"
+    },
+    "twinkle25-red01.ein": {
+      "Name": "twinkle25-red01",
+      "Type": 1,
+      "Duration": 3.0,
+      "Looping": true,
+      "webTexture": "lightmarks.jpg"
+    },
+    "twinkle25-yellow01.ein": {
+      "Name": "twinkle25-yellow01",
+      "Type": 1,
+      "Duration": 3.0,
+      "Looping": true,
+      "webTexture": "lightmarks.jpg"
+    },
+    "twinkle26-yellow01.ein": {
+      "Name": "twinkle26-yellow01",
+      "Type": 1,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "flare_mono.jpg"
+    },
+    "twinkle27-black01.ein": {
+      "Name": "twinkle27-black01",
+      "Type": 1,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "volcano_of_stone.png"
+    },
+    "twinkle27-red01.ein": {
+      "Name": "twinkle27-red01",
+      "Type": 1,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "twlight8.jpg"
+    },
+    "twinkle28-blue01.ein": {
+      "Name": "twinkle28-blue01",
+      "Type": 1,
+      "Duration": 0.5,
+      "Looping": true,
+      "webTexture": "lightmarks.jpg"
+    },
+    "twinkle28-green01.ein": {
+      "Name": "twinkle28-green01",
+      "Type": 1,
+      "Duration": 0.5,
+      "Looping": true,
+      "webTexture": "lightmarks.jpg"
+    },
+    "twinkle28-magenta01.ein": {
+      "Name": "twinkle28-magenta01",
+      "Type": 1,
+      "Duration": 0.5,
+      "Looping": true,
+      "webTexture": "lightmarks.jpg"
+    },
+    "twinkle28-magenta02.ein": {
+      "Name": "twinkle28-magenta02",
+      "Type": 1,
+      "Duration": 0.5,
+      "Looping": true,
+      "webTexture": "lightmarks.jpg"
+    },
+    "twinkle28-red01.ein": {
+      "Name": "twinkle28-red01",
+      "Type": 1,
+      "Duration": 0.5,
+      "Looping": true,
+      "webTexture": "lightmarks.jpg"
+    },
+    "twinkle28-yellow01.ein": {
+      "Name": "twinkle28-yellow01",
+      "Type": 1,
+      "Duration": 0.5,
+      "Looping": true,
+      "webTexture": "lightmarks.jpg"
+    },
+    "twister01-magenta01.ein": {
+      "Name": "twister01-magenta01",
+      "Type": 1,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "flare.jpg"
+    },
+    "twister02-cyan01.ein": {
+      "Name": "twister02-cyan01",
+      "Type": 1,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "cra_04.jpg"
+    },
+    "twister02-green01.ein": {
+      "Name": "twister02-green01",
+      "Type": 1,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "cra_04.jpg"
+    },
+    "twister02-magenta01.ein": {
+      "Name": "twister02-magenta01",
+      "Type": 1,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "cra_04.jpg"
+    },
+    "twister03-cyan01.ein": {
+      "Name": "twister03-cyan01",
+      "Type": 1,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "twlight2.jpg"
+    },
+    "twister03-green01.ein": {
+      "Name": "twister03-green01",
+      "Type": 1,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "twlight2.jpg"
+    },
+    "twister03-magenta01.ein": {
+      "Name": "twister03-magenta01",
+      "Type": 1,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "twlight2.jpg"
+    },
+    "twister04-cyan01.ein": {
+      "Name": "twister04-cyan01",
+      "Type": 1,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "ring_of_gradation.jpg"
+    },
+    "twister05-red01.ein": {
+      "Name": "twister05-red01",
+      "Type": 1,
+      "Duration": 1.0,
+      "Looping": true,
+      "webTexture": "firering01.jpg"
+    },
+    "twister05-red02.ein": {
+      "Name": "twister05-red02",
+      "Type": 1,
+      "Duration": 4.0,
+      "Looping": true,
+      "webTexture": "firering01.jpg"
+    },
+    "twister06-red01.ein": {
+      "Name": "twister06-red01",
+      "Type": 1,
+      "Duration": 1.0,
+      "Looping": true,
+      "webTexture": "firering01.jpg"
+    },
+    "twister07-white01.ein": {
+      "Name": "twister07-white01",
+      "Type": 1,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "magic_ground1_4.jpg"
+    },
+    "twister08-cyan01.ein": {
+      "Name": "twister08-cyan01",
+      "Type": 1,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "lightning2.jpg"
+    },
+    "twister09-yellow01.ein": {
+      "Name": "twister09-yellow01",
+      "Type": 1,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "cra_04.jpg"
+    },
+    "twister10-cyan01.ein": {
+      "Name": "twister10-cyan01",
+      "Type": 1,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "twlight2_1.jpg"
+    },
+    "twister11-cyan01.ein": {
+      "Name": "twister11-cyan01",
+      "Type": 1,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "cra_04.jpg"
+    },
+    "twister12-cyan01.ein": {
+      "Name": "twister12-cyan01",
+      "Type": 1,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "twlight2_1.jpg"
+    },
+    "twister12-yellow01.ein": {
+      "Name": "twister09-yellow01",
+      "Type": 1,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "cra_04.jpg"
+    },
+    "twister14-yellow01.ein": {
+      "Name": "twister09-yellow01",
+      "Type": 1,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "cra_04.jpg"
+    },
+    "twister19-yellow01.ein": {
+      "Name": "twister19-yellow01",
+      "Type": 1,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "cra_04.jpg"
+    },
+    "twister21-blue01.ein": {
+      "Name": "twister21-blue01",
+      "Type": 1,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "sdmagic_sky.jpg"
+    },
+    "twister21-blue01_03.ein": {
+      "Name": "twister21-blue01_03",
+      "Type": 1,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "sdmagic_sky.jpg"
+    },
+    "twister22-blue01.ein": {
+      "Name": "twister22-blue01",
+      "Type": 1,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "sdmagic_sky.jpg"
+    },
+    "water01-red01.ein": {
+      "Name": "water01-red01",
+      "Type": 1,
+      "Duration": 3.0,
+      "Looping": true,
+      "webTexture": "wave_red.jpg"
+    },
+    "water02-red01.ein": {
+      "Name": "water02-red01",
+      "Type": 0,
+      "Duration": 1.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "water02-yellow01.ein": {
+      "Name": "water02-yellow01",
+      "Type": 0,
+      "Duration": 1.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "wfire02-red03.ein": {
+      "Name": "Wfire02-red03",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "firehik03.jpg"
+    },
+    "wfire09-red01.ein": {
+      "Name": "Wfire09-red01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "firehik03.jpg"
+    },
+    "wfog15-red01.ein": {
+      "Name": "Wfog15-red01",
+      "Type": 0,
+      "Duration": 1.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "wfog16-red01.ein": {
+      "Name": "Wfog16-red01",
+      "Type": 0,
+      "Duration": 1.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "wfog17-red01.ein": {
+      "Name": "Wfog17-red01",
+      "Type": 0,
+      "Duration": 1.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "wfog18-red01.ein": {
+      "Name": "Wfog18-red01",
+      "Type": 0,
+      "Duration": 1.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "wfog19-red01.ein": {
+      "Name": "Wfog19-red01",
+      "Type": 0,
+      "Duration": 6.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "wsmoke21-red01.ein": {
+      "Name": "Wsmoke21-red01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "wsmoke25-red01.ein": {
+      "Name": "Wsmoke25-red01",
+      "Type": 0,
+      "Duration": 10.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "wsmoke26-red01.ein": {
+      "Name": "Wsmoke26-red01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "wsmoke27-green01.ein": {
+      "Name": "Wsmoke27-green01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "wsmoke27-magenta01.ein": {
+      "Name": "Wsmoke27-magenta01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "wsmoke28-green01.ein": {
+      "Name": "Wsmoke28-green01",
+      "Type": 0,
+      "Duration": 10.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "wsmoke28-magenta01.ein": {
+      "Name": "Wsmoke28-magenta01",
+      "Type": 0,
+      "Duration": 10.0,
+      "Looping": true,
+      "webTexture": "smoke01.jpg"
+    },
+    "wsparkle31-yellow01.ein": {
+      "Name": "Wsparkle31-yellow01",
+      "Type": 0,
+      "Duration": 4.0,
+      "Looping": true,
+      "webTexture": "flare01_yellow.jpg"
+    },
+    "wsparkle32-green01.ein": {
+      "Name": "Wsparkle32-green01",
+      "Type": 0,
+      "Duration": 4.0,
+      "Looping": true,
+      "webTexture": "flare.jpg"
+    },
+    "wsparkle33-red01.ein": {
+      "Name": "Wsparkle33-red01",
+      "Type": 0,
+      "Duration": 5.0,
+      "Looping": true,
+      "webTexture": "flareblue.jpg"
+    }
+  }
+}

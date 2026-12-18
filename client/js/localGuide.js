@@ -1,4 +1,4 @@
-import { modelRows, previewModel, closeModel, skillIcon } from './engine/SkillAssets.js?v=2';
+import { effectPreset, modelRows, previewModel, closeModel, skillIcon } from './engine/SkillAssets.js?v=3';
 const $ = id => document.getElementById(id);
 const cache = new Map();
 const labels = {
@@ -46,8 +46,37 @@ export function bindGuide(client) {
                 const btn = document.createElement('button');
                 btn.className = 'model-link';
                 btn.textContent = 'Ver modelo';
-                btn.onclick = () => previewModel(btn,row.file);
+                btn.onclick = () => previewModel(btn,row.file,row.folder);
                 article.append(btn);
+            }
+            if (row.texture) {
+                const details = document.createElement('details');
+                const summary = document.createElement('summary');
+                summary.textContent = row.preset ? 'Ver texturas do efeito' : 'Ver textura';
+                details.append(summary);
+                details.ontoggle = async () => {
+                    if (!details.open || details.dataset.loaded) return;
+                    details.dataset.loaded = '1';
+                    try {
+                        const files = new Set([row.texture]);
+                        function collect(node) {
+                            files.add(node.webTexture);
+                            node.Children?.forEach(collect);
+                        }
+                        if (row.preset) collect(await effectPreset(row.preset));
+                        for (const file of files) {
+                            const img = document.createElement('img');
+                            img.alt = img.title = file;
+                            img.style.cssText = 'max-width:100%;max-height:180px;background:#111';
+                            img.src = 'assets/textures/effect/'+file;
+                            details.append(img);
+                        }
+                    } catch {
+                        summary.textContent = 'Falha ao carregar. Tentar novamente';
+                        delete details.dataset.loaded;
+                    }
+                };
+                article.append(details);
             }
             const icon = skillIcon(active);
             if (icon) article.firstElementChild.prepend(icon);
@@ -82,7 +111,9 @@ export function bindGuide(client) {
                 for (const key of Object.keys(guide)) select.add(new Option(key,key));
                 select.dataset.ready = '1';
             }
-            const rows = category === 'models' ? await modelRows() : guide[category] || await reference(client,category);
+            const rows = category === 'models' ? await modelRows()
+                : ['effects','textures','presets'].includes(category) ? await modelRows('effect',category)
+                : guide[category] || await reference(client,category);
             if (id !== revision) return;
             current = rows.map(value => {
                 const row = typeof value === 'string' ? {name:value} : value;

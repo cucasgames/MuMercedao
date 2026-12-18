@@ -1,4 +1,4 @@
-import { prepareSkillAssets, tripleShot } from './SkillAssets.js?v=2';
+import { prepareSkillAssets, tripleShot } from './SkillAssets.js?v=3';
 import * as THREE from '../../vendor/three.module.js';
 import {
     fetchBMD,
