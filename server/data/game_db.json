@@ -23359,6 +23359,7 @@
     "4": {
       "id": 4,
       "name": "Fire Ball",
+      "iconNumber": 4,
       "baseDmg": 8,
       "mp": 3,
       "ag": 0,
@@ -23381,6 +23382,7 @@
     "9": {
       "id": 9,
       "name": "Evil Spirit",
+      "iconNumber": 9,
       "baseDmg": 45,
       "mp": 90,
       "ag": 0,
@@ -23400,6 +23402,7 @@
     "11": {
       "id": 11,
       "name": "Power Wave",
+      "iconNumber": 11,
       "baseDmg": 14,
       "mp": 5,
       "ag": 0,
@@ -23422,6 +23425,7 @@
     "22": {
       "id": 22,
       "name": "Cyclone",
+      "iconNumber": 22,
       "baseDmg": 0,
       "mp": 9,
       "ag": 0,
@@ -23443,6 +23447,7 @@
     "24": {
       "id": 24,
       "name": "Triple Shot",
+      "iconNumber": 24,
       "baseDmg": 50,
       "mp": 3,
       "ag": 0,
@@ -23460,6 +23465,7 @@
     "26": {
       "id": 26,
       "name": "Heal",
+      "iconNumber": 26,
       "baseDmg": 0,
       "mp": 20,
       "ag": 0,
@@ -23478,6 +23484,7 @@
     "41": {
       "id": 41,
       "name": "Twisting Slash",
+      "iconNumber": 41,
       "baseDmg": 0,
       "mp": 10,
       "ag": 10,
@@ -23498,6 +23505,7 @@
     "42": {
       "id": 42,
       "name": "Anger Strike",
+      "iconNumber": 42,
       "baseDmg": 60,
       "mp": 25,
       "ag": 20,
@@ -23517,6 +23525,7 @@
     "61": {
       "id": 61,
       "name": "Fire Burst",
+      "iconNumber": 61,
       "baseDmg": 150,
       "mp": 8,
       "ag": 0,
@@ -23534,6 +23543,7 @@
     "214": {
       "id": 214,
       "name": "Drain Life",
+      "iconNumber": 214,
       "baseDmg": 35,
       "mp": 50,
       "ag": 0,
@@ -23552,6 +23562,7 @@
     "215": {
       "id": 215,
       "name": "Chain Lightning",
+      "iconNumber": 215,
       "baseDmg": 70,
       "mp": 85,
       "ag": 0,

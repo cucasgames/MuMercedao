@@ -1,7 +1,8 @@
-import { bindGuide, addLocalLines, reference } from './localGuide.js?v=1';
+import { skillIcon } from './engine/SkillAssets.js?v=1';
+import { bindGuide, addLocalLines, reference } from './localGuide.js?v=2';
 import * as THREE from '../vendor/three.module.js';
 import { LorenciaTerrain, TERRAIN_SIZE } from './engine/TerrainBuilder.js?v=16';
-import { EntityManager } from './engine/EntityManager.js?v=21';
+import { EntityManager } from './engine/EntityManager.js?v=22';
 import { AudioManager } from './engine/AudioManager.js?v=12';
 import { CharSelectStage } from './engine/CharSelectStage.js?v=20';
 
@@ -200,7 +201,7 @@ class MuWebClient {
 
     async prepareCharacterSelect() {
         const local = reference(this,'local').catch(() => null);
-        this.gameDb ??= await this.getAssetJson('assets/data/game_db.json?v=10');
+        this.gameDb ??= await this.getAssetJson('assets/data/game_db.json?v=11');
         this.localData = await local;
         if (this.localData) {
             for (const category of ['items','skills']) {
@@ -1092,7 +1093,7 @@ class MuWebClient {
                 const name = document.createElement('span');
                 name.className = 'sk-name';
                 name.textContent = skill.name;
-                button.append(name);
+                button.append(skillIcon(skill) || name);
                 const active = c.activeSkillId === sid;
                 button.classList.toggle('active', active);
                 button.setAttribute('aria-pressed', String(active));
@@ -1134,6 +1135,8 @@ class MuWebClient {
             button.dataset.skillId = sid;
             const text = document.createElement('span');
             text.textContent = `${skill.name} · ${skill.mp} MP`;
+            const icon = skillIcon(skill);
+            if (icon) button.append(icon);
             button.append(text);
             this.bindSkillTip(button,skill);
             button.addEventListener('dragstart', e => e.dataTransfer.setData('text/mu-skill-id', String(sid)));
@@ -1150,6 +1153,8 @@ class MuWebClient {
             const skill = current[index] && !usedSkills.has(current[index]) ? this.gameDb.skills[String(current[index])] : null;
             if (skill) usedSkills.add(current[index]);
             button.textContent = `${index + 1} · ${skill?.name || 'Vazio'}`;
+            const slotIcon = skillIcon(skill);
+            if (slotIcon) button.prepend(slotIcon);
             button.addEventListener('dragover', e => e.preventDefault());
             button.addEventListener('drop', e => {
                 e.preventDefault();

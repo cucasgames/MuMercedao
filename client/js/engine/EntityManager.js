@@ -1,3 +1,4 @@
+import { prepareSkillAssets, tripleShot } from './SkillAssets.js?v=1';
 import * as THREE from '../../vendor/three.module.js';
 import {
     fetchBMD,
@@ -85,7 +86,10 @@ export class EntityManager {
             fetch('assets/textures/npc_manifest.json').then(r => r.json()),
         ]);
         this.terrain = terrain;
-        await this.spawnNpcs();
+        await Promise.all([
+            this.spawnNpcs(),
+            prepareSkillAssets(this).catch(error => console.warn('Skill S22',error))
+        ]);
     }
 
     showMoveMarker(tx, ty) {
@@ -576,7 +580,9 @@ export class EntityManager {
             if (player) {
                 const caster = [0, 2, 5].includes(player.data.classId);
                 const id = ev.kind === 'skill' ? (caster ? 155 : 117) : (caster ? 163 : 113);
-                this._strike(player, id, ev.cooldown);
+                const chain = ev.kind === 'skill' && ev.skillId === 215 && this.chainClip;
+                if (chain && !player.actions.has('chain')) player.actions.set('chain',player.mixer.clipAction(chain));
+                this._strike(player, chain ? 'chain' : id, ev.cooldown);
             }
         }
         const now = performance.now();
@@ -619,6 +625,10 @@ export class EntityManager {
     }
 
     _spawnSkillVfx(ev) {
+        if (ev.skillId === 24 && this.arrowTemplate) {
+            tripleShot(this,ev);
+            return;
+        }
         const col = new THREE.Color(ev.color || '#ffaa22');
         const start = this.terrain.tileToWorld(ev.sx, ev.sy, 110);
         const end = this.terrain.tileToWorld(ev.tx, ev.ty, 90);

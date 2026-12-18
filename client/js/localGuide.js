@@ -1,3 +1,4 @@
+import { modelRows, previewModel, closeModel, skillIcon } from './engine/SkillAssets.js?v=1';
 const $ = id => document.getElementById(id);
 const cache = new Map();
 const labels = {
@@ -41,6 +42,15 @@ export function bindGuide(client) {
             group([row.name + (row.id ? '  ·  ' + row.id : '')],'#ffd777');
             group([row.description,row.learn]);
             const active = select.value === 'skills' && client.gameDb?.skills[row.id];
+            if (row.file && row.meshes) {
+                const btn = document.createElement('button');
+                btn.className = 'model-link';
+                btn.textContent = 'Ver modelo';
+                btn.onclick = () => previewModel(btn,row.file);
+                article.append(btn);
+            }
+            const icon = skillIcon(active);
+            if (icon) article.firstElementChild.prepend(icon);
             if (active) group(['Servidor · ' + active.mp + ' MP · ' + active.ag + ' AG · dano base ' + active.baseDmg], '#84e4b1');
             if (row.stats) group([(active ? 'Cliente S22 · ' : '') + Object.entries(row.stats).filter(([key,v]) => v || (active && ['Mana','Damage','AG'].includes(key)))
                 .map(([key,value]) => key==='TwoHand' ? labels[key] : labels[key] + ' ' + value).join(' · ')]);
@@ -54,12 +64,14 @@ export function bindGuide(client) {
         const q = normalize(query.value.trim());
         found = q ? current.filter(row => row.search.includes(q)) : current;
         count.textContent = found.length + ' de ' + current.length;
+        closeModel();
         list.replaceChildren();
         list.scrollTop = loaded = 0;
         append();
     }
     async function load() {
         const id = ++revision, category = select.value;
+        closeModel();
         list.replaceChildren();
         current = [];
         count.textContent = 'Carregando…';
@@ -70,7 +82,7 @@ export function bindGuide(client) {
                 for (const key of Object.keys(guide)) select.add(new Option(key,key));
                 select.dataset.ready = '1';
             }
-            const rows = guide[category] || await reference(client,category);
+            const rows = category === 'models' ? await modelRows() : guide[category] || await reference(client,category);
             if (id !== revision) return;
             current = rows.map(value => {
                 const row = typeof value === 'string' ? {name:value} : value;

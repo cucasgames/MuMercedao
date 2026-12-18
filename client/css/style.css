@@ -903,3 +903,11 @@ input { user-select: text; }
 #class-preview { display:flex; gap:4px; margin:10px 0 5px; }
 #class-preview button { flex:1; cursor:pointer; color:#d6bf91; padding:6px 0; border:1px solid #644c2a; background:#160f0b; font-size:11px; }
 #class-preview button:is(:hover,[aria-pressed=true]) { color:#ffe4a0; background:#581e0d; border-color:#bf8d44; }
+
+.s22-skill-icon { display:inline-block; vertical-align:middle; flex:none; width:20px; height:28px; background:url('../assets/textures/skill/icons.jpg') no-repeat; pointer-events:none; }
+.skill-btn .s22-skill-icon { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); }
+.skill-btn .sk-key { z-index:1; text-shadow:0 1px 2px black,1px 0 1px black; }
+.skill-btn.no-resource .s22-skill-icon { filter:grayscale(1); opacity:.55; }
+.skill-slot-choice .s22-skill-icon, #guide-results .s22-skill-icon { margin-right:7px; }
+#guide-results .model-link { margin-top:6px; padding:4px 10px; background:#311b0f; border:1px solid #856138; color:#ffda86; cursor:pointer; }
+#guide-results .skill-viewer { display:block; width:100%; height:auto; margin-top:6px; background:#0c0b0a; }

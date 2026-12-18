@@ -437,6 +437,80 @@ def convert_players_and_items() -> dict:
     return {"player_parts": len(exported_player), "items": len(exported_items)}
 
 
+def convert_skill_library(node=None):
+    """Export the Skill folder without treating the legacy skill.bmd table as geometry."""
+    from audit_data import read_models, model
+    source = S22_CLIENT / "Skill"
+    models = OUT_CLIENT / "models" / "skill"
+    textures = OUT_CLIENT / "textures" / "skill"
+    directory = OUT_CLIENT / "data"
+    for dest in (models, textures, directory):
+        dest.mkdir(exist_ok=True, parents=True)
+    manifest, library, legacy = {}, {}, []
+    inputs = []
+    for path in sorted(source.rglob("*")):
+        suffix = path.suffix.lower()
+        if suffix == ".bmd":
+            if path.name.lower() == "skill.bmd" and path.parent == source:
+                data = path.read_bytes()
+                if len(data) % 38:
+                    raise ValueError("Unexpected legacy skill table")
+                for off in range(0,len(data),38):
+                    record = bux_convert(data[off:off+38])
+                    name = record[:32].split(b"\0")[0].decode("cp949", "replace")
+                    if name:
+                        legacy.append({"slot":off//38, "name":name, "values":list(record[32:])})
+            else:
+                inputs.append({"src":path, "path":path.relative_to(source).as_posix().lower()})
+        elif suffix in (".ozj",".ozt"):
+            stem = path.stem.lower()
+            ext = ".jpg" if suffix == ".ozj" else ".tga"
+            key = stem + ext
+            if key in manifest:
+                raise ValueError(f"Conflicting Skill texture: {path}")
+            out = stem + (".jpg" if suffix==".ozj" else ".png")
+            convert = convert_ozj_to_jpg if suffix==".ozj" else convert_ozt_to_png
+            convert(path,textures/out)
+            manifest[key] = {"file":out, "alpha":suffix==".ozt"}
+    shared = [S22_CLIENT/n for n in ("Effect","Item/texture","Item","Monster","Object31","NPC","Object1","Object9")]
+    def entries():
+        for row in inputs:
+            yield row,row["src"].read_bytes()
+    for row,plain in read_models(entries(),node):
+        path = row["path"]
+        meta = model(plain)
+        out = models/path
+        out.parent.mkdir(exist_ok=True,parents=True)
+        out.write_bytes(plain)
+        refs = []
+        for tex in parse_bmd_metadata(plain)[4]:
+            key = tex.replace("\\","/").split("/")[-1].strip().lower()
+            if not key:
+                continue
+            if key not in manifest:
+                stem = Path(key).stem
+                other = manifest.get(stem+".jpg") or manifest.get(stem+".tga")
+                if other:
+                    manifest[key] = other
+                else:
+                    fallback = {}
+                    if not convert_texture_for_bmd(key,shared,textures,fallback):
+                        raise ValueError(f"Missing texture {path}: {tex}")
+                    manifest[key] = fallback[stem]
+            refs.append(key)
+        library[path] = {"meshes":meta["malhas"], "bones":meta["ossos"], "actions":meta["acoes"],
+                         "frames":meta["quadros"], "textures":refs}
+    if not inputs or len(inputs)!=len(library):
+        raise ValueError([r for r in inputs if "nota" in r])
+    xml = ET.parse(S22_SERVER/"Skills/SkillList.xml")
+    icons = {el.get("Index"):int(el.get("IconNumber","-1")) for el in xml.iter("Skill")}
+    convert_ozj_to_jpg(S22_CLIENT/"Interface/newui_skill00.OZJ",textures/"icons.jpg")
+    (directory/"skill_library.json").write_text(json.dumps({"models":library,"legacy":legacy,"icons":icons},indent=2),encoding="utf8")
+    (OUT_CLIENT/"textures/skill_manifest.json").write_text(json.dumps(manifest,sort_keys=True),encoding="utf8")
+    print("Skill:",len(library),"models,",len(manifest),"texture keys,",len(legacy),"legacy names")
+    return library
+
+
 def convert_monsters_and_npcs() -> dict:
     print("3/5 Converting Season 22 Lorencia Monsters and NPCs...")
     m_dirs = s22_dirs("Monster")
@@ -851,6 +925,7 @@ def import_igcn_s22_database() -> dict:
         skills[str(sid)] = {
             "id": sid,
             "name": a.get("Name", f"Skill {sid}"),
+            "iconNumber": _int(a,"IconNumber",-1),
             "baseDmg": _int(a, "Damage", 10),
             "mp": max(3, _int(a, "ManaUsage", 10)),
             "ag": max(0, _int(a, "BPUsage", 0)),
@@ -944,6 +1019,7 @@ def main() -> None:
     print("=== MuMercedes 3D — IGCN Season 22 Full Conversion Pipeline ===")
     convert_world1()
     convert_players_and_items()
+    convert_skill_library()
     convert_monsters_and_npcs()
     copy_audio_and_icons()
     import_igcn_s22_database()

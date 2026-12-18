@@ -1,0 +1,3839 @@
+{
+  "models": {
+    "arrow01.bmd": {
+      "meshes": 2,
+      "bones": 2,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "arrow.jpg",
+        "fire01.jpg"
+      ]
+    },
+    "arrowbomb01.bmd": {
+      "meshes": 1,
+      "bones": 15,
+      "actions": 1,
+      "frames": 4,
+      "textures": [
+        "wwe.jpg"
+      ]
+    },
+    "arrowdouble01.bmd": {
+      "meshes": 2,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "crossb.jpg",
+        "ring2.jpg"
+      ]
+    },
+    "arrowimpact.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "bow_b.jpg"
+      ]
+    },
+    "arrowlaser01.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "bow_c.jpg"
+      ]
+    },
+    "arrownature01.bmd": {
+      "meshes": 2,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "bowtt2.jpg",
+        "bowtt.jpg"
+      ]
+    },
+    "arrowsaw01.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "toothed_whee.jpg"
+      ]
+    },
+    "arrowsteel01.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "bow_b.jpg"
+      ]
+    },
+    "arrowthunder01.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "bow_d.jpg"
+      ]
+    },
+    "arrowv01.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "v.jpg"
+      ]
+    },
+    "arrowwing01.bmd": {
+      "meshes": 1,
+      "bones": 13,
+      "actions": 1,
+      "frames": 5,
+      "textures": [
+        "bu009.jpg"
+      ]
+    },
+    "ball01.bmd": {
+      "meshes": 3,
+      "bones": 16,
+      "actions": 1,
+      "frames": 4,
+      "textures": [
+        "ffa1.jpg",
+        "ffa2.jpg",
+        "wwe.jpg"
+      ]
+    },
+    "bigstone01.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "ston1.jpg"
+      ]
+    },
+    "bigstone02.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "ston1.jpg"
+      ]
+    },
+    "blast01.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "ring2.jpg"
+      ]
+    },
+    "blizzard.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "ice.jpg"
+      ]
+    },
+    "bone01.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "bons_particle.jpg"
+      ]
+    },
+    "bone02.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "bons_particle.jpg"
+      ]
+    },
+    "carow.bmd": {
+      "meshes": 1,
+      "bones": 2,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "kcrossb.jpg"
+      ]
+    },
+    "circle01.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "magic_a01.jpg"
+      ]
+    },
+    "circle02.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "magic_a02.jpg"
+      ]
+    },
+    "combo.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "combo3.jpg"
+      ]
+    },
+    "earthquake01.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "fury.jpg"
+      ]
+    },
+    "earthquake02.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "magic_a02.jpg"
+      ]
+    },
+    "earthquake03.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "fury.tga"
+      ]
+    },
+    "earthquake04.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "test_2.jpg"
+      ]
+    },
+    "earthquake05.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "magic_a02.jpg"
+      ]
+    },
+    "earthquake06.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "test_2.tga"
+      ]
+    },
+    "earthquake07.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "test_2.jpg"
+      ]
+    },
+    "earthquake08.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "magic_a02.jpg"
+      ]
+    },
+    "fire01.bmd": {
+      "meshes": 2,
+      "bones": 6,
+      "actions": 1,
+      "frames": 5,
+      "textures": [
+        "fire02.jpg",
+        "fire01.jpg"
+      ]
+    },
+    "flashing.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "magic2.jpg"
+      ]
+    },
+    "ice01.bmd": {
+      "meshes": 1,
+      "bones": 13,
+      "actions": 1,
+      "frames": 6,
+      "textures": [
+        "ice.jpg"
+      ]
+    },
+    "ice02.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "ice.jpg"
+      ]
+    },
+    "inferno01.bmd": {
+      "meshes": 2,
+      "bones": 9,
+      "actions": 1,
+      "frames": 12,
+      "textures": [
+        "ring3.jpg",
+        "ring4.jpg"
+      ]
+    },
+    "kcross.bmd": {
+      "meshes": 2,
+      "bones": 3,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "kcrossb.jpg",
+        "kcteil.jpg"
+      ]
+    },
+    "laser01.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "dragon02.jpg"
+      ]
+    },
+    "magic01.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "magic_b.jpg"
+      ]
+    },
+    "magic02.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "magic_g.jpg"
+      ]
+    },
+    "magiccircle01.bmd": {
+      "meshes": 2,
+      "bones": 6,
+      "actions": 1,
+      "frames": 4,
+      "textures": [
+        "sou01.jpg",
+        "sou02.jpg"
+      ]
+    },
+    "phoenixshield01.bmd": {
+      "meshes": 2,
+      "bones": 39,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "wall01.jpg",
+        "wall02.jpg"
+      ]
+    },
+    "piercing.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "piercing.jpg"
+      ]
+    },
+    "poison01.bmd": {
+      "meshes": 2,
+      "bones": 39,
+      "actions": 1,
+      "frames": 11,
+      "textures": [
+        "wall01.jpg",
+        "wall02.jpg"
+      ]
+    },
+    "protect01.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "curer.jpg"
+      ]
+    },
+    "protect02.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "soul_ba.jpg"
+      ]
+    },
+    "ridingspear01.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "mmn2.jpg"
+      ]
+    },
+    "saw01.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "toothed_whee.jpg"
+      ]
+    },
+    "skeleton01.bmd": {
+      "meshes": 1,
+      "bones": 56,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "bons.jpg"
+      ]
+    },
+    "skeleton02.bmd": {
+      "meshes": 3,
+      "bones": 58,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "bons.jpg",
+        "bons_a2.tga",
+        "bons_a.jpg"
+      ]
+    },
+    "skeleton03.bmd": {
+      "meshes": 2,
+      "bones": 57,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "bons.jpg",
+        "bons_b.jpg"
+      ]
+    },
+    "snow01.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "snow_p.jpg"
+      ]
+    },
+    "snow02.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "snow_p.jpg"
+      ]
+    },
+    "snow03.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "snow_p.jpg"
+      ]
+    },
+    "stone01.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "fire02.jpg"
+      ]
+    },
+    "stone02.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "fire02.jpg"
+      ]
+    },
+    "storm01.bmd": {
+      "meshes": 1,
+      "bones": 7,
+      "actions": 1,
+      "frames": 30,
+      "textures": [
+        "typhoon.jpg"
+      ]
+    },
+    "tail.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "ring2.jpg"
+      ]
+    },
+    "waveforce.bmd": {
+      "meshes": 1,
+      "bones": 2,
+      "actions": 1,
+      "frames": 12,
+      "textures": [
+        "groundeff.jpg"
+      ]
+    },
+    "8cha_arrow.bmd": {
+      "meshes": 4,
+      "bones": 12,
+      "actions": 1,
+      "frames": 10,
+      "textures": [
+        "shockwave2.jpg",
+        "watermark_mono.jpg",
+        "swordeff_mono2line.jpg",
+        "line_gost.jpg"
+      ]
+    },
+    "absolute_gunbow_arrow.bmd": {
+      "meshes": 4,
+      "bones": 9,
+      "actions": 1,
+      "frames": 6,
+      "textures": [
+        "gra.jpg",
+        "absoute_arrows.jpg",
+        "monolines02.jpg",
+        "arrows_lance01.jpg"
+      ]
+    },
+    "absolute_magicp.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "skill_absoulte.jpg"
+      ]
+    },
+    "absolute_magicp2.bmd": {
+      "meshes": 1,
+      "bones": 4,
+      "actions": 1,
+      "frames": 13,
+      "textures": [
+        "gra.jpg"
+      ]
+    },
+    "airforce.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "spie_r.jpg"
+      ]
+    },
+    "angelic_arrows.bmd": {
+      "meshes": 2,
+      "bones": 2,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "angelicarrow_eff.jpg",
+        "arrows_angelic.jpg"
+      ]
+    },
+    "arrow_mastery7s.bmd": {
+      "meshes": 4,
+      "bones": 9,
+      "actions": 1,
+      "frames": 11,
+      "textures": [
+        "elite_monter_ground.jpg",
+        "damage01mono.jpg",
+        "swordeff_mono2_temp.jpg",
+        "black_gold_crom05.jpg"
+      ]
+    },
+    "arrow_spark.bmd": {
+      "meshes": 1,
+      "bones": 3,
+      "actions": 1,
+      "frames": 4,
+      "textures": [
+        "smoke02.tga"
+      ]
+    },
+    "arrowsre01.bmd": {
+      "meshes": 0,
+      "bones": 10,
+      "actions": 1,
+      "frames": 11,
+      "textures": []
+    },
+    "arrowsre02.bmd": {
+      "meshes": 1,
+      "bones": 2,
+      "actions": 1,
+      "frames": 11,
+      "textures": [
+        "swordeffor2.jpg"
+      ]
+    },
+    "arrowsre03.bmd": {
+      "meshes": 1,
+      "bones": 3,
+      "actions": 1,
+      "frames": 11,
+      "textures": [
+        "macardk.jpg"
+      ]
+    },
+    "arrowsre04.bmd": {
+      "meshes": 1,
+      "bones": 6,
+      "actions": 1,
+      "frames": 11,
+      "textures": [
+        "jointspirit03.tga"
+      ]
+    },
+    "arrowsre05.bmd": {
+      "meshes": 1,
+      "bones": 2,
+      "actions": 1,
+      "frames": 11,
+      "textures": [
+        "swordeffor2.jpg"
+      ]
+    },
+    "arrowsrefill.bmd": {
+      "meshes": 1,
+      "bones": 4,
+      "actions": 1,
+      "frames": 7,
+      "textures": [
+        "jointspirit03.tga"
+      ]
+    },
+    "aurora.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "monster81_r.jpg"
+      ]
+    },
+    "blood_stom_big.bmd": {
+      "meshes": 1,
+      "bones": 9,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "blood_stomsword.jpg"
+      ]
+    },
+    "blood_stom_small.bmd": {
+      "meshes": 1,
+      "bones": 5,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "blood_stomsword.jpg"
+      ]
+    },
+    "blood_storm_sword.bmd": {
+      "meshes": 2,
+      "bones": 62,
+      "actions": 1,
+      "frames": 41,
+      "textures": [
+        "blood_stomswing.jpg",
+        "blood_stomsword.jpg"
+      ]
+    },
+    "bloodangel_bow_arrow.bmd": {
+      "meshes": 3,
+      "bones": 2,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "blood_angel_arrow.jpg",
+        "gra.jpg",
+        "flamestani.jpg"
+      ]
+    },
+    "blue_eyebow_stand_arrow.bmd": {
+      "meshes": 3,
+      "bones": 5,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "ice_type02.jpg",
+        "eyejam_r.jpg",
+        "blue_eyearrow.tga"
+      ]
+    },
+    "bossrock.bmd": {
+      "meshes": 1,
+      "bones": 148,
+      "actions": 1,
+      "frames": 26,
+      "textures": [
+        "bossrock1.jpg"
+      ]
+    },
+    "bossrocklight.bmd": {
+      "meshes": 1,
+      "bones": 9,
+      "actions": 1,
+      "frames": 26,
+      "textures": [
+        "bossrocklight_r.jpg"
+      ]
+    },
+    "boswind.bmd": {
+      "meshes": 3,
+      "bones": 30,
+      "actions": 1,
+      "frames": 11,
+      "textures": [
+        "clouds2.jpg",
+        "wind01.jpg",
+        "windline.jpg"
+      ]
+    },
+    "cart_water.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "ground_bluegreen.jpg"
+      ]
+    },
+    "cart_water2.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "ground_bluegreen.jpg"
+      ]
+    },
+    "chain_lightning_ani.bmd": {
+      "meshes": 0,
+      "bones": 51,
+      "actions": 1,
+      "frames": 10,
+      "textures": []
+    },
+    "cw_bow_skill.bmd": {
+      "meshes": 1,
+      "bones": 2,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "eff.jpg"
+      ]
+    },
+    "dark_blast_stone.bmd": {
+      "meshes": 4,
+      "bones": 4,
+      "actions": 1,
+      "frames": 12,
+      "textures": [
+        "swordeff_mono2.jpg",
+        "impack03.jpg",
+        "volcano_stone.jpg",
+        "macardkmono.jpg"
+      ]
+    },
+    "darkangel_bow_arrow.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "darkangel_bowb.jpg"
+      ]
+    },
+    "darkfirescrem01.bmd": {
+      "meshes": 2,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "motion_blurr.jpg",
+        "swordeffor2.jpg"
+      ]
+    },
+    "darkfirescrem01_green.bmd": {
+      "meshes": 2,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "motion_mono.jpg",
+        "swordeffor2.jpg"
+      ]
+    },
+    "darkfirescrem02.bmd": {
+      "meshes": 1,
+      "bones": 5,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "chainring3.tga"
+      ]
+    },
+    "darkhorse.bmd": {
+      "meshes": 13,
+      "bones": 60,
+      "actions": 11,
+      "frames": 181,
+      "textures": [
+        "dkfurop.tga",
+        "dkfrontleg.jpg",
+        "dkhead2.jpg",
+        "dkhip.jpg",
+        "dksaddle.jpg",
+        "dkbackleg.jpg",
+        "dkneck.jpg",
+        "dkfrontshd.jpg",
+        "dkhorsebase.jpg",
+        "dkfrontleg2.jpg",
+        "dkbackleg2.jpg",
+        "dkheadwing.jpg",
+        "dkneck2.jpg"
+      ]
+    },
+    "darklordskill.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "kings_r.jpg"
+      ]
+    },
+    "darkspirit.bmd": {
+      "meshes": 5,
+      "bones": 77,
+      "actions": 4,
+      "frames": 18,
+      "textures": [
+        "dkthreebody.jpg",
+        "dkswing.jpg",
+        "dkonebody.jpg",
+        "dksbody.tga",
+        "foot.jpg"
+      ]
+    },
+    "darkwing_hetachi.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "wing_hetachi2.jpg"
+      ]
+    },
+    "deathsp_eff.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "e3.tga"
+      ]
+    },
+    "desair.bmd": {
+      "meshes": 1,
+      "bones": 11,
+      "actions": 1,
+      "frames": 8,
+      "textures": [
+        "dark_skill01.jpg"
+      ]
+    },
+    "devilcrossbow_arrow.bmd": {
+      "meshes": 3,
+      "bones": 2,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "devil_arrow.jpg",
+        "devilcrossbowchok.jpg",
+        "gra.jpg"
+      ]
+    },
+    "divine_horse.bmd": {
+      "meshes": 4,
+      "bones": 117,
+      "actions": 4,
+      "frames": 30,
+      "textures": [
+        "divinehorse_01.jpg",
+        "divinehorse_03.jpg",
+        "divinehorse_4.tga",
+        "divinehorse_02.jpg"
+      ]
+    },
+    "divinespirit_n.bmd": {
+      "meshes": 1,
+      "bones": 73,
+      "actions": 2,
+      "frames": 9,
+      "textures": [
+        "divine_raven.jpg"
+      ]
+    },
+    "divinespirit_r1.bmd": {
+      "meshes": 1,
+      "bones": 73,
+      "actions": 2,
+      "frames": 9,
+      "textures": [
+        "divine_raven_rare1.jpg"
+      ]
+    },
+    "divinespirit_r2.bmd": {
+      "meshes": 1,
+      "bones": 73,
+      "actions": 2,
+      "frames": 9,
+      "textures": [
+        "divine_raven_rare2.jpg"
+      ]
+    },
+    "dragonhead.bmd": {
+      "meshes": 1,
+      "bones": 7,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "drhead.jpg"
+      ]
+    },
+    "earth_prison_tower.bmd": {
+      "meshes": 1,
+      "bones": 10,
+      "actions": 1,
+      "frames": 71,
+      "textures": [
+        "earthprison.jpg"
+      ]
+    },
+    "elf_skill.bmd": {
+      "meshes": 2,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "motion_blur.jpg",
+        "swordeff.jpg"
+      ]
+    },
+    "eventroofe.bmd": {
+      "meshes": 1,
+      "bones": 51,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "maskingstone.jpg"
+      ]
+    },
+    "eventshild.bmd": {
+      "meshes": 1,
+      "bones": 2,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "cloudlight2.jpg"
+      ]
+    },
+    "eventsungmul.bmd": {
+      "meshes": 2,
+      "bones": 3,
+      "actions": 1,
+      "frames": 11,
+      "textures": [
+        "lava.jpg",
+        "hollstone.tga"
+      ]
+    },
+    "fan.bmd": {
+      "meshes": 2,
+      "bones": 2,
+      "actions": 1,
+      "frames": 11,
+      "textures": [
+        "bu_1.jpg",
+        "bu.tga"
+      ]
+    },
+    "fenril_black.bmd": {
+      "meshes": 2,
+      "bones": 58,
+      "actions": 6,
+      "frames": 69,
+      "textures": [
+        "fenril02.jpg",
+        "fenril_black.jpg"
+      ]
+    },
+    "fenril_blue.bmd": {
+      "meshes": 2,
+      "bones": 58,
+      "actions": 6,
+      "frames": 69,
+      "textures": [
+        "fenril02.jpg",
+        "fenril_blue.jpg"
+      ]
+    },
+    "fenril_gold.bmd": {
+      "meshes": 2,
+      "bones": 58,
+      "actions": 6,
+      "frames": 69,
+      "textures": [
+        "panril_golden.jpg",
+        "panril03.jpg"
+      ]
+    },
+    "fenril_red.bmd": {
+      "meshes": 2,
+      "bones": 58,
+      "actions": 6,
+      "frames": 69,
+      "textures": [
+        "fenril02.jpg",
+        "fenril_red.jpg"
+      ]
+    },
+    "fenrir_black.bmd": {
+      "meshes": 2,
+      "bones": 59,
+      "actions": 8,
+      "frames": 92,
+      "textures": [
+        "fenril02.jpg",
+        "fenril_black.jpg"
+      ]
+    },
+    "fenrir_blue.bmd": {
+      "meshes": 2,
+      "bones": 59,
+      "actions": 8,
+      "frames": 92,
+      "textures": [
+        "fenril02.jpg",
+        "fenril_blue.jpg"
+      ]
+    },
+    "fenrir_gold.bmd": {
+      "meshes": 2,
+      "bones": 59,
+      "actions": 8,
+      "frames": 92,
+      "textures": [
+        "panril_golden.jpg",
+        "panril03.jpg"
+      ]
+    },
+    "fenrir_red.bmd": {
+      "meshes": 2,
+      "bones": 59,
+      "actions": 8,
+      "frames": 92,
+      "textures": [
+        "fenril02.jpg",
+        "fenril_red.jpg"
+      ]
+    },
+    "fiercelion.bmd": {
+      "meshes": 4,
+      "bones": 161,
+      "actions": 5,
+      "frames": 42,
+      "textures": [
+        "hs_fiercelion01b.jpg",
+        "hs_fiercelion02b.tga",
+        "hs_fiercelion04b.jpg",
+        "hs_fiercelion03.jpg"
+      ]
+    },
+    "fiercelionr.bmd": {
+      "meshes": 4,
+      "bones": 161,
+      "actions": 5,
+      "frames": 42,
+      "textures": [
+        "hs_fiercelion01r.jpg",
+        "hs_fiercelion02r.tga",
+        "hs_fiercelion04r.jpg",
+        "hs_fiercelion03r.jpg"
+      ]
+    },
+    "fire_blood.bmd": {
+      "meshes": 0,
+      "bones": 5,
+      "actions": 1,
+      "frames": 13,
+      "textures": []
+    },
+    "flybigstone1.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "hugerock02.jpg"
+      ]
+    },
+    "flybigstone2.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "thor.jpg"
+      ]
+    },
+    "flysmallstone1.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "thor.jpg"
+      ]
+    },
+    "flysmallstone2.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "thor.jpg"
+      ]
+    },
+    "gamble_arrows01.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "lightning2.jpg"
+      ]
+    },
+    "gatepart1.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "gate.jpg"
+      ]
+    },
+    "gatepart2.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "gate.jpg"
+      ]
+    },
+    "gatepart3.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "gate.jpg"
+      ]
+    },
+    "geosphere01.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "watermark_mono2.jpg"
+      ]
+    },
+    "ghost_horse.bmd": {
+      "meshes": 8,
+      "bones": 108,
+      "actions": 8,
+      "frames": 57,
+      "textures": [
+        "ghost_horse_emissive.jpg",
+        "ghost_horse_eye.jpg",
+        "ghost_horse_body.jpg",
+        "ghost_horse_armor.jpg",
+        "ghost_horse_tail.jpg",
+        "ghoshorsemark_r.jpg",
+        "gra3.jpg",
+        "ghoshorsemark2_r.jpg"
+      ]
+    },
+    "giant_darkwizard_01.bmd": {
+      "meshes": 5,
+      "bones": 112,
+      "actions": 8,
+      "frames": 64,
+      "textures": [
+        "giant_darkw_blue.jpg",
+        "giant_darkw_brown.jpg",
+        "giant_darkw_neon.jpg",
+        "swordeff_mono.jpg",
+        "swordeffor2.jpg"
+      ]
+    },
+    "giant_elf_01.bmd": {
+      "meshes": 4,
+      "bones": 112,
+      "actions": 8,
+      "frames": 63,
+      "textures": [
+        "giant_elf_white.jpg",
+        "giant_elf_brown.jpg",
+        "giant_elf_neon.jpg",
+        "swordeff2_blue.jpg"
+      ]
+    },
+    "giant_growlancer_01.bmd": {
+      "meshes": 6,
+      "bones": 116,
+      "actions": 8,
+      "frames": 64,
+      "textures": [
+        "giant_growlancer_brown.jpg",
+        "giant_growlancer_red.jpg",
+        "giant_growlancer_neon.jpg",
+        "giant_growlancer_jewel.jpg",
+        "swordeff_mono.jpg",
+        "swordeffor2.jpg"
+      ]
+    },
+    "golem_stone.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "stonegolem.jpg"
+      ]
+    },
+    "griffs_ride.bmd": {
+      "meshes": 2,
+      "bones": 95,
+      "actions": 5,
+      "frames": 52,
+      "textures": [
+        "bird_wing_green1.tga",
+        "brid2_body_50green.jpg"
+      ]
+    },
+    "griffsup_ride.bmd": {
+      "meshes": 2,
+      "bones": 87,
+      "actions": 5,
+      "frames": 52,
+      "textures": [
+        "bird_body_green.jpg",
+        "bird_wing_green1.tga"
+      ]
+    },
+    "groundcrystal.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "battma.jpg"
+      ]
+    },
+    "groundstone.bmd": {
+      "meshes": 2,
+      "bones": 3,
+      "actions": 1,
+      "frames": 5,
+      "textures": [
+        "dhorss.jpg",
+        "dhorss_r.jpg"
+      ]
+    },
+    "groundstone2.bmd": {
+      "meshes": 2,
+      "bones": 3,
+      "actions": 1,
+      "frames": 5,
+      "textures": [
+        "dhorss.jpg",
+        "dhorss_r.jpg"
+      ]
+    },
+    "hcandyblue.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "hcnadys.jpg"
+      ]
+    },
+    "hcandyorange.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "hcnadys.jpg"
+      ]
+    },
+    "hcandyred.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "hcnadys.jpg"
+      ]
+    },
+    "hcandyyellow.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "hcnadys.jpg"
+      ]
+    },
+    "hellgate.bmd": {
+      "meshes": 2,
+      "bones": 9,
+      "actions": 1,
+      "frames": 11,
+      "textures": [
+        "hellgate.jpg",
+        "hellgate_r.jpg"
+      ]
+    },
+    "hendlight01.bmd": {
+      "meshes": 2,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "eff_lightinga03.jpg",
+        "blast2_r.jpg"
+      ]
+    },
+    "hendlight02.bmd": {
+      "meshes": 2,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "eff_lightinga03.jpg",
+        "blast2_r.jpg"
+      ]
+    },
+    "hhobak.bmd": {
+      "meshes": 2,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "jack01.jpg",
+        "jack03.jpg"
+      ]
+    },
+    "holyangelbowarrow.bmd": {
+      "meshes": 5,
+      "bones": 8,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "blood_angel_arrow.jpg",
+        "holyangelbow_r.jpg",
+        "force_pillar.jpg",
+        "monolines02.jpg",
+        "line_fire.jpg"
+      ]
+    },
+    "hs_soularcherbow_arrow.bmd": {
+      "meshes": 5,
+      "bones": 7,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "hs_soularcherbowb01.jpg",
+        "hs_soularcherbowb02.jpg",
+        "motion_blur_r2.jpg",
+        "lava.jpg",
+        "lighting_mega01.jpg"
+      ]
+    },
+    "hstar.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "jack03.jpg"
+      ]
+    },
+    "ice_blood.bmd": {
+      "meshes": 0,
+      "bones": 7,
+      "actions": 1,
+      "frames": 13,
+      "textures": []
+    },
+    "icedragon.bmd": {
+      "meshes": 3,
+      "bones": 150,
+      "actions": 8,
+      "frames": 55,
+      "textures": [
+        "hs_2guadianicea01.jpg",
+        "hs_2guadianicea02.tga",
+        "hs_2guadianicea01_wing.jpg"
+      ]
+    },
+    "icedragon_rare.bmd": {
+      "meshes": 3,
+      "bones": 150,
+      "actions": 8,
+      "frames": 55,
+      "textures": [
+        "hs_2guadianiceb01.jpg",
+        "hs_2guadianiceb02.tga",
+        "hs_2guadianiceb01_wing.jpg"
+      ]
+    },
+    "illusionist.bmd": {
+      "meshes": 3,
+      "bones": 51,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "illusionist.jpg",
+        "illusionistcloth.tga",
+        "maskingstone.jpg"
+      ]
+    },
+    "impact_force.bmd": {
+      "meshes": 3,
+      "bones": 3,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "magic_ground1.jpg",
+        "shockwave2.jpg",
+        "ground_star.jpg"
+      ]
+    },
+    "impact_force02.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "monolines02.jpg"
+      ]
+    },
+    "imperial_arrow.bmd": {
+      "meshes": 6,
+      "bones": 23,
+      "actions": 1,
+      "frames": 8,
+      "textures": [
+        "mzine_03.jpg",
+        "eyejam_r.jpg",
+        "cha_larrow2.jpg",
+        "gra2_2.jpg",
+        "force_pillar.jpg",
+        "alpha_light2.jpg"
+      ]
+    },
+    "jack.bmd": {
+      "meshes": 4,
+      "bones": 51,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "jack04.jpg",
+        "jack01.jpg",
+        "jack02.jpg",
+        "jack03_r.jpg"
+      ]
+    },
+    "javelin.bmd": {
+      "meshes": 2,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "pyochang.jpg",
+        "pyochang_r.jpg"
+      ]
+    },
+    "lacearrow.bmd": {
+      "meshes": 2,
+      "bones": 4,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "nfb_r.jpg",
+        "nfb.jpg"
+      ]
+    },
+    "lagul_head.bmd": {
+      "meshes": 2,
+      "bones": 2,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "lagulpinna.jpg",
+        "lagulbody.jpg"
+      ]
+    },
+    "leviathan.bmd": {
+      "meshes": 2,
+      "bones": 41,
+      "actions": 5,
+      "frames": 38,
+      "textures": [
+        "leviathan_001.jpg",
+        "leviathan_002.jpg"
+      ]
+    },
+    "leviathan_rare.bmd": {
+      "meshes": 2,
+      "bones": 41,
+      "actions": 5,
+      "frames": 38,
+      "textures": [
+        "leviathan_001_rare.jpg",
+        "leviathan_002_rare.jpg"
+      ]
+    },
+    "lightning_arrow.bmd": {
+      "meshes": 4,
+      "bones": 9,
+      "actions": 1,
+      "frames": 10,
+      "textures": [
+        "lightning_arrow_r.jpg",
+        "lightning_arrow_01.jpg",
+        "elec_light.jpg",
+        "gsw_line.jpg"
+      ]
+    },
+    "m_piercing.bmd": {
+      "meshes": 2,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "strongp_r.jpg",
+        "piercing.jpg"
+      ]
+    },
+    "m_sword_effect.bmd": {
+      "meshes": 0,
+      "bones": 15,
+      "actions": 1,
+      "frames": 11,
+      "textures": []
+    },
+    "m_sword_effect01.bmd": {
+      "meshes": 0,
+      "bones": 13,
+      "actions": 1,
+      "frames": 11,
+      "textures": []
+    },
+    "m_sword_effect02.bmd": {
+      "meshes": 0,
+      "bones": 12,
+      "actions": 1,
+      "frames": 17,
+      "textures": []
+    },
+    "m_sword_effect03.bmd": {
+      "meshes": 0,
+      "bones": 13,
+      "actions": 1,
+      "frames": 23,
+      "textures": []
+    },
+    "m_waves.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "combo3.jpg"
+      ]
+    },
+    "magic_ground1_4.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "magic_ground1_4red.jpg"
+      ]
+    },
+    "magma_horse.bmd": {
+      "meshes": 1,
+      "bones": 53,
+      "actions": 8,
+      "frames": 75,
+      "textures": [
+        "magma_horse_01.jpg"
+      ]
+    },
+    "magum_line.bmd": {
+      "meshes": 2,
+      "bones": 5,
+      "actions": 1,
+      "frames": 31,
+      "textures": [
+        "blur02_mono_long.jpg",
+        "monolines.jpg"
+      ]
+    },
+    "manarune.bmd": {
+      "meshes": 2,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "swallmana_r.jpg",
+        "swallrune.jpg"
+      ]
+    },
+    "manyflag.bmd": {
+      "meshes": 2,
+      "bones": 22,
+      "actions": 1,
+      "frames": 12,
+      "textures": [
+        "pawang.jpg",
+        "pawang.tga"
+      ]
+    },
+    "matery_bow6_arrow.bmd": {
+      "meshes": 3,
+      "bones": 9,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "mastery_spear306.jpg",
+        "mastery_spear206.jpg",
+        "mastery_arrow6.jpg"
+      ]
+    },
+    "mayastone01.bmd": {
+      "meshes": 2,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "maskingstone.jpg",
+        "hollstone.tga"
+      ]
+    },
+    "mayastone02.bmd": {
+      "meshes": 1,
+      "bones": 2,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "maskingstone.jpg"
+      ]
+    },
+    "mayastone03.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "maskingstone.jpg"
+      ]
+    },
+    "mayastone04.bmd": {
+      "meshes": 2,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "maskingstone.jpg",
+        "hollstone.tga"
+      ]
+    },
+    "mayastone05.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "maskingstone.jpg"
+      ]
+    },
+    "mayastonebluefire.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "fantab.jpg"
+      ]
+    },
+    "mayatonedo.bmd": {
+      "meshes": 3,
+      "bones": 49,
+      "actions": 1,
+      "frames": 11,
+      "textures": [
+        "clouds2.jpg",
+        "wind01.jpg",
+        "windline.jpg"
+      ]
+    },
+    "musign.bmd": {
+      "meshes": 1,
+      "bones": 3,
+      "actions": 1,
+      "frames": 5,
+      "textures": [
+        "musign.jpg"
+      ]
+    },
+    "nell_nifegrund01.bmd": {
+      "meshes": 2,
+      "bones": 2,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "fury.jpg",
+        "bossrocklight_r.jpg"
+      ]
+    },
+    "nell_nifegrund02.bmd": {
+      "meshes": 2,
+      "bones": 2,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "test2.jpg",
+        "bossrocklight_r.jpg"
+      ]
+    },
+    "nell_nifegrund03.bmd": {
+      "meshes": 2,
+      "bones": 2,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "test2.jpg",
+        "bossrocklight_r.jpg"
+      ]
+    },
+    "nelleff_nife01.bmd": {
+      "meshes": 2,
+      "bones": 2,
+      "actions": 1,
+      "frames": 6,
+      "textures": [
+        "maskreta01.jpg",
+        "gra.jpg"
+      ]
+    },
+    "nelleff_nife02.bmd": {
+      "meshes": 2,
+      "bones": 16,
+      "actions": 1,
+      "frames": 6,
+      "textures": [
+        "maskreta01.jpg",
+        "gra.jpg"
+      ]
+    },
+    "nelleff_nife03.bmd": {
+      "meshes": 2,
+      "bones": 24,
+      "actions": 1,
+      "frames": 6,
+      "textures": [
+        "maskreta01.jpg",
+        "gra.jpg"
+      ]
+    },
+    "nightmaresum.bmd": {
+      "meshes": 1,
+      "bones": 3,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "macardkmono.jpg"
+      ]
+    },
+    "nillsohwanz.bmd": {
+      "meshes": 2,
+      "bones": 11,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "maskreta01.jpg",
+        "maskreta03.tga"
+      ]
+    },
+    "nova_arrow_sim01.bmd": {
+      "meshes": 4,
+      "bones": 8,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "eyejam_r.jpg",
+        "effect_arrow_shot01.jpg",
+        "bostar3_r.jpg",
+        "swordeff_mono2.jpg"
+      ]
+    },
+    "nova_arrow_sim02.bmd": {
+      "meshes": 2,
+      "bones": 9,
+      "actions": 1,
+      "frames": 15,
+      "textures": [
+        "effect_arrow_shot01.jpg",
+        "magum_arrows.jpg"
+      ]
+    },
+    "phoenix.bmd": {
+      "meshes": 1,
+      "bones": 9,
+      "actions": 1,
+      "frames": 9,
+      "textures": [
+        "phoenix.jpg"
+      ]
+    },
+    "pierpart.bmd": {
+      "meshes": 2,
+      "bones": 2,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "m_piercing.tga",
+        "m_piercing02.tga"
+      ]
+    },
+    "poison_arrow.bmd": {
+      "meshes": 0,
+      "bones": 13,
+      "actions": 1,
+      "frames": 19,
+      "textures": []
+    },
+    "poison_arrow01.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "sharke_arrows.jpg"
+      ]
+    },
+    "pon_ride.bmd": {
+      "meshes": 2,
+      "bones": 95,
+      "actions": 5,
+      "frames": 52,
+      "textures": [
+        "bird_wing_yellow.tga",
+        "bird2_body_50yellow.jpg"
+      ]
+    },
+    "ponup_ride.bmd": {
+      "meshes": 2,
+      "bones": 87,
+      "actions": 5,
+      "frames": 52,
+      "textures": [
+        "bird_body_yellow.jpg",
+        "bird_wing_yellow.tga"
+      ]
+    },
+    "protectguild.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "apple.jpg"
+      ]
+    },
+    "rare_shiningtails.bmd": {
+      "meshes": 4,
+      "bones": 168,
+      "actions": 5,
+      "frames": 54,
+      "textures": [
+        "rare_shiningtails_4.jpg",
+        "rare_shiningtails_2.tga",
+        "rare_shiningtails_1.jpg",
+        "rare_shiningtails_3.jpg"
+      ]
+    },
+    "reaper.bmd": {
+      "meshes": 5,
+      "bones": 181,
+      "actions": 9,
+      "frames": 75,
+      "textures": [
+        "ebbone2.tga",
+        "ebbone.tga",
+        "eyecoloreffect_r.jpg",
+        "dead_scythe02.jpg",
+        "dead_scythe01.jpg"
+      ]
+    },
+    "reaperhead.bmd": {
+      "meshes": 2,
+      "bones": 5,
+      "actions": 1,
+      "frames": 13,
+      "textures": [
+        "mini_headdead.jpg",
+        "cratered_render.jpg"
+      ]
+    },
+    "rhino.bmd": {
+      "meshes": 4,
+      "bones": 108,
+      "actions": 8,
+      "frames": 88,
+      "textures": [
+        "rhino_01.jpg",
+        "rhino_03.jpg",
+        "rhino_02.jpg",
+        "gra3.jpg"
+      ]
+    },
+    "rhino_rare.bmd": {
+      "meshes": 4,
+      "bones": 108,
+      "actions": 8,
+      "frames": 88,
+      "textures": [
+        "rhino_rare_01.jpg",
+        "rhino_rare_03.jpg",
+        "rhino_rare_02.jpg",
+        "gra3.jpg"
+      ]
+    },
+    "rider01.bmd": {
+      "meshes": 2,
+      "bones": 24,
+      "actions": 8,
+      "frames": 50,
+      "textures": [
+        "unicon.jpg",
+        "unicon01.tga"
+      ]
+    },
+    "rider02.bmd": {
+      "meshes": 2,
+      "bones": 73,
+      "actions": 12,
+      "frames": 89,
+      "textures": [
+        "rdgon.jpg",
+        "rdgonw.tga"
+      ]
+    },
+    "ring.bmd": {
+      "meshes": 2,
+      "bones": 2,
+      "actions": 1,
+      "frames": 7,
+      "textures": [
+        "eventgirl_race.tga",
+        "eventgirl_bell.jpg"
+      ]
+    },
+    "rippen_ride.bmd": {
+      "meshes": 2,
+      "bones": 95,
+      "actions": 5,
+      "frames": 52,
+      "textures": [
+        "bird_wing_1.tga",
+        "bird2_body_50.jpg"
+      ]
+    },
+    "rippenup_ride.bmd": {
+      "meshes": 2,
+      "bones": 87,
+      "actions": 5,
+      "frames": 52,
+      "textures": [
+        "bird_body.jpg",
+        "bird_wing_1.tga"
+      ]
+    },
+    "sackminer_stone01.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "orepotorc_crystal.jpg"
+      ]
+    },
+    "sackminer_stone02.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "orepotorc_crystal.jpg"
+      ]
+    },
+    "sahatail.bmd": {
+      "meshes": 2,
+      "bones": 4,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "firemutt.jpg",
+        "sahaffur.tga"
+      ]
+    },
+    "santa.bmd": {
+      "meshes": 5,
+      "bones": 51,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "evengirl_body.jpg",
+        "red_tree.jpg",
+        "gold_tree.jpg",
+        "eventgirl_race.tga",
+        "eventgirl_ribon.jpg"
+      ]
+    },
+    "scytheeffani01.bmd": {
+      "meshes": 0,
+      "bones": 12,
+      "actions": 1,
+      "frames": 11,
+      "textures": []
+    },
+    "scytheeffani02.bmd": {
+      "meshes": 0,
+      "bones": 10,
+      "actions": 1,
+      "frames": 17,
+      "textures": []
+    },
+    "scytheeffani03.bmd": {
+      "meshes": 0,
+      "bones": 21,
+      "actions": 1,
+      "frames": 17,
+      "textures": []
+    },
+    "seamanfx.bmd": {
+      "meshes": 2,
+      "bones": 4,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "seamanfx2.jpg",
+        "seamanfx3.jpg"
+      ]
+    },
+    "shiningtails.bmd": {
+      "meshes": 4,
+      "bones": 162,
+      "actions": 5,
+      "frames": 54,
+      "textures": [
+        "shiningtails_1.jpg",
+        "shiningtails_4.jpg",
+        "shiningtails_2.tga",
+        "shiningtails_3.jpg"
+      ]
+    },
+    "shock_wave_plan.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "shockwave.jpg"
+      ]
+    },
+    "silpheedskill.bmd": {
+      "meshes": 1,
+      "bones": 131,
+      "actions": 1,
+      "frames": 14,
+      "textures": [
+        "msword02_r.jpg"
+      ]
+    },
+    "sketbows_arrows.bmd": {
+      "meshes": 2,
+      "bones": 8,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "gra.jpg",
+        "damage01mono.jpg"
+      ]
+    },
+    "skinshell.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "chrome01.jpg"
+      ]
+    },
+    "skull.bmd": {
+      "meshes": 1,
+      "bones": 4,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "skt.jpg"
+      ]
+    },
+    "summon_lagul.bmd": {
+      "meshes": 3,
+      "bones": 86,
+      "actions": 1,
+      "frames": 13,
+      "textures": [
+        "lagulbody.jpg",
+        "lagulpinna.jpg",
+        "watermarkhik01.jpg"
+      ]
+    },
+    "summon_neil.bmd": {
+      "meshes": 3,
+      "bones": 94,
+      "actions": 1,
+      "frames": 13,
+      "textures": [
+        "maskreta01.jpg",
+        "gra.jpg",
+        "maskreta03.tga"
+      ]
+    },
+    "summon_sahamutt.bmd": {
+      "meshes": 2,
+      "bones": 62,
+      "actions": 2,
+      "frames": 30,
+      "textures": [
+        "firemutt.jpg",
+        "sahaffur.tga"
+      ]
+    },
+    "swordforce.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "knightst.jpg"
+      ]
+    },
+    "taurus.bmd": {
+      "meshes": 5,
+      "bones": 179,
+      "actions": 5,
+      "frames": 31,
+      "textures": [
+        "hs_taurosg01.jpg",
+        "hs_taurosg03.jpg",
+        "hs_taurosg04.jpg",
+        "hs_taurosg06.jpg",
+        "hs_taurosg02.tga"
+      ]
+    },
+    "taurus_rare.bmd": {
+      "meshes": 5,
+      "bones": 179,
+      "actions": 5,
+      "frames": 31,
+      "textures": [
+        "hs_taurosgr01.jpg",
+        "hs_taurosgr03.jpg",
+        "hs_taurosgr04.jpg",
+        "hs_taurosgr06.jpg",
+        "hs_taurosgr02.tga"
+      ]
+    },
+    "towergateplane.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "towergateplane_r.jpg"
+      ]
+    },
+    "unitedsoldier.bmd": {
+      "meshes": 2,
+      "bones": 51,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "unitedsoldier.jpg",
+        "maskingstone.jpg"
+      ]
+    },
+    "unitedsoldier_renew.bmd": {
+      "meshes": 2,
+      "bones": 51,
+      "actions": 0,
+      "frames": 0,
+      "textures": [
+        "r_unitedsoldier.jpg",
+        "r_unitedsoldier_wing.tga"
+      ]
+    },
+    "ur.bmd": {
+      "meshes": 7,
+      "bones": 142,
+      "actions": 5,
+      "frames": 40,
+      "textures": [
+        "urseal.jpg",
+        "ursh.jpg",
+        "goms5cha_01.jpg",
+        "goms5cha_04.jpg",
+        "goms5cha_03.jpg",
+        "gom5cha_saddle.jpg",
+        "goms5cha_02_ped1.jpg"
+      ]
+    },
+    "urup.bmd": {
+      "meshes": 8,
+      "bones": 142,
+      "actions": 5,
+      "frames": 40,
+      "textures": [
+        "urseal2.jpg",
+        "ursh_gold.jpg",
+        "goms5cha_01_white.jpg",
+        "goms5cha_04_red.jpg",
+        "goms5cha_03_gold.jpg",
+        "goms5cha_03.jpg",
+        "gom5cha_saddle_gold.jpg",
+        "goms5cha_02_red.jpg"
+      ]
+    },
+    "wallstone1.bmd": {
+      "meshes": 3,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "castlegate02.jpg",
+        "cswalltop.jpg",
+        "castlegatehide.jpg"
+      ]
+    },
+    "wallstone2.bmd": {
+      "meshes": 3,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "castlegate02.jpg",
+        "cswalltop.jpg",
+        "castlegatehide.jpg"
+      ]
+    },
+    "wolfpetvehicle.bmd": {
+      "meshes": 2,
+      "bones": 40,
+      "actions": 5,
+      "frames": 59,
+      "textures": [
+        "wolfpetvehiclea.jpg",
+        "wolfpetvehicleaalpha.tga"
+      ]
+    },
+    "wolfpetvehicle_evol.bmd": {
+      "meshes": 2,
+      "bones": 40,
+      "actions": 5,
+      "frames": 59,
+      "textures": [
+        "wolfpetvehicleb.jpg",
+        "wolfpetvehicleaalpha.tga"
+      ]
+    },
+    "woositone.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "stone01.jpg"
+      ]
+    },
+    "xmasebox.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "xmaseffitemx.jpg"
+      ]
+    },
+    "xmasecandy.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "xmaseffitemx.jpg"
+      ]
+    },
+    "xmaseicehart.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "blast2_r.jpg"
+      ]
+    },
+    "xmasetree.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "xmaseffitemx.jpg"
+      ]
+    },
+    "xmaseyangbal.bmd": {
+      "meshes": 1,
+      "bones": 1,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "xmaseffitemx.jpg"
+      ]
+    },
+    "xmassanta.bmd": {
+      "meshes": 1,
+      "bones": 51,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "xmassanta.jpg"
+      ]
+    },
+    "xmassaum.bmd": {
+      "meshes": 2,
+      "bones": 51,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "xmassasum.jpg",
+        "red_tree.jpg"
+      ]
+    },
+    "xmassnowman.bmd": {
+      "meshes": 1,
+      "bones": 51,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "xmasnowman.jpg"
+      ]
+    },
+    "youngza.bmd": {
+      "meshes": 4,
+      "bones": 51,
+      "actions": 1,
+      "frames": 1,
+      "textures": [
+        "youngza01.jpg",
+        "youmuk01aeff.jpg",
+        "youngza03_r.jpg",
+        "youngza022.tga"
+      ]
+    }
+  },
+  "legacy": [
+    {
+      "slot": 1,
+      "name": "\ud3ec\uc774\uc98c",
+      "values": [
+        30,
+        12,
+        42,
+        0,
+        6,
+        0
+      ]
+    },
+    {
+      "slot": 2,
+      "name": "\uc6b4\uc11d",
+      "values": [
+        21,
+        21,
+        12,
+        0,
+        6,
+        0
+      ]
+    },
+    {
+      "slot": 3,
+      "name": "\ubc88\uac1c",
+      "values": [
+        13,
+        17,
+        15,
+        0,
+        6,
+        0
+      ]
+    },
+    {
+      "slot": 4,
+      "name": "\ud30c\uc774\uc5b4\ubcfc",
+      "values": [
+        5,
+        8,
+        3,
+        0,
+        6,
+        0
+      ]
+    },
+    {
+      "slot": 5,
+      "name": "\ubd88\uae30\ub465",
+      "values": [
+        35,
+        25,
+        50,
+        0,
+        6,
+        0
+      ]
+    },
+    {
+      "slot": 6,
+      "name": "\uc21c\uac04\uc774\ub3d9",
+      "values": [
+        17,
+        0,
+        30,
+        0,
+        6,
+        0
+      ]
+    },
+    {
+      "slot": 7,
+      "name": "\uc5bc\uc74c",
+      "values": [
+        25,
+        10,
+        38,
+        0,
+        6,
+        0
+      ]
+    },
+    {
+      "slot": 8,
+      "name": "\ud68c\uc624\ub9ac",
+      "values": [
+        40,
+        35,
+        60,
+        0,
+        6,
+        0
+      ]
+    },
+    {
+      "slot": 9,
+      "name": "\uc545\ub839",
+      "values": [
+        50,
+        45,
+        90,
+        0,
+        6,
+        0
+      ]
+    },
+    {
+      "slot": 10,
+      "name": "\ud5ec\ud30c\uc774\uc5b4",
+      "values": [
+        60,
+        120,
+        160,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "slot": 11,
+      "name": "\ud30c\uc6cc\uc6e8\uc774\ube0c",
+      "values": [
+        9,
+        14,
+        5,
+        0,
+        6,
+        0
+      ]
+    },
+    {
+      "slot": 12,
+      "name": "\uc544\ucfe0\uc544\ud50c\ub798\uc26c",
+      "values": [
+        74,
+        80,
+        140,
+        0,
+        6,
+        0
+      ]
+    },
+    {
+      "slot": 13,
+      "name": "\ube14\ub798\uc2a4\ud2b8",
+      "values": [
+        80,
+        70,
+        150,
+        0,
+        3,
+        0
+      ]
+    },
+    {
+      "slot": 14,
+      "name": "\uc778\ud398\ub974\ub178",
+      "values": [
+        93,
+        100,
+        200,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "slot": 17,
+      "name": "\uc5d0\ub108\uc9c0\ubcfc",
+      "values": [
+        2,
+        3,
+        1,
+        0,
+        6,
+        0
+      ]
+    },
+    {
+      "slot": 18,
+      "name": "\ubc29\uc5b4",
+      "values": [
+        0,
+        0,
+        30,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "slot": 19,
+      "name": "\ub0b4\ub825\ucc0d\uae30",
+      "values": [
+        0,
+        0,
+        9,
+        0,
+        3,
+        0
+      ]
+    },
+    {
+      "slot": 20,
+      "name": "\ucc0c\ub974\uae30",
+      "values": [
+        0,
+        0,
+        9,
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "slot": 21,
+      "name": "\uc62c\ub824\uce58\uae30",
+      "values": [
+        0,
+        0,
+        8,
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "slot": 22,
+      "name": "\ub3cc\ub824\uce58\uae30",
+      "values": [
+        0,
+        0,
+        9,
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "slot": 23,
+      "name": "\ubca0\uae30",
+      "values": [
+        0,
+        0,
+        10,
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "slot": 24,
+      "name": "\ub2e4\ubc1c",
+      "values": [
+        0,
+        0,
+        5,
+        0,
+        6,
+        0
+      ]
+    },
+    {
+      "slot": 25,
+      "name": "\uad00\ud1b5",
+      "values": [
+        0,
+        0,
+        5,
+        0,
+        6,
+        0
+      ]
+    },
+    {
+      "slot": 26,
+      "name": "\uce58\ub8cc",
+      "values": [
+        8,
+        0,
+        20,
+        0,
+        6,
+        0
+      ]
+    },
+    {
+      "slot": 27,
+      "name": "\ubc29\uc5b4\ub825\ud5a5\uc0c1",
+      "values": [
+        13,
+        0,
+        30,
+        0,
+        6,
+        0
+      ]
+    },
+    {
+      "slot": 28,
+      "name": "\uacf5\uaca9\ub825\ud5a5\uc0c1",
+      "values": [
+        18,
+        0,
+        40,
+        0,
+        6,
+        0
+      ]
+    },
+    {
+      "slot": 30,
+      "name": "\uace0\ube14\ub9b0 \uc18c\ud658",
+      "values": [
+        0,
+        0,
+        40,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "slot": 31,
+      "name": "\ub3cc\uad34\ubb3c \uc18c\ud658",
+      "values": [
+        0,
+        0,
+        70,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "slot": 32,
+      "name": "\uc554\uc0b4\uc790 \uc18c\ud658",
+      "values": [
+        0,
+        0,
+        110,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "slot": 33,
+      "name": "\uc124\uc778\ub300\uc7a5 \uc18c\ud658",
+      "values": [
+        0,
+        0,
+        160,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "slot": 34,
+      "name": "\ub2e4\ud06c\ub098\uc774\ud2b8 \uc18c\ud658",
+      "values": [
+        0,
+        0,
+        200,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "slot": 35,
+      "name": "\ubc1c\ub9ac \uc18c\ud658",
+      "values": [
+        0,
+        0,
+        250,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "slot": 36,
+      "name": "\uc194\uc838 \uc18c\ud658",
+      "values": [
+        0,
+        0,
+        94,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "slot": 41,
+      "name": "\ud68c\uc624\ub9ac\ubca0\uae30",
+      "values": [
+        0,
+        0,
+        10,
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "slot": 50,
+      "name": "\uc545\uc758\ubd88\uaf43",
+      "values": [
+        60,
+        120,
+        160,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "icons": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 4,
+    "5": 5,
+    "6": 6,
+    "7": 7,
+    "8": 8,
+    "9": 9,
+    "10": 10,
+    "11": 11,
+    "12": 12,
+    "13": 13,
+    "14": 14,
+    "15": 15,
+    "16": 16,
+    "17": 17,
+    "18": 18,
+    "19": 19,
+    "20": 20,
+    "21": 21,
+    "22": 22,
+    "23": 23,
+    "24": 24,
+    "26": 26,
+    "27": 27,
+    "28": 28,
+    "30": 30,
+    "31": 31,
+    "32": 32,
+    "33": 33,
+    "34": 34,
+    "35": 35,
+    "36": 36,
+    "38": 38,
+    "39": 39,
+    "40": 40,
+    "41": 41,
+    "42": 42,
+    "43": 43,
+    "44": 44,
+    "45": 45,
+    "46": 46,
+    "48": 48,
+    "49": 49,
+    "50": 50,
+    "51": 51,
+    "52": 52,
+    "55": 55,
+    "56": 56,
+    "57": 57,
+    "60": 60,
+    "61": 61,
+    "62": 62,
+    "63": 63,
+    "64": 64,
+    "65": 65,
+    "66": 66,
+    "67": 67,
+    "68": 68,
+    "69": 69,
+    "70": 70,
+    "71": 71,
+    "72": 72,
+    "73": 73,
+    "74": 74,
+    "76": 76,
+    "77": 77,
+    "78": 78,
+    "79": 79,
+    "200": 200,
+    "201": 201,
+    "202": 202,
+    "203": 203,
+    "204": 204,
+    "210": 210,
+    "211": 211,
+    "212": 212,
+    "213": 213,
+    "214": 214,
+    "215": 215,
+    "217": 217,
+    "218": 218,
+    "219": 219,
+    "221": 221,
+    "222": 222,
+    "223": 223,
+    "224": 224,
+    "225": 225,
+    "230": 230,
+    "232": 232,
+    "233": 233,
+    "234": 234,
+    "235": 235,
+    "236": 236,
+    "237": 237,
+    "238": 238,
+    "239": 239,
+    "240": 108,
+    "241": 109,
+    "242": 110,
+    "243": 111,
+    "244": 112,
+    "245": 113,
+    "246": 114,
+    "247": 115,
+    "248": 0,
+    "249": 0,
+    "260": 260,
+    "261": 261,
+    "262": 262,
+    "263": 263,
+    "264": 264,
+    "265": 265,
+    "266": 266,
+    "267": 267,
+    "268": 268,
+    "269": 269,
+    "270": 270,
+    "271": 271,
+    "272": 272,
+    "273": 273,
+    "274": 274,
+    "275": 275,
+    "276": 276,
+    "277": 277,
+    "278": 278,
+    "279": 279,
+    "280": 280,
+    "281": 281,
+    "282": 441,
+    "283": 79,
+    "284": 80,
+    "285": 81,
+    "286": 82,
+    "287": 83,
+    "288": 84,
+    "289": 85,
+    "291": 0,
+    "292": 86,
+    "293": 87,
+    "294": 88,
+    "295": 89,
+    "297": 90,
+    "298": 106,
+    "300": 0,
+    "301": 1,
+    "302": 2,
+    "303": 3,
+    "304": 4,
+    "305": 5,
+    "306": 6,
+    "307": 7,
+    "308": 8,
+    "309": 9,
+    "310": 10,
+    "311": 11,
+    "312": 12,
+    "313": 13,
+    "314": 14,
+    "315": 15,
+    "316": 16,
+    "317": 17,
+    "318": 18,
+    "319": 19,
+    "320": 20,
+    "321": 21,
+    "322": 22,
+    "323": 14,
+    "324": 24,
+    "325": 25,
+    "326": 26,
+    "327": 27,
+    "328": 28,
+    "329": 29,
+    "330": 30,
+    "331": 31,
+    "332": 32,
+    "333": 33,
+    "334": 34,
+    "335": 35,
+    "338": 38,
+    "340": 40,
+    "341": 41,
+    "343": 43,
+    "344": 44,
+    "345": 45,
+    "346": 46,
+    "347": 47,
+    "348": 48,
+    "349": 49,
+    "350": 50,
+    "351": 51,
+    "352": 52,
+    "353": 53,
+    "354": 54,
+    "355": 55,
+    "356": 56,
+    "357": 57,
+    "358": 58,
+    "359": 59,
+    "360": 60,
+    "361": 61,
+    "362": 62,
+    "363": 63,
+    "364": 64,
+    "366": 66,
+    "367": 67,
+    "368": 68,
+    "369": 69,
+    "370": 70,
+    "371": 71,
+    "372": 72,
+    "373": 73,
+    "374": 74,
+    "375": 75,
+    "377": 77,
+    "378": 78,
+    "379": 79,
+    "380": 80,
+    "381": 81,
+    "382": 82,
+    "383": 83,
+    "384": 84,
+    "385": 85,
+    "386": 86,
+    "387": 87,
+    "388": 88,
+    "389": 89,
+    "390": 90,
+    "391": 91,
+    "392": 92,
+    "393": 93,
+    "394": 95,
+    "395": 92,
+    "397": 97,
+    "398": 98,
+    "399": 99,
+    "400": 100,
+    "401": 101,
+    "402": 102,
+    "403": 103,
+    "404": 104,
+    "405": 105,
+    "406": 106,
+    "407": 107,
+    "409": 109,
+    "410": 110,
+    "411": 111,
+    "412": 112,
+    "413": 113,
+    "414": 114,
+    "415": 115,
+    "416": 116,
+    "417": 117,
+    "418": 118,
+    "419": 119,
+    "420": 120,
+    "421": 121,
+    "422": 122,
+    "423": 123,
+    "424": 124,
+    "425": 125,
+    "426": 126,
+    "428": 128,
+    "429": 129,
+    "430": 130,
+    "431": 243,
+    "432": 132,
+    "433": 133,
+    "435": 135,
+    "436": 136,
+    "437": 137,
+    "438": 138,
+    "439": 139,
+    "440": 140,
+    "441": 141,
+    "442": 61,
+    "443": 143,
+    "445": 145,
+    "446": 146,
+    "447": 147,
+    "451": 151,
+    "452": 152,
+    "453": 153,
+    "454": 154,
+    "455": 155,
+    "456": 156,
+    "457": 157,
+    "458": 158,
+    "459": 159,
+    "460": 160,
+    "461": 161,
+    "462": 162,
+    "463": 163,
+    "465": 165,
+    "466": 166,
+    "467": 167,
+    "468": 168,
+    "469": 169,
+    "470": 172,
+    "471": 171,
+    "473": 173,
+    "475": 175,
+    "476": 176,
+    "478": 178,
+    "479": 179,
+    "480": 180,
+    "481": 181,
+    "482": 182,
+    "483": 183,
+    "484": 184,
+    "485": 185,
+    "486": 186,
+    "487": 187,
+    "488": 188,
+    "489": 189,
+    "490": 190,
+    "491": 246,
+    "492": 192,
+    "493": 193,
+    "494": 194,
+    "495": 197,
+    "496": 199,
+    "497": 201,
+    "504": 204,
+    "505": 205,
+    "506": 206,
+    "507": 207,
+    "508": 208,
+    "510": 210,
+    "511": 211,
+    "512": 212,
+    "513": 213,
+    "514": 214,
+    "518": 218,
+    "519": 219,
+    "520": 220,
+    "523": 223,
+    "527": 227,
+    "528": 228,
+    "529": 229,
+    "530": 230,
+    "531": 231,
+    "532": 232,
+    "533": 233,
+    "534": 234,
+    "538": 238,
+    "539": 239,
+    "548": 248,
+    "549": 249,
+    "550": 250,
+    "551": 251,
+    "552": 252,
+    "554": 254,
+    "555": 255,
+    "556": 13,
+    "557": 35,
+    "558": 258,
+    "559": 259,
+    "560": 260,
+    "561": 261,
+    "562": 262,
+    "563": 263,
+    "564": 264,
+    "565": 265,
+    "566": 266,
+    "567": 267,
+    "568": 268,
+    "569": 269,
+    "571": 271,
+    "572": 272,
+    "573": 273,
+    "574": 274,
+    "578": 0,
+    "579": 1,
+    "580": 2,
+    "581": 3,
+    "582": 4,
+    "583": 5,
+    "584": 6,
+    "585": 7,
+    "586": 8,
+    "587": 9,
+    "588": 10,
+    "589": 11,
+    "590": 12,
+    "591": 13,
+    "592": 14,
+    "593": 15,
+    "594": 16,
+    "595": 17,
+    "596": 18,
+    "597": 19,
+    "598": 20,
+    "599": 25,
+    "600": 34,
+    "601": 38,
+    "602": 41,
+    "603": 47,
+    "604": 57,
+    "605": 58,
+    "606": 59,
+    "607": 61,
+    "608": 62,
+    "609": 64,
+    "610": 66,
+    "611": 67,
+    "612": 68,
+    "613": 69,
+    "614": 70,
+    "615": 71,
+    "616": 72,
+    "617": 73,
+    "618": 0,
+    "619": 0,
+    "620": 0,
+    "621": 0,
+    "623": 323,
+    "624": 324,
+    "625": 325,
+    "626": 326,
+    "627": 327,
+    "628": 328,
+    "629": 329,
+    "630": 330,
+    "631": 331,
+    "634": 323,
+    "635": 324,
+    "636": 325,
+    "637": 326,
+    "638": 327,
+    "639": 328,
+    "640": 329,
+    "641": 341,
+    "642": 342,
+    "643": 323,
+    "644": 324,
+    "645": 325,
+    "646": 326,
+    "647": 327,
+    "648": 328,
+    "649": 329,
+    "650": 350,
+    "651": 351,
+    "652": 352,
+    "653": 323,
+    "654": 324,
+    "655": 325,
+    "656": 326,
+    "657": 327,
+    "658": 328,
+    "659": 329,
+    "660": 360,
+    "663": 323,
+    "664": 324,
+    "665": 325,
+    "666": 326,
+    "667": 327,
+    "668": 328,
+    "669": 329,
+    "670": 323,
+    "671": 324,
+    "672": 325,
+    "673": 326,
+    "674": 327,
+    "675": 328,
+    "676": 329,
+    "677": 323,
+    "678": 324,
+    "679": 325,
+    "680": 326,
+    "681": 327,
+    "682": 328,
+    "683": 329,
+    "684": 384,
+    "685": 385,
+    "686": 386,
+    "687": 387,
+    "688": 388,
+    "689": 389,
+    "690": 390,
+    "691": 391,
+    "692": 392,
+    "693": 393,
+    "695": 395,
+    "696": 396,
+    "698": 398,
+    "699": 399,
+    "700": 400,
+    "701": 401,
+    "702": 402,
+    "703": 403,
+    "704": 404,
+    "705": 405,
+    "706": 406,
+    "707": 407,
+    "708": 408,
+    "709": 409,
+    "710": 410,
+    "711": 411,
+    "712": 412,
+    "713": 323,
+    "714": 324,
+    "715": 325,
+    "716": 326,
+    "717": 327,
+    "718": 328,
+    "719": 329,
+    "720": 420,
+    "721": 421,
+    "722": 422,
+    "723": 423,
+    "724": 424,
+    "725": 425,
+    "726": 426,
+    "727": 427,
+    "729": 429,
+    "730": 430,
+    "731": 431,
+    "732": 432,
+    "733": 433,
+    "734": 434,
+    "737": 437,
+    "739": 439,
+    "740": 440,
+    "743": 443,
+    "744": 444,
+    "745": 445,
+    "746": 278,
+    "747": 279,
+    "748": 280,
+    "749": 281,
+    "750": 282,
+    "751": 283,
+    "752": 284,
+    "753": 285,
+    "754": 75,
+    "755": 77,
+    "756": 325,
+    "758": 323,
+    "759": 326,
+    "760": 327,
+    "761": 328,
+    "762": 329,
+    "763": 341,
+    "765": 286,
+    "766": 287,
+    "768": 289,
+    "769": 290,
+    "770": 292,
+    "771": 293,
+    "772": 294,
+    "773": 295,
+    "774": 148,
+    "775": 149,
+    "776": 150,
+    "777": 299,
+    "778": 300,
+    "779": 301,
+    "780": 302,
+    "781": 303,
+    "782": 304,
+    "783": 305,
+    "784": 306,
+    "785": 22,
+    "786": 24,
+    "787": 308,
+    "788": 309,
+    "789": 35,
+    "790": 326,
+    "791": 324,
+    "792": 328,
+    "793": 329,
+    "794": 307,
+    "801": 312,
+    "802": 313,
+    "803": 314,
+    "804": 315,
+    "805": 316,
+    "806": 317,
+    "807": 310,
+    "809": 311,
+    "810": 320,
+    "811": 30,
+    "812": 31,
+    "813": 331,
+    "814": 17,
+    "815": 18,
+    "816": 19,
+    "817": 20,
+    "818": 175,
+    "819": 176,
+    "820": 332,
+    "821": 333,
+    "822": 334,
+    "823": 335,
+    "824": 336,
+    "825": 338,
+    "826": 339,
+    "828": 357,
+    "829": 358,
+    "831": 343,
+    "832": 344,
+    "835": 355,
+    "836": 356,
+    "837": 385,
+    "838": 386,
+    "839": 326,
+    "840": 75,
+    "841": 77,
+    "842": 326,
+    "843": 369,
+    "844": 370,
+    "845": 86,
+    "846": 371,
+    "847": 372,
+    "848": 378,
+    "849": 379,
+    "850": 86,
+    "851": 413,
+    "852": 414,
+    "853": 415,
+    "854": 416,
+    "855": 380,
+    "856": 381,
+    "857": 417,
+    "858": 382,
+    "859": 376,
+    "860": 377,
+    "861": 373,
+    "862": 374,
+    "863": 375,
+    "864": 423,
+    "865": 363,
+    "866": 364,
+    "867": 365,
+    "868": 366,
+    "869": 367,
+    "870": 368,
+    "871": 48,
+    "872": 98,
+    "873": 52,
+    "874": 101,
+    "875": 424,
+    "876": 425,
+    "877": 431,
+    "878": 432,
+    "879": 433,
+    "880": 434,
+    "881": 435,
+    "882": 436,
+    "883": 426,
+    "884": 427,
+    "885": 428,
+    "886": 429,
+    "887": 430,
+    "888": 324,
+    "889": 326,
+    "890": 205,
+    "891": 207,
+    "892": 49,
+    "893": 53,
+    "894": 164,
+    "895": 408,
+    "896": 198,
+    "897": 75,
+    "898": 77,
+    "899": 326,
+    "900": 440,
+    "901": 441,
+    "902": 86,
+    "903": 446,
+    "904": 447,
+    "905": 438,
+    "906": 439,
+    "907": 321,
+    "909": 448,
+    "910": 449,
+    "911": 437,
+    "912": 242,
+    "913": 244,
+    "914": 245,
+    "915": 225,
+    "916": 418,
+    "917": 249,
+    "918": 250,
+    "919": 257,
+    "920": 270,
+    "921": 247,
+    "923": 276,
+    "925": 35,
+    "926": 50,
+    "927": 54,
+    "928": 451,
+    "929": 450,
+    "930": 452,
+    "1001": 0,
+    "1002": 1,
+    "1003": 2,
+    "1004": 3,
+    "1005": 4,
+    "1006": 5,
+    "1007": 6,
+    "1008": 16,
+    "1009": 12,
+    "1010": 13,
+    "1011": 14,
+    "1012": 15,
+    "1013": 16,
+    "1014": 17,
+    "1015": 18,
+    "1016": 19,
+    "1017": 20,
+    "1018": 21,
+    "1019": 22,
+    "1020": 23,
+    "1021": 24,
+    "1022": 25,
+    "1023": 26,
+    "1024": 27,
+    "1025": 28,
+    "1026": 29,
+    "1028": 35,
+    "1029": 37,
+    "1030": 36,
+    "1032": 39,
+    "1033": 41,
+    "1034": 40,
+    "1036": 43,
+    "1037": 44,
+    "1038": 45,
+    "1040": 47,
+    "1041": 49,
+    "1042": 48,
+    "1046": 31,
+    "1047": 32,
+    "1048": 33,
+    "1050": 35,
+    "1051": 37,
+    "1052": 36,
+    "1054": 39,
+    "1055": 41,
+    "1056": 40,
+    "1058": 43,
+    "1059": 44,
+    "1060": 45,
+    "1062": 47,
+    "1063": 49,
+    "1064": 48,
+    "1069": 54,
+    "1071": 56,
+    "1072": 57,
+    "1075": 60,
+    "1076": 61,
+    "1078": 63,
+    "1081": 66,
+    "1083": 68,
+    "1085": 70,
+    "1087": 72,
+    "1088": 73,
+    "1089": 74,
+    "1092": 77,
+    "1094": 79,
+    "1095": 80,
+    "1096": 81,
+    "1098": 83,
+    "1099": 84,
+    "1102": 87,
+    "1103": 88,
+    "1105": 90,
+    "1111": 96,
+    "1112": 97,
+    "1113": 98,
+    "1117": 102,
+    "1118": 103,
+    "1119": 104,
+    "1125": 110,
+    "1126": 111,
+    "1127": 112,
+    "1129": 114,
+    "1130": 115,
+    "1131": 116,
+    "1133": 118,
+    "1134": 119,
+    "1135": 120,
+    "1137": 123,
+    "1138": 122,
+    "1139": 124,
+    "1140": 223,
+    "1141": 126,
+    "1142": 127,
+    "1143": 122,
+    "1144": 128,
+    "1145": 129,
+    "1146": 130,
+    "1147": 134,
+    "1148": 135,
+    "1149": 136,
+    "1150": 137,
+    "1151": 138,
+    "1152": 139,
+    "1153": 140,
+    "1154": 141,
+    "1155": 142,
+    "1156": 24,
+    "1157": 130,
+    "1158": 143,
+    "1159": 144,
+    "1160": 145,
+    "1166": 151,
+    "1167": 154,
+    "1168": 149,
+    "1169": 152,
+    "1170": 150,
+    "1171": 153,
+    "1172": 157,
+    "1174": 155,
+    "1176": 156,
+    "1178": 163,
+    "1179": 166,
+    "1180": 161,
+    "1181": 164,
+    "1182": 162,
+    "1183": 165,
+    "1184": 163,
+    "1185": 166,
+    "1186": 161,
+    "1187": 164,
+    "1188": 162,
+    "1189": 165,
+    "1190": 154,
+    "1191": 152,
+    "1192": 153,
+    "1193": 122,
+    "1194": 122,
+    "1195": 122,
+    "1196": 114,
+    "1197": 115,
+    "1198": 116,
+    "1199": 118,
+    "1200": 119,
+    "1201": 120,
+    "1202": 246,
+    "1203": 247,
+    "1204": 250,
+    "1205": 248,
+    "1206": 249,
+    "1207": 252,
+    "1208": 253,
+    "1209": 65,
+    "1210": 251,
+    "1211": 170,
+    "1212": 172,
+    "1213": 174,
+    "1214": 175,
+    "1215": 176,
+    "1216": 179,
+    "1217": 180,
+    "1218": 181,
+    "1219": 182,
+    "1220": 177,
+    "1221": 178,
+    "1222": 183,
+    "1223": 184,
+    "1224": 185,
+    "1225": 186,
+    "1226": 187,
+    "1227": 188,
+    "1228": 189,
+    "1229": 190,
+    "1230": 191,
+    "1231": 192,
+    "1232": 193,
+    "1233": 194,
+    "1234": 176,
+    "1235": 18,
+    "1236": 109,
+    "1237": 196,
+    "1238": 197,
+    "1239": 198,
+    "1240": 195,
+    "1241": 122,
+    "1242": 122,
+    "1500": 92,
+    "1501": 91,
+    "1502": 93,
+    "1503": 94,
+    "1504": 199,
+    "1505": 200,
+    "1506": 202,
+    "1507": 201,
+    "1508": 203,
+    "2001": 95,
+    "2002": 96,
+    "2003": 97,
+    "2004": 98,
+    "2005": 99,
+    "2006": 100,
+    "2007": 116,
+    "2008": 117,
+    "2009": 118,
+    "2010": 119,
+    "2011": 124,
+    "2012": 101,
+    "2013": 102,
+    "2014": 103,
+    "2015": 104,
+    "2016": 105,
+    "2017": 280,
+    "2018": 280,
+    "2019": 280,
+    "2020": 280,
+    "2021": 107,
+    "2022": 0,
+    "2023": 125,
+    "2024": 126,
+    "2025": 127,
+    "2026": 128,
+    "2027": 129,
+    "2028": 132,
+    "2029": 133,
+    "2030": 134,
+    "2031": 130,
+    "2032": 131,
+    "2036": 135,
+    "2037": 0,
+    "2040": 3,
+    "2043": 6,
+    "2044": 7,
+    "2047": 10,
+    "2049": 12,
+    "2051": 14,
+    "2054": 17,
+    "2058": 21,
+    "2060": 23,
+    "2061": 24,
+    "2063": 26,
+    "2065": 28,
+    "2068": 31,
+    "2071": 34,
+    "2073": 36,
+    "2076": 39,
+    "2080": 43,
+    "2082": 45,
+    "2085": 29,
+    "2086": 0,
+    "2087": 0,
+    "2088": 0,
+    "2089": 48,
+    "2090": 141,
+    "2091": 142,
+    "2092": 143,
+    "2093": 144,
+    "2094": 50,
+    "2095": 136,
+    "2096": 49,
+    "2097": 137,
+    "2098": 138,
+    "2099": 139,
+    "2100": 140,
+    "2101": 145,
+    "2102": 146,
+    "2103": 51,
+    "2104": 146,
+    "2105": 148,
+    "2106": 147,
+    "2107": 149,
+    "2108": 152,
+    "2109": 52
+  }
+}
