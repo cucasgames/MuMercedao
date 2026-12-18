@@ -899,3 +899,7 @@ input { user-select: text; }
 #guide-more { width:auto; padding:3px 8px; }
 #guide-more[hidden] { display:none; }
 .item-tooltip { max-width:min(310px,94vw); }
+
+#class-preview { display:flex; gap:4px; margin:10px 0 5px; }
+#class-preview button { flex:1; cursor:pointer; color:#d6bf91; padding:6px 0; border:1px solid #644c2a; background:#160f0b; font-size:11px; }
+#class-preview button:is(:hover,[aria-pressed=true]) { color:#ffe4a0; background:#581e0d; border-color:#bf8d44; }

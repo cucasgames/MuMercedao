@@ -356,38 +356,62 @@ def convert_world1() -> dict:
     return {"objects": len(objects), "models": len(obj_models)}
 
 
+def convert_player_library(node=None):
+    """Convert all Player BMDs recursively. Preserve folders and discover complete bodies."""
+    from audit_data import read_models, model
+    from collections import defaultdict
+    import re
+    src_root = S22_CLIENT / "Player"
+    models = OUT_CLIENT / "models" / "player"
+    textures = OUT_CLIENT / "textures" / "player"
+    lookup = [src_root, S22_CLIENT/"Item", S22_CLIENT/"Item"/"Texture"]
+    inputs = sorted(p for p in src_root.rglob('*') if p.is_file() and p.suffix.lower()=='.bmd')
+    if not inputs:
+        raise FileNotFoundError(src_root)
+    manifest, missing = {}, {}
+    bodies = defaultdict(set)
+    parts = {"helm","armor","pant","glove","boot"}
+    rows = [{"src":p, "path":p.relative_to(src_root).as_posix().lower()} for p in inputs]
+    if len(set(row["path"] for row in rows)) != len(rows):
+        raise ValueError("Player paths collide when lowercased")
+    def entries():
+        for row in rows:
+            yield row, row["src"].read_bytes()
+    converted = []
+    for row,plain in read_models(entries(),node):
+        rel = row["path"]
+        meta = model(plain)
+        out = models/rel
+        out.parent.mkdir(exist_ok=True,parents=True)
+        out.write_bytes(plain)
+        converted.append(rel)
+        match = re.fullmatch(r"(helm|armor|pant|glove|boot)class(\d+)\.bmd",rel)
+        if match and meta["triangulos"]:
+            bodies[int(match[2])].add(match[1])
+        for texture in parse_bmd_metadata(plain)[4]:
+            if not convert_texture_for_bmd(texture,[row["src"].parent,*lookup],textures,manifest):
+                missing.setdefault(rel,[]).append(texture)
+    if len(converted)!=len(inputs):
+        raise ValueError([(r["path"],r["nota"]) for r in rows if "nota" in r])
+    complete = sorted(i for i,found in bodies.items() if found==parts)
+    if not set(range(1,17)).issubset(complete):
+        raise ValueError("Incomplete S22 class bodies")
+    (OUT_CLIENT/"data").mkdir(exist_ok=True,parents=True)
+    library = {"bodies":complete,"files":sorted(converted),"missingTextures":missing}
+    (OUT_CLIENT/"data"/"player_library.json").write_text(json.dumps(library,indent=2),encoding="utf8")
+    (OUT_CLIENT/"textures"/"player_manifest.json").write_text(json.dumps(manifest),encoding="utf8")
+    print("Player:",len(converted),"models,",len(complete),"bodies,",len(manifest),"texture entries,",len(missing),"with unresolved textures")
+    return library
+
+
 def convert_players_and_items() -> dict:
     print("2/5 Converting Season 22 Player skeleton, class bodies, sets, weapons & wings...")
     p_dirs = s22_dirs("Player")
     i_dirs = s22_dirs("Item") + [S22_PATCH / "Item" / "Texture", S22_CLIENT / "Item" / "Texture"]
-    p_out = OUT_CLIENT / "models" / "player"
     i_out = OUT_CLIENT / "models" / "item"
-    p_tex_out = OUT_CLIENT / "textures" / "player"
     i_tex_out = OUT_CLIENT / "textures" / "item"
-
-    p_manifest: Dict[str, dict] = {}
     i_manifest: Dict[str, dict] = {}
-
-    export_bmd(find_ci_multi(p_dirs, "player.bmd"), p_out / "player.bmd", p_dirs, p_tex_out, p_manifest)
-
-    parts = ["Helm", "Armor", "Pant", "Glove", "Boot"]
-    exported_player = []
-    for cls in range(1, 7):
-        for part in parts:
-            fname = f"{part}Class{cls:02d}.bmd"
-            src = find_ci_multi(p_dirs, fname)
-            if src and export_bmd(src, p_out / fname.lower(), p_dirs + i_dirs, p_tex_out, p_manifest):
-                exported_player.append(fname.lower())
-
-    for idx in range(1, 16):
-        for part in parts:
-            for prefix in ["Male", "Elf"]:
-                if prefix == "Elf" and idx > 6:
-                    continue
-                fname = f"{part}{prefix}{idx:02d}.bmd"
-                src = find_ci_multi(p_dirs, fname)
-                if src and export_bmd(src, p_out / fname.lower(), p_dirs + i_dirs, p_tex_out, p_manifest):
-                    exported_player.append(fname.lower())
+    exported_player = convert_player_library()["files"]
 
     exported_items = []
     item_specs = [
@@ -408,7 +432,6 @@ def convert_players_and_items() -> dict:
             if src and export_bmd(src, i_out / fname.lower(), i_dirs + p_dirs, i_tex_out, i_manifest):
                 exported_items.append(fname.lower())
 
-    (OUT_CLIENT / "textures" / "player_manifest.json").write_text(json.dumps(p_manifest), encoding="utf-8")
     (OUT_CLIENT / "textures" / "item_manifest.json").write_text(json.dumps(i_manifest), encoding="utf-8")
     print(f"   S22 Players & Items OK: {len(exported_player)} armor pieces, {len(exported_items)} weapons/wings")
     return {"player_parts": len(exported_player), "items": len(exported_items)}
@@ -568,16 +591,16 @@ def import_igcn_s22_database() -> dict:
     }
     # Class entries in the S22 skill XML are the authoritative class roster.
     class_columns = [
-        ("RageFighter", "Rage Fighter", "RF", 2, 1, [2, 0], "Lutador corpo a corpo"),
-        ("GrowLancer", "Grow Lancer", "GL", 3, 2, [3, 2], "Lanceira ágil"),
-        ("RuneWizard", "Rune Wizard", "RW", 1, 0, [5, 0], "Maga rúnica"),
-        ("Slayer", "Slayer", "SL", 2, 1, [0, 1], "Guerreira de lâminas"),
-        ("GunCrusher", "Gun Crusher", "GC", 1, 0, [4, 0], "Atirador mágico"),
-        ("LightWizard", "Light Wizard", "LW", 1, 0, [5, 0], "Mago da luz"),
-        ("LemuriaMage", "Lemuria Mage", "LM", 5, 5, [5, 0], "Feiticeira elemental"),
-        ("IllusionKnight", "Illusion Knight", "IK", 2, 1, [0, 1], "Cavaleiro da ilusão"),
-        ("Alchemist", "Alchemist", "AL", 1, 0, [5, 0], "Alquimista"),
-        ("Crusader", "Crusader", "CR", 1, 1, [0, 1], "Cavaleiro de armadura pesada"),
+        ("RageFighter", "Rage Fighter", "RF", 1, [2, 0], "Lutador corpo a corpo"),
+        ("GrowLancer", "Grow Lancer", "GL", 2, [3, 2], "Lanceira ágil"),
+        ("RuneWizard", "Rune Wizard", "RW", 0, [5, 0], "Maga rúnica"),
+        ("Slayer", "Slayer", "SL", 1, [0, 1], "Guerreira de lâminas"),
+        ("GunCrusher", "Gun Crusher", "GC", 0, [4, 0], "Atirador mágico"),
+        ("LightWizard", "Light Wizard", "LW", 0, [5, 0], "Mago da luz"),
+        ("LemuriaMage", "Lemuria Mage", "LM", 5, [5, 0], "Feiticeira elemental"),
+        ("IllusionKnight", "Illusion Knight", "IK", 1, [0, 1], "Cavaleiro da ilusão"),
+        ("Alchemist", "Alchemist", "AL", 0, [5, 0], "Alquimista"),
+        ("Crusader", "Crusader", "CR", 1, [0, 1], "Cavaleiro de armadura pesada"),
     ]
     class_map = ET.parse(S22_SERVER / "Skills" / "SkillList.xml").getroot()
     skill_ids_by_class = {}
@@ -585,7 +608,7 @@ def import_igcn_s22_database() -> dict:
                  "GunCrusher": 10, "LightWizard": 11, "LemuriaMage": 12,
                  "IllusionKnight": 13, "Alchemist": 14, "Crusader": 15}
     archetype_map = {6: 1, 7: 2, 8: 0, 9: 1, 10: 0, 11: 0, 12: 5, 13: 1, 14: 0, 15: 1}
-    for column, name, short, body, formula_id, weapon, description in class_columns:
+    for column, name, short, formula_id, weapon, description in class_columns:
         if not any(_int(skill.attrib, column, 0) for skill in class_map.iter("Skill")):
             continue
         cid = class_ids[column]
@@ -597,11 +620,15 @@ def import_igcn_s22_database() -> dict:
         skill_ids_by_class[cid] = valid_skills
         starter = valid_skills[0] if valid_skills else 4
         classes[str(cid)] = {
-            "id": cid, "name": name, "short": short, "body": body, "prototypeBody": body, "prototype": True,
+            "id": cid, "name": name, "short": short, "body": cid + 1, "prototype": True,
             "formulaClassId": formula_id, "starterWeapon": weapon, "starterSkill": starter,
             **{key: archetype[key] for key in ("str", "agi", "vit", "ene", "cmd", "baseHp", "baseMp", "lvlHp", "lvlMp", "vitToHp", "eneToMp")},
-            "desc": description + " · Modelo corporal temporário; atributos e skills ainda não validados para esta classe.",
+            "desc": description + " · Atributos e skills em validação.",
         }
+
+    library = json.loads((OUT_CLIENT/"data"/"player_library.json").read_text(encoding="utf8"))
+    for cls in classes.values():
+        cls["appearanceStages"] = [b for b in library["bodies"] if b%100 == cls["body"]]
 
     # 2. Monsters from IGCN Monsters/MonsterList.xml (100% original HP/Dmg/Def!)
     monsters: Dict[str, dict] = {}

@@ -257,7 +257,7 @@ export class CharSelectStage {
         }
     }
 
-    async showCreatePreview(classId) {
+    async showCreatePreview(classId, appearance) {
         this.previewMode = true;
         this.heroesGroup.visible = false;
         this.previewGroup.visible = true;
@@ -268,6 +268,7 @@ export class CharSelectStage {
         const sw = cls.starterWeapon || [0, 1];
         const fakeChar = {
             id: -1,
+            previewBody: cls.appearanceStages?.includes(appearance) ? appearance : cls.body,
             name: cls.name,
             classId: cls.id,
             level: 1,
@@ -277,7 +278,10 @@ export class CharSelectStage {
         const revision = ++this.previewRevision;
         const slot = this.world ? { x: 0, z: 0, rotY: this.world.facing } : { x: -120, z: 35, rotY: 0.2 };
         const entry = await this._spawnHeroMesh(fakeChar, slot, new THREE.Group(), false);
-        if (revision !== this.previewRevision || !this.previewMode) return;
+        if (revision !== this.previewRevision || !this.previewMode) {
+            this._disposePreview(entry);
+            return;
+        }
         this.previewEntry = entry;
         this.previewGroup.add(entry.root);
         this.spotlightBeam.position.set(slot.x, 230, slot.z);
@@ -329,7 +333,7 @@ export class CharSelectStage {
         }
 
         const cls = this.gameDb.classes[String(ch.classId)] || { body: 1, name: 'Hero' };
-        const bodyIdx = String(cls.body || 1).padStart(2, '0');
+        const bodyIdx = String(ch.previewBody || cls.body || 1).padStart(2, '0');
         const eq = ch.equipment || {};
 
         const staff = bodyIdx === '01' && eq.weapon?.key === '5:0';
@@ -573,9 +577,22 @@ export class CharSelectStage {
         this.heroEntries = [];
     }
 
+    _disposePreview(entry) {
+        entry.mixer.stopAllAction();
+        entry.mixer.uncacheRoot(entry.mixer.getRoot());
+        const rigs = new Set();
+        entry.root.traverse(obj => {
+            if (obj.skeleton) rigs.add(obj.skeleton);
+            obj.geometry?.dispose();
+            obj.material?.dispose?.();
+        });
+        for (const rig of rigs) rig.dispose();
+    }
+
     _clearPreview() {
         if (this.previewEntry) {
             this.previewGroup.remove(this.previewEntry.root);
+            this._disposePreview(this.previewEntry);
             this.previewEntry = null;
         }
     }

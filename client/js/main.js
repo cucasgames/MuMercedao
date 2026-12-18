@@ -1,9 +1,9 @@
 import { bindGuide, addLocalLines, reference } from './localGuide.js?v=1';
 import * as THREE from '../vendor/three.module.js';
 import { LorenciaTerrain, TERRAIN_SIZE } from './engine/TerrainBuilder.js?v=16';
-import { EntityManager } from './engine/EntityManager.js?v=20';
+import { EntityManager } from './engine/EntityManager.js?v=21';
 import { AudioManager } from './engine/AudioManager.js?v=12';
-import { CharSelectStage } from './engine/CharSelectStage.js?v=19';
+import { CharSelectStage } from './engine/CharSelectStage.js?v=20';
 
 const PLAY_CAMERA_YAW = Math.PI / 4;
 const PLAY_CAMERA_PITCH = THREE.MathUtils.degToRad(43);
@@ -200,7 +200,7 @@ class MuWebClient {
 
     async prepareCharacterSelect() {
         const local = reference(this,'local').catch(() => null);
-        this.gameDb ??= await this.getAssetJson('assets/data/game_db.json?v=9');
+        this.gameDb ??= await this.getAssetJson('assets/data/game_db.json?v=10');
         this.localData = await local;
         if (this.localData) {
             for (const category of ['items','skills']) {
@@ -499,7 +499,7 @@ class MuWebClient {
             $('char-create-modal').classList.remove('hidden');
             $('cs-slots').classList.add('hidden');
             $('cs-empty-hint').classList.add('hidden');
-            this.charStage?.showCreatePreview(this.selectedClassId);
+            this.previewClass(this.gameDb.classes[this.selectedClassId]);
             setTimeout(() => $('new-char-name').focus(), 60);
         });
 
@@ -654,25 +654,41 @@ class MuWebClient {
         });
     }
 
+    previewClass(cls) {
+        const panel = $('class-preview');
+        panel.replaceChildren();
+        for (const body of cls.appearanceStages || [cls.body]) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.textContent = body === cls.body ? 'Base' : Math.floor(body / 100) + 'ª classe';
+            btn.setAttribute('aria-pressed', String(body === cls.body));
+            btn.onclick = () => {
+                for (const item of panel.children) item.setAttribute('aria-pressed', String(item === btn));
+                this.charStage.showCreatePreview(cls.id, body);
+            };
+            panel.append(btn);
+        }
+        this.charStage.showCreatePreview(cls.id);
+    }
+
     renderClassGrid() {
         const grid = $('class-grid');
         grid.innerHTML = '';
         const available = Object.values(this.gameDb.classes);
-        $('class-create-count').textContent = `${available.length} classes cadastradas · nomes do catálogo S22`;
+        $('class-create-count').textContent = `${available.length} classes · a criação começa na forma base`;
         for (const cls of available) {
             const div = document.createElement('div');
             div.className = `class-opt ${cls.id === this.selectedClassId ? 'selected' : ''}`;
-            div.innerHTML = `<strong>${cls.name}</strong><small>${cls.short}${cls.prototype ? ' · Corpo provisório' : ''}</small>`;
+            div.innerHTML = `<strong>${cls.name}</strong><small>${cls.short}${cls.prototype ? ' · Em teste' : ''}</small>`;
             div.title = cls.desc;
             div.addEventListener('click', () => {
                 this.audio.play('click', 0.35);
                 this.selectedClassId = cls.id;
-                $('prototype-note').classList.toggle('hidden', !cls.prototype);
                 grid.querySelectorAll('.class-opt').forEach(el => el.classList.remove('selected'));
                 div.classList.add('selected');
                 if ($('class-desc')) $('class-desc').textContent = cls.desc || '';
                 if (this.charStage?.previewMode) {
-                    this.charStage.showCreatePreview(cls.id);
+                    this.previewClass(cls);
                 }
             });
             grid.appendChild(div);

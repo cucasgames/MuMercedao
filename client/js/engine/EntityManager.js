@@ -73,7 +73,7 @@ export class EntityManager {
 
     async loadCharacterAssets() {
         [this.playerManifest, this.itemManifest, this.playerSkeletonBmd] = await Promise.all([
-            fetch('assets/textures/player_manifest.json').then(r => r.json()),
+            fetch('assets/textures/player_manifest.json?v=2').then(r => r.json()),
             fetch('assets/textures/item_manifest.json').then(r => r.json()),
             fetchBMD('assets/models/player/player.bmd', { maxActions: 170 }),
         ]);
