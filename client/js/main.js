@@ -1379,7 +1379,9 @@ class MuWebClient {
             const req = [['reqLvl','Nv.'],['reqStr','FOR'],['reqAgi','AGI'],['reqVit','VIT'],['reqEne','ENE'],['reqCmd','CMD']]
                 .filter(([k]) => idef[k] > 0).map(([k,label]) => label + ' ' + idef[k]);
             const classes = idef.classes?.map(id => this.gameDb.classes[id]?.name).filter(Boolean);
-            group([req.join(' · '), classes?.length && idef.section < 12 ? 'Equipável por ' + classes.join(', ') : '']);
+            const allowed = classes?.length === Object.keys(this.gameDb.classes).length
+                ? 'todas as classes' : classes?.join(', ');
+            group([req.join(' · '), allowed && idef.section < 12 ? 'Equipável por ' + allowed : '']);
             const skill = this.gameDb.skills[idef.learnSkill || (item.skill && idef.skillIndex)];
             if (skill) group([(idef.learnSkill ? 'Aprende ' : '') + skill.name + ' (Mana: ' + skill.mp + ')'], blue);
             tip.classList.remove('hidden');
