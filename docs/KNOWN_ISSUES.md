@@ -1,5 +1,7 @@
 # Bugs Conhecidos & Soluções — Mu Mercedes
 
+> Dez classes provisórias. Evoluções e árvore ainda sem progressão ativa. Baú por personagem. Dicas sem desgaste dinâmico ou opções ausentes dos dados. Short Sword permite 15 classes, exceto Gun Crusher.
+
 > A versão pública ad8e17c já contém o bloqueio ofensivo. Recarregar abas antigas para receber os novos painéis.
 
 > O suporte novo é de equipamento e persistência. Não inclui efeitos especiais de anéis, resistências ou modelo 3D de auxiliar.

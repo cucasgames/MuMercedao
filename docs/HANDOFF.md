@@ -1,5 +1,7 @@
 # Handoff — Ponto Exato de Continuidade (Mu Mercedes)
 
+> Produção 87d5678 sobre 586d007. Backups em /opt/mu-releases/public-<hash>/before.tar.gz, banco prévio em public-586d007/backup.db. QA via domínio público HTTPS/WSS com Dark Knight, inventário, K e Bar da Lumen. Limite 2000 sem reset.
+
 > Produção em ad8e17c, tag deploy/paineis-safezone-ad8e17c. Backup anterior em /opt/mu-releases/public-ad8e17c/before.tar.gz com before.sha256. Banco preservado. Passaram 15 testes e a verificação HTTPS de 20 arquivos.
 
 > 8d7c1bd em feat/paineis-s22. Validados 13 testes na VPS e equipar, substituir e retirar acessórios no navegador. Produção ainda em 9a0025f.
