@@ -1,5 +1,7 @@
 # Bugs Conhecidos & Soluções — Mu Mercedes
 
+> A pasta Skill contém modelos de montarias, itens e cenários. Prévia de modelo não reproduz composição de partículas. As 12 animações sem malha aparecem como dados no guia. A animação de Chain Lightning é do lançador, os raios ainda usam o efeito anterior.
+
 > Os corpos provisórios foram substituídos em b9343e4. As dez classes adicionais ainda usam atributos, armas e fórmulas em avaliação. Evoluções selecionáveis somente como prévia. Conferência de animação cobre a pose ociosa, sem validar cada ação de combate.
 
 > Ver docs/bmd/itens.csv para 16 modelos ausentes, 7 nomes com pontuação ou espaço final e 6 referências Empty.

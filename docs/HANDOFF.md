@@ -1,5 +1,7 @@
 # Handoff — Ponto Exato de Continuidade (Mu Mercedes)
 
+> 18/12 · Produção 1883ab5 sobre fd7d5da. Backups /opt/mu-releases/public-<hash>/before.tar.gz. 13 testes de skills, 699 arquivos HTTPS e mais cinco do ajuste, todos os 249 modelos/animações lidos pelo navegador. Elf via WSS, ícones, prévia de Fenrir com seletor e eventos visuais simulados de 24/215. Conta removida. Sem mudança de fórmulas ou reinício. Próximo passo é validar em combate real e conferir a pasta Effect.
+
 > 18/12 · Produção b9343e4 em deploy/player-s22-b9343e4. Backup /opt/mu-releases/public-b9343e4/before.tar.gz e added.json. 1196 arquivos conferidos na VPS, 91 via HTTPS. Dois testes Player e 60 prévias com movimento e material no navegador público. Crusader criado após prévia 416 entrou via WSS com corpo 16 e foi removido. Sem reinício, banco preservado. A seguir validar ações específicas, atributos e armas das dez classes em teste.
 
 > Após 7294bc2 em produção, auditoria local de Data em docs/bmd. Não houve deploy. Usar Local para as tabelas. Verificar as 16 referências ausentes antes de adicionar itens.

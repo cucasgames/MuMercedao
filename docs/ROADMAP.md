@@ -1,5 +1,7 @@
 # 🗺️ Roadmap & Progresso — MuMercedao 3D
 
+> Verificar os efeitos de Skill e Effect em combate. Associar somente recursos comprovados. Fire01 é meteoro e Ball01 é uma bola de futebol.
+
 > Vincular os corpos de evolução já importados às futuras mudanças de classe validadas no servidor. Validar skills e armas específicas por classe.
 
 > Conferir os modelos de pets e joias ausentes e usar os caminhos normalizados dos sete capacetes na próxima conversão.
