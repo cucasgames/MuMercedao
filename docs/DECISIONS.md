@@ -1,5 +1,7 @@
 # Decisões Técnicas & Preferências do Proprietário — Mu Mercedes
 
+> 18/12 · Preservar validação de movimento no servidor. Usar custos 5/7 com distância octil integral para garantir o alcance da rota do Helper dentro do orçamento de 380 nós.
+
 > 18/12 · Publicar a pasta Effect completa para os mapas futuros. Carregar no navegador só os recursos necessários a cada uso.
 
 > Separar Skill/skill.bmd (35 nomes antigos em 64 posições) de Local/skill.bmd e SkillList.xml. Manter arquivos homônimos OZJ/OZT em canais distintos. Conferir o conteúdo interno antes de associar efeitos.

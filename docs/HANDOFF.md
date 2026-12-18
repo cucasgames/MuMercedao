@@ -1,5 +1,7 @@
 # Handoff — Ponto Exato de Continuidade (Mu Mercedes)
 
+> 18/12 · Produção 5ed54ce, tag deploy/clientdll-s22-5ed54ce. Backup /opt/mu-releases/public-5ed54ce/before.tar.gz. Serviço muweb reiniciado sem jogadores conectados. 31 testes passaram. Chrome pelo domínio público com Elf, WSS, inclinação, limite de zoom, F7, EXP, inventário, caminho até 169/129, buff de 9:59 e reconexão WSS após fechamento simulado 1006. Contas temporárias removidas. Ver docs/CLIENTDLL.md. Próximo passo é validar ModelAnimation e ModelTransform com poses de ataque e armas.
+
 > 18/12 · Produção 5304c9e em deploy/effect-s22-5304c9e. Backup /opt/mu-releases/public-5304c9e/before.tar.gz e added.json. 1.573 arquivos verificados pelo domínio público, 333 BMD lidos no Chrome, prévia 3D e textura EIN abertas. Oito testes passaram. Próximo passo é identificar vínculos de Effect nos mapas e skills.
 
 > 18/12 · Produção 1883ab5 sobre fd7d5da. Backups /opt/mu-releases/public-<hash>/before.tar.gz. 13 testes de skills, 699 arquivos HTTPS e mais cinco do ajuste, todos os 249 modelos/animações lidos pelo navegador. Elf via WSS, ícones, prévia de Fenrir com seletor e eventos visuais simulados de 24/215. Conta removida. Sem mudança de fórmulas ou reinício. Próximo passo é validar em combate real e conferir a pasta Effect.

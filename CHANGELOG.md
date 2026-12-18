@@ -1,5 +1,7 @@
 # Changelog — Mu Mercedes
 
+> 18/12 · Câmera ajustável e rótulos, caminho do Helper, interpolação, dicas de EXP e buff, ajuste de tooltip e reconexão WSS limitada. Inventário do ClientDLL em docs/CLIENTDLL.md.
+
 > 18/12 · Importação completa de Effect S22 com 1.552 arquivos de origem, dependências externas e pesquisa de modelos, configurações e texturas pelo F1.
 
 > 18/12 · Importação recursiva de Skill, ícones S22, prévia F1, flechas do Triple Shot e animação do lançador da Chain Lightning.

@@ -1,5 +1,7 @@
 # 🗺️ Roadmap & Progresso — MuMercedao 3D
 
+> 18/12 · Inventário dos 103 CPP e 96 cabeçalhos em CLIENTDLL.md. Pendentes pose de ataque por classe, materiais e luz, bônus e efeitos do mapa.
+
 > 18/12 · Effect importado integralmente. Levantar referências por mapa, conferir emissores e reproduzir no jogo com as configurações EIN.
 
 > Verificar os efeitos de Skill e Effect em combate. Associar somente recursos comprovados. Fire01 é meteoro e Ball01 é uma bola de futebol.

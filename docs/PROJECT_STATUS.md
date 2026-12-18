@@ -1,5 +1,7 @@
 # Status do Projeto — Mu Mercedes
 
+> 18/12 · Câmera S22 adaptada com F6, F7, PageUp e PageDown. Nomes projetados depois da câmera, rotação e interpolação ajustadas ao tempo. Custos 5/7 no servidor. HUD com dicas de EXP, buff com duração e reconexão limitada em falhas transitórias.
+
 > 18/12 · Effect S22 no VPS. Guia F1 com 333 BMD (324 com malhas), 373 configurações EIN e 860 texturas incluindo 14 dependências. Recursos sob demanda.
 
 > Skill S22 importada. 237 modelos, 12 animações sem malha, 440 texturas e atlas. F1 → Modelos de Skill carrega a prévia por demanda. K e HUD usam IconNumber para as 11 habilidades ativas.

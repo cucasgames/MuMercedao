@@ -1,5 +1,7 @@
 # Bugs Conhecidos & Soluções — Mu Mercedes
 
+> 18/12 · ClientDLL é referência parcial. Projeção web ainda requer comparação visual com o Windows. Reconexão abre nova sessão e não restaura estados transitórios como buffs. O cilindro verde do buff é provisório. Testes de rota cobrem o portão leste.
+
 > 18/12 · A prévia EIN mostra as texturas dos componentes. Simulação de partículas e vínculos automáticos com mapas e skills ainda pendentes.
 
 > A pasta Skill contém modelos de montarias, itens e cenários. Prévia de modelo não reproduz composição de partículas. As 12 animações sem malha aparecem como dados no guia. A animação de Chain Lightning é do lançador, os raios ainda usam o efeito anterior.
