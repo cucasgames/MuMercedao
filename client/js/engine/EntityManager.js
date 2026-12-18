@@ -705,9 +705,11 @@ export class EntityManager {
 
     // ---------------- Frame Update (60 FPS) ----------------
 
-    update(dt, camera, selectedMonsterId = null) {
+    update(dt, selectedMonsterId = null) {
         const now = performance.now();
-        const lerpRate = Math.min(1, dt * 11);
+        // Keep the same 60 Hz response on high refresh displays.
+        const response = rate => 1 - Math.pow(1 - rate / 60, dt * 60);
+        const lerpRate = response(11), playerTurn = response(14), monsterTurn = response(10);
 
         // Players interpolation + animation
         for (const ent of this.players.values()) {
@@ -720,7 +722,7 @@ export class EntityManager {
             let diff = targetYaw - ent.modelHolder.rotation.y;
             while (diff > Math.PI) diff -= Math.PI * 2;
             while (diff < -Math.PI) diff += Math.PI * 2;
-            ent.modelHolder.rotation.y += diff * Math.min(1, dt * 14);
+            ent.modelHolder.rotation.y += diff * playerTurn;
 
             const isFem = ent.data.classId === 2 || ent.data.classId === 5;
             const inSafe = this.terrain.isSafeZone(ent.curX, ent.curY);
@@ -766,7 +768,7 @@ export class EntityManager {
             let diff = targetYaw - ent.root.rotation.y;
             while (diff > Math.PI) diff -= Math.PI * 2;
             while (diff < -Math.PI) diff += Math.PI * 2;
-            ent.root.rotation.y += diff * Math.min(1, dt * 10);
+            ent.root.rotation.y += diff * monsterTurn;
 
             // S22 monster actions 0/1 idle, 2 walk, 3/4 attack.
             if (!ent.strike?.isRunning() || ent.state === 'move') {
@@ -823,11 +825,12 @@ export class EntityManager {
             }
         }
 
-        // Project 3D labels & floating damage to 2D viewport
-        this._projectLabels(camera, now);
+
     }
 
-    _projectLabels(camera, now) {
+    projectLabels(camera, zoom) {
+        const now = performance.now();
+        const scale = Math.max(.8, Math.min(1.25, .25 + .75 * 39 / zoom));
         const w = window.innerWidth;
         const h = window.innerHeight;
         const tmp = new THREE.Vector3();
@@ -843,7 +846,7 @@ export class EntityManager {
             el.style.display = 'block';
             const sx = (tmp.x * 0.5 + 0.5) * w;
             const sy = (-tmp.y * 0.5 + 0.5) * h;
-            el.style.transform = `translate3d(${sx}px, ${sy}px, 0) translate(-50%, -100%)`;
+            el.style.transform = `translate3d(${sx}px, ${sy}px, 0) translate(-50%, -100%) scale(${scale})`;
         };
 
         for (const ent of this.players.values()) {
@@ -885,11 +888,11 @@ export class EntityManager {
         const shownNpcLabels = [];
         for (const { npc, x, y } of visibleNpcLabels) {
             const overlap = shownNpcLabels.some(label =>
-                Math.abs(label.x - x) < 135 && Math.abs(label.y - y) < 32
+                Math.abs(label.x - x) < 135 * scale && Math.abs(label.y - y) < 32 * scale
             );
             npc.labelEl.style.display = overlap ? 'none' : 'block';
             if (!overlap) {
-                npc.labelEl.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -100%)`;
+                npc.labelEl.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -100%) scale(${scale})`;
                 shownNpcLabels.push({ x, y });
             }
         }

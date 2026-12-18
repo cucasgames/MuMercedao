@@ -155,20 +155,29 @@ class GameWorld:
             gx, gy = self.nearest_walkable(gx, gy)
         if (sx, sy) == (gx, gy):
             return []
-        open_heap: List[Tuple[float, int, Tuple[int, int]]] = []
-        heapq.heappush(open_heap, (0.0, 0, (sx, sy)))
+        # ClientDLL 5/7 costs with full octile distance for our bounded search.
+        def estimate(x, y):
+            dx, dy = abs(gx - x), abs(gy - y)
+            return 5 * abs(dx - dy) + 7 * min(dx, dy)
+
+        closed = set()
+        open_heap: List[Tuple[int, int, Tuple[int, int]]] = []
+        heapq.heappush(open_heap, (0, 0, (sx, sy)))
         came_from: Dict[Tuple[int, int], Tuple[int, int]] = {}
-        g_score: Dict[Tuple[int, int], float] = {(sx, sy): 0.0}
+        g_score: Dict[Tuple[int, int], int] = {(sx, sy): 0}
         visited = 0
         best_node = (sx, sy)
         best_dist = math.hypot(gx - sx, gy - sy)
         dirs = [
-            (1, 0, 1.0), (-1, 0, 1.0), (0, 1, 1.0), (0, -1, 1.0),
-            (1, 1, 1.414), (1, -1, 1.414), (-1, 1, 1.414), (-1, -1, 1.414),
+            (1, 0, 5), (-1, 0, 5), (0, 1, 5), (0, -1, 5),
+            (1, 1, 7), (1, -1, 7), (-1, 1, 7), (-1, -1, 7),
         ]
 
         while open_heap and visited < max_nodes:
             _, _, cur = heapq.heappop(open_heap)
+            if cur in closed:
+                continue
+            closed.add(cur)
             visited += 1
             if cur == (gx, gy):
                 best_node = cur
@@ -185,11 +194,11 @@ class GameWorld:
                     continue
                 ng = base_g + cost
                 nxt = (nx, ny)
-                if ng < g_score.get(nxt, 1e9):
+                if nxt not in closed and ng < g_score.get(nxt, 1e9):
                     g_score[nxt] = ng
                     came_from[nxt] = cur
-                    f = ng + math.hypot(gx - nx, gy - ny) * 1.15
-                    heapq.heappush(open_heap, (f, visited, nxt))
+                    f = ng + estimate(nx, ny)
+                    heapq.heappush(open_heap, (f, -ng, nxt))
 
         path: List[Tuple[int, int]] = []
         node = best_node

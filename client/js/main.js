@@ -2,12 +2,14 @@ import { skillIcon } from './engine/SkillAssets.js?v=3';
 import { bindGuide, addLocalLines, reference } from './localGuide.js?v=4';
 import * as THREE from '../vendor/three.module.js';
 import { LorenciaTerrain, TERRAIN_SIZE } from './engine/TerrainBuilder.js?v=16';
-import { EntityManager } from './engine/EntityManager.js?v=24';
+import { EntityManager } from './engine/EntityManager.js?v=25';
 import { AudioManager } from './engine/AudioManager.js?v=12';
 import { CharSelectStage } from './engine/CharSelectStage.js?v=20';
 
 const PLAY_CAMERA_YAW = Math.PI / 4;
-const PLAY_CAMERA_PITCH = THREE.MathUtils.degToRad(43);
+// CameraNew.cpp. Keep native zoom units separate from the web projection.
+const PLAY_CAMERA_PITCH = 48.5;
+const PLAY_CAMERA_ZOOM = 39;
 const PLAY_CAMERA_RADIUS = 1830;
 const PLAY_CAMERA_FOCUS_HEIGHT = -52;
 
@@ -37,7 +39,10 @@ class MuWebClient {
         this.camera = null;
         this.renderer = null;
         this.raycaster = new THREE.Raycaster();
-        this.camZoom = 1.0;
+        this.camZoom = PLAY_CAMERA_ZOOM;
+        this.camPitch = PLAY_CAMERA_PITCH;
+        this.camKeys = new Set();
+        this.freeCamera = true;
         this.camYaw = PLAY_CAMERA_YAW;
         this.cameraNeedsSnap = true;
         this.isOrbiting = false;
@@ -137,6 +142,7 @@ class MuWebClient {
         let last = performance.now();
         const animate = (now) => {
             requestAnimationFrame(animate);
+            if (document.hidden) { last = now; return; }
             const dt = Math.min(0.05, (now - last) / 1000);
             last = now;
             const sec = now * 0.001;
@@ -151,9 +157,13 @@ class MuWebClient {
                     : null;
                 if (this.terrain?.rootGroup.visible) this.terrain.update(sec, focusPos, dt);
                 if (this.entities && this.terrain?.rootGroup.visible) {
-                    this.entities.update(dt, this.camera, this.selectedMonsterId);
+                    this.entities.update(dt, this.selectedMonsterId);
                 }
-                this.updateCamera(sec);
+                this.updateCamera(sec, dt);
+                if (this.entities && this.terrain?.rootGroup.visible) {
+                    this.camera.updateMatrixWorld();
+                    this.entities.projectLabels(this.camera, this.camZoom);
+                }
             }
             this.renderer.render(this.scene, this.camera);
         };
@@ -241,7 +251,16 @@ class MuWebClient {
         this.terrain = terrain;
     }
 
-    updateCamera(t) {
+    resetCamera() {
+        this.camKeys.clear();
+        this.isOrbiting = false;
+        this.camYaw = PLAY_CAMERA_YAW;
+        this.camPitch = PLAY_CAMERA_PITCH;
+        this.camZoom = PLAY_CAMERA_ZOOM;
+        this.cameraNeedsSnap = true;
+    }
+
+    updateCamera(t, dt = 1 / 60) {
         let focus = null;
         if (this.selfChar && this.entities) {
             const selfEnt = this.entities.players.get(this.selfChar.id);
@@ -274,15 +293,18 @@ class MuWebClient {
             return;
         }
 
-        const radius = PLAY_CAMERA_RADIUS * this.camZoom;
-        const distance = radius * Math.cos(PLAY_CAMERA_PITCH);
+        const tilt = Number(this.camKeys.has('PageDown')) - Number(this.camKeys.has('PageUp'));
+        this.camPitch = THREE.MathUtils.clamp(this.camPitch + tilt * dt * .242 / .012, 30, 89.9);
+        const pitch = THREE.MathUtils.degToRad(this.camPitch);
+        const radius = PLAY_CAMERA_RADIUS * this.camZoom / PLAY_CAMERA_ZOOM;
+        const distance = radius * Math.cos(pitch);
         const targetHeight = focus.y + PLAY_CAMERA_FOCUS_HEIGHT;
         const offset = new THREE.Vector3(
             focus.x + Math.sin(this.camYaw) * distance,
-            targetHeight + radius * Math.sin(PLAY_CAMERA_PITCH),
+            targetHeight + radius * Math.sin(pitch),
             focus.z + Math.cos(this.camYaw) * distance,
         );
-        this.camera.position.lerp(offset, this.cameraNeedsSnap ? 1 : 0.18);
+        this.camera.position.lerp(offset, this.cameraNeedsSnap ? 1 : 1 - Math.pow(.82, dt * 60));
         this.cameraNeedsSnap = false;
         this.camera.lookAt(focus.x, targetHeight, focus.z);
     }
@@ -293,8 +315,8 @@ class MuWebClient {
         canvas.addEventListener('contextmenu', e => e.preventDefault());
 
         canvas.addEventListener('wheel', (e) => {
-            if (!this.selfChar) return;
-            this.camZoom = Math.max(0.55, Math.min(1.85, this.camZoom + (e.deltaY > 0 ? 0.08 : -0.08)));
+            if (!this.selfChar || !this.freeCamera || e.ctrlKey) return;
+            this.camZoom = THREE.MathUtils.clamp(this.camZoom + Math.sign(e.deltaY) * 1.15, 21.2, 70.65);
         }, { passive: true });
 
         canvas.addEventListener('dblclick', (e) => {
@@ -325,7 +347,7 @@ class MuWebClient {
             if (!this.selfChar || !this.ws || this.ws.readyState !== 1) return;
             this.audio.startBgm();
 
-            if (e.button === 2) {
+            if (this.freeCamera && (e.button === 2 || e.button === 1)) {
                 this.isOrbiting = true;
                 this.lastMouseX = e.clientX;
                 return;
@@ -574,6 +596,18 @@ class MuWebClient {
 
         $('btn-open-stats').addEventListener('click', () => this.togglePanel('stats'));
         $('btn-open-inv').addEventListener('click', () => this.togglePanel('inv'));
+        this.bindTip($('exp-meter'), group => {
+            const c = this.selfChar;
+            if (!c) return;
+            const fmt = n => n.toLocaleString('pt-BR');
+            group(['Nível ' + c.level], '#ffd600');
+            group(c.expNext ? [fmt(c.exp)+' / '+fmt(c.expNext)+' EXP',
+                'Faltam '+fmt(Math.max(0,c.expNext-c.exp))+' EXP'] : ['Nível máximo']);
+        });
+        this.bindTip($('btn-buff-quick'), group => {
+            group(['Shadow Phantom Soldier'], '#ffd600');
+            group([this.selfChar?.buffSec ? 'Bônus de ataque e defesa ativo' : 'Receber bônus de ataque e defesa']);
+        });
         $('btn-buff-quick').addEventListener('click', () => this.send({ type: 'npc_interact', npcId: 257 }));
         $('btn-open-skills')?.addEventListener('click', () => {
             this.renderLearnedSkills();
@@ -626,11 +660,31 @@ class MuWebClient {
             this.entities?.showMoveMarker(tx, ty);
         });
 
+        window.addEventListener('keyup', e => this.camKeys.delete(e.key));
+        const stopOrbit = () => { this.camKeys.clear(); this.isOrbiting = false; };
+        window.addEventListener('blur', stopOrbit);
+        document.addEventListener('focusin', stopOrbit);
         // Keyboard shortcuts
         window.addEventListener('keydown', (e) => {
             if (!this.selfChar || document.activeElement?.tagName === 'INPUT') return;
             if (e.target?.closest?.('select,textarea,[contenteditable="true"]')) return;
             const k = e.key.toLowerCase();
+            if (k === 'f6' || k === 'f7') {
+                e.preventDefault();
+                if (e.repeat) return;
+                if (k === 'f7') this.resetCamera();
+                else {
+                    this.freeCamera = !this.freeCamera;
+                    stopOrbit();
+                    this.showToast(this.freeCamera ? 'Câmera livre' : 'Câmera travada');
+                }
+                return;
+            }
+            if (this.freeCamera && ['PageUp','PageDown'].includes(e.key)) {
+                e.preventDefault();
+                this.camKeys.add(e.key);
+                return;
+            }
             if (k === 'c') this.togglePanel('stats');
             else if (k === 'i' || k === 'v') this.togglePanel('inv');
             else if (k === 'k') { this.renderLearnedSkills(); this.send({ type: 'skills_open' }); $('win-skills').classList.remove('hidden'); }
@@ -810,16 +864,17 @@ class MuWebClient {
         }
     }
 
-    connectWorld(charId) {
+    connectWorld(charId, attempt = 0) {
         this.setMinimapVisible(false);
-        this.cameraNeedsSnap = true;
-        this.camYaw = PLAY_CAMERA_YAW;
-        this.camZoom = 1;
-        this.audio.play('click', 0.45);
+        if (!attempt) {
+            this.resetCamera();
+            this.audio.play('click', 0.45);
+        } else this.cameraNeedsSnap = true;
         const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
         const url = `${proto}//${location.host}/ws?token=${encodeURIComponent(this.token)}&charId=${charId}`;
         const socket = new WebSocket(url);
         this.ws = socket;
+        this.resuming = attempt > 0;
 
         socket.onopen = () => {
             if (this.ws !== socket) return;
@@ -837,18 +892,39 @@ class MuWebClient {
         socket.onmessage = (evt) => {
             if (this.ws !== socket) return;
             const msg = JSON.parse(evt.data);
+            if (attempt && msg.type === 'self_update') {
+                attempt = 0;
+                this.resuming = false;
+                this.showToast('Conexão restabelecida');
+            }
             this.onServerMessage(msg);
         };
 
-        socket.onclose = () => {
+        socket.onclose = event => {
             if (this.ws !== socket) return;
             this.ws = null;
-            if (this.selfChar) this.disconnectToCharSelect();
+            if (this.selfChar && [1006,1011,1012,1013].includes(event.code) && attempt < 3) {
+                const token = this.token;
+                this.selectedMonsterId = null;
+                this.currentShopId = null;
+                for (const panel of ['shop','vault','inv','skills','stats']) $('win-'+panel).classList.add('hidden');
+                this.showToast('Reconectando… ' + (attempt+1) + '/3');
+                this.reconnectTimer = setTimeout(() => {
+                    if (!this.ws && token === this.token && this.selfChar?.id === charId)
+                        this.connectWorld(charId, attempt + 1);
+                }, 1500 * 2 ** attempt);
+                return;
+            }
+            if (this.selfChar || this.terrain.rootGroup.visible) this.disconnectToCharSelect();
             $('cs-load-error').textContent = 'Conexão encerrada. Tente conectar novamente.';
         };
     }
 
     disconnectToCharSelect() {
+        clearTimeout(this.reconnectTimer);
+        this.resuming = false;
+        this.resetCamera();
+        $('item-tooltip').classList.add('hidden');
         this.setMinimapVisible(false);
         this.setChatOpen(false);
         $('chat-input').value = '';
@@ -874,7 +950,7 @@ class MuWebClient {
     send(payload) {
         if (['move','attack','warp','pickup','toggle_autohunt','shop_open','vault_close'].includes(payload.type))
             $('win-vault').classList.add('hidden');
-        if (this.ws && this.ws.readyState === 1) {
+        if (!this.resuming && this.ws && this.ws.readyState === 1) {
             this.ws.send(JSON.stringify(payload));
         }
     }
@@ -992,7 +1068,7 @@ class MuWebClient {
         if (!$('win-inv').classList.contains('hidden')) $('inv-zen').textContent = c.zen.toLocaleString('pt-BR');
         const hpPct = Math.max(0, Math.min(100, (c.hp / Math.max(1, c.maxHp)) * 100));
         const mpPct = Math.max(0, Math.min(100, (c.mp / Math.max(1, c.maxMp)) * 100));
-        const expPct = Math.max(0, Math.min(100, (c.exp / Math.max(1, c.expNext || 100)) * 100));
+        const expPct = c.expNext === 0 ? 100 : THREE.MathUtils.clamp(c.exp * 100 / Math.max(1,c.expNext || 100), 0, 100);
 
         for (const [kind, value, max, percent] of [
             ['hp', c.hp, c.maxHp, hpPct],
@@ -1006,6 +1082,14 @@ class MuWebClient {
         }
         this.updateSecondaryMeter('sd', c.sd, c.maxSd);
         this.updateSecondaryMeter('ag', c.ag, c.maxAg);
+        const remaining = Math.max(0, Math.floor(c.buffSec || 0));
+        const clock = Math.floor(remaining / 60) + ':' + String(remaining % 60).padStart(2,'0');
+        const buff = $('btn-buff-quick');
+        const caption = remaining ? clock : '/buff';
+        if (buff.textContent !== caption) {
+            buff.textContent = caption;
+            buff.setAttribute('aria-label', remaining ? 'Shadow Phantom · ' + clock : 'Receber buff Shadow Phantom');
+        }
         $('exp-fill').style.width = `${expPct}%`;
         $('exp-meter').setAttribute('aria-valuenow', expPct.toFixed(1));
         $('exp-text').textContent = `Lv.${c.level} · EXP ${expPct.toFixed(1)}%`;
@@ -1046,6 +1130,7 @@ class MuWebClient {
     }
 
     renderFullHud() {
+        $('item-tooltip').classList.add('hidden');
         this.updateLiveBars();
         this.renderSkillBar();
         this.renderStatsWindow();
@@ -1254,6 +1339,7 @@ class MuWebClient {
     }
 
     renderInventoryWindow() {
+        if (!$('win-inv').classList.contains('hidden')) $('item-tooltip').classList.add('hidden');
         const c = this.selfChar;
         if (!c) return;
         $('inv-zen').textContent = (c.zen || 0).toLocaleString();
@@ -1392,11 +1478,15 @@ class MuWebClient {
         if (element.title) element.setAttribute('aria-label', element.title);
         element.removeAttribute('title');
         const position = e => {
+            const z = parseFloat(tip.style.zoom) || 1;
             const w = tip.offsetWidth, h = tip.offsetHeight;
-            tip.style.left = Math.max(4, Math.min(e.clientX - w / 2, innerWidth - w - 5)) + 'px';
-            tip.style.top = Math.max(4, e.clientY + 16 + h < innerHeight ? e.clientY + 16 : Math.min(innerHeight-h-4,e.clientY - h - 8)) + 'px';
+            const x = e.clientX / z, y = e.clientY / z, width = innerWidth / z, height = innerHeight / z;
+            tip.style.left = Math.max(4, Math.min(x - w / 2, width - w - 5)) + 'px';
+            tip.style.top = Math.max(4, y + 16 + h < height ? y + 16 : Math.min(height-h-4,y - h - 8)) + 'px';
         };
         element.addEventListener('mouseenter', e => {
+            if (!element.isConnected) return;
+            tip.style.zoom = '';
             tip.replaceChildren();
             const group = (lines, color = '#eee') => {
                 const block = document.createElement('div');
@@ -1406,6 +1496,9 @@ class MuWebClient {
             };
             render(group);
             tip.classList.remove('hidden');
+            if (tip.offsetHeight > innerHeight - 8) {
+                tip.style.zoom = Math.min(1, (innerHeight - 8) / tip.offsetHeight);
+            }
             position(e);
         });
         element.addEventListener('mousemove', position);
