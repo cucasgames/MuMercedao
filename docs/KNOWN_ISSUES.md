@@ -1,5 +1,7 @@
 # Bugs Conhecidos & Soluções — Mu Mercedes
 
+> 18/12 · Skills novas acertam, curam, buffam ou teleportam com números do SkillList, sem o modelo 3D específico do golpe. A área usa a distância do XML e no máximo 8 alvos. Buff cobre um bônus genérico de ataque ou defesa, não cada BuffIndex. Passivas não mudam ficha. Teleporte de aliado só avisa. O aprendizado por requisito entrega orbs e scrolls antes do jogador usar o item. Não há backup `before.tar.gz` deste deploy. Recarregar a aba para pegar `main.js?v=43`.
+
 > 18/12 · ClientDLL é referência parcial. Projeção web ainda requer comparação visual com o Windows. Reconexão abre nova sessão e não restaura estados transitórios como buffs. O cilindro verde do buff é provisório. Testes de rota cobrem o portão leste.
 
 > 18/12 · A prévia EIN mostra as texturas dos componentes. Simulação de partículas e vínculos automáticos com mapas e skills ainda pendentes.
@@ -32,7 +34,7 @@
 
 > Carregamento por etapas — A referência de enquadramento foi conferida no bar, tile (124, 132), com janela de 800 × 628. O alvo vertical foi reduzido e o chat ficou mais compacto. Os assets podem sair do cache conforme o espaço do navegador e as preferências do usuário.
 
-> Rodada de dados do servidor — O servidor web ainda usa a configuração atual de progressão inicial, dano e recarga para o conjunto de skills suportado. O catálogo completo do IGCN, AG, árvores de habilidade e requisitos de equipamento ainda não são universais. A disponibilidade natural do pergaminho Chain Lightning depende de monstros do nível adequado.
+> Rodada de dados do servidor — As 11 skills ajustadas mantêm dano, mana e recarga próprios. As 179 regulares seguem SkillList.xml. Árvores master e de 4ª classe ainda não são jogáveis. A disponibilidade natural do pergaminho Chain Lightning depende de monstros do nível adequado.
 
 > Atualização de 17/12/2026 — O estado em produção agora inclui os ajustes de câmera, rótulos e transparência em Lorencia e o novo HUD. Ainda faltam confirmar o enquadramento lado a lado com o cliente original e implementar AG, SD e atribuição E/R.
 

@@ -1,8 +1,8 @@
 import { skillIcon } from './engine/SkillAssets.js?v=3';
-import { bindGuide, addLocalLines, reference } from './localGuide.js?v=4';
+import { bindGuide, addLocalLines, reference } from './localGuide.js?v=5';
 import * as THREE from '../vendor/three.module.js';
 import { LorenciaTerrain, TERRAIN_SIZE } from './engine/TerrainBuilder.js?v=16';
-import { EntityManager } from './engine/EntityManager.js?v=25';
+import { EntityManager } from './engine/EntityManager.js?v=26';
 import { AudioManager } from './engine/AudioManager.js?v=12';
 import { CharSelectStage } from './engine/CharSelectStage.js?v=20';
 
@@ -211,7 +211,11 @@ class MuWebClient {
 
     async prepareCharacterSelect() {
         const local = reference(this,'local').catch(() => null);
-        this.gameDb ??= await this.getAssetJson('assets/data/game_db.json?v=11');
+        this.gameDb ??= await this.getAssetJson('assets/data/game_db.json?v=12');
+        const seasonSkills = await this.getAssetJson('assets/data/skills_s22.json?v=1').catch(() => ({}));
+        for (const [id, skill] of Object.entries(seasonSkills)) {
+            if (!this.gameDb.skills[id]) this.gameDb.skills[id] = skill;
+        }
         this.localData = await local;
         if (this.localData) {
             for (const category of ['items','skills']) {
@@ -576,6 +580,29 @@ class MuWebClient {
         });
 
         // HUD controls
+        const range = $('helper-range');
+        for (let n=1;n<=8;n++) range.add(new Option(String(n),String(n)));
+        $('helper-settings').onclick = () => {
+            const c = this.selfChar;
+            if (!c) return;
+            const field = $('helper-skill');
+            field.replaceChildren(new Option('Skill ativa','0'));
+            for (const id of c.skills || []) {
+                const skill = this.gameDb.skills[id];
+                if (skill && !skill.heal && skill.classes.includes(c.classId))
+                    field.add(new Option(skill.name,String(id)));
+            }
+            field.value = String(c.helperSkill || 0);
+            range.value = String(c.helperRange || 8);
+            $('helper-pick').checked = c.autoPick;
+            $('helper-pot').checked = c.autoPot;
+            $('win-helper').classList.toggle('hidden');
+        };
+        $('helper-save').onclick = () => {
+            this.send({type:'helper_save', range:Number(range.value), skill:Number($('helper-skill').value),
+                pick:$('helper-pick').checked, pot:$('helper-pot').checked});
+            $('win-helper').classList.add('hidden');
+        };
         $('btn-autohunt').addEventListener('click', () => {
             this.audio.play('click', 0.35);
             this.send({ type: 'toggle_autohunt' });
@@ -606,7 +633,7 @@ class MuWebClient {
         });
         this.bindTip($('btn-buff-quick'), group => {
             group(['Shadow Phantom Soldier'], '#ffd600');
-            group([this.selfChar?.buffSec ? 'Bônus de ataque e defesa ativo' : 'Receber bônus de ataque e defesa']);
+            group([this.selfChar?.buffSec ? 'Bônus de ataque e defesa ativo' : 'Aproxime-se do NPC para receber o bônus']);
         });
         $('btn-buff-quick').addEventListener('click', () => this.send({ type: 'npc_interact', npcId: 257 }));
         $('btn-open-skills')?.addEventListener('click', () => {
@@ -699,6 +726,7 @@ class MuWebClient {
                 if (sid) this.selectSkill(sid);
             } else if (k === 'escape') {
                 $('win-guide').classList.add('hidden');
+                $('win-helper').classList.add('hidden');
                 $('win-skills').classList.add('hidden');
                 if (!$('win-vault').classList.contains('hidden')) this.send({type:'vault_close'});
                 $('win-stats').classList.add('hidden');
@@ -907,7 +935,7 @@ class MuWebClient {
                 const token = this.token;
                 this.selectedMonsterId = null;
                 this.currentShopId = null;
-                for (const panel of ['shop','vault','inv','skills','stats']) $('win-'+panel).classList.add('hidden');
+                for (const panel of ['shop','vault','inv','skills','stats','helper']) $('win-'+panel).classList.add('hidden');
                 this.showToast('Reconectando… ' + (attempt+1) + '/3');
                 this.reconnectTimer = setTimeout(() => {
                     if (!this.ws && token === this.token && this.selfChar?.id === charId)
@@ -939,6 +967,7 @@ class MuWebClient {
         $('win-stats').classList.add('hidden');
         $('win-inv').classList.add('hidden');
         $('win-guide').classList.add('hidden');
+        $('win-helper').classList.add('hidden');
         $('win-skills').classList.add('hidden');
         $('win-vault').classList.add('hidden');
         $('win-shop').classList.add('hidden');
@@ -1005,6 +1034,8 @@ class MuWebClient {
                     mp: selfSnap.mp, maxMp: selfSnap.maxMp, exp: selfSnap.exp, expNext: selfSnap.expNext,
                     ag: selfSnap.ag, maxAg: selfSnap.maxAg, sd: selfSnap.sd, maxSd: selfSnap.maxSd,
                     level: selfSnap.level, resets: selfSnap.resets, zen: selfSnap.zen,
+                    physical:selfSnap.physical, magical:selfSnap.magical, defense:selfSnap.defense,
+                    dmgMin:selfSnap.dmgMin, dmgMax:selfSnap.dmgMax,
                     points: selfSnap.points, buffSec: selfSnap.buffSec, autoHunt: selfSnap.autoHunt,
                 });
                 this.updateLiveBars();
@@ -1041,7 +1072,7 @@ class MuWebClient {
             if (this.selfChar) {
                 this.selfChar.autoHunt = msg.enabled;
                 this.updateHelperButton();
-                this.showToast(msg.enabled ? '⚡ MU Helper ATIVADO (Caça & Coleta automática)' : 'MU Helper desativado');
+                this.showToast(msg.enabled ? '⚡ MU Helper ativado' : 'MU Helper desativado');
             }
             return;
         }
@@ -1057,6 +1088,10 @@ class MuWebClient {
         const c = this.selfChar;
         if (!c) return;
         if (!$('win-stats').classList.contains('hidden')) {
+            $('stat-phys').textContent = c.physical?.join(' ~ ') ?? '—';
+            $('stat-magic').textContent = c.magical?.join(' ~ ') ?? '—';
+            $('stat-dmg').textContent = [c.dmgMin,c.dmgMax].join(' - ');
+            $('stat-def').textContent = c.defense;
             $('stat-hp').textContent = c.hp + '/' + c.maxHp;
             $('stat-mp').textContent = c.mp + '/' + c.maxMp;
             $('stat-level').textContent = c.level;
@@ -1306,6 +1341,10 @@ class MuWebClient {
         $('stat-points').textContent = c.points;
         $('stat-dmg').textContent = `${c.dmgMin || 0} - ${c.dmgMax || 0}`;
         $('stat-def').textContent = c.defense || 0;
+        $('stat-phys').textContent = c.physical?.join(' ~ ') ?? '—';
+        $('stat-magic').textContent = c.magical?.join(' ~ ') ?? '—';
+        $('stat-speed').textContent = c.baseSpeed ?? '—';
+        $('stat-cast').textContent = c.baseCastSpeed ?? '—';
         $('stat-hp').textContent = `${c.hp}/${c.maxHp}`;
         $('stat-mp').textContent = `${c.mp}/${c.maxMp}`;
 

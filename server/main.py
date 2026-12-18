@@ -36,14 +36,15 @@ async def world_loop() -> None:
         if world.players:
             snapshot, events = world.tick(dt)
             snap_text = json.dumps(snapshot, separators=(",", ":"))
-            event_texts = [json.dumps(ev, separators=(",", ":")) for ev in events]
+            event_texts = [(ev.get("recipient"), json.dumps(ev, separators=(",", ":"))) for ev in events]
 
             dead_ids = []
             for cid, sess in list(world.players.items()):
                 try:
                     await sess.ws.send_text(snap_text)
-                    for et in event_texts:
-                        await sess.ws.send_text(et)
+                    for recipient, et in event_texts:
+                        if recipient is None or recipient == cid:
+                            await sess.ws.send_text(et)
                 except Exception:
                     dead_ids.append((cid, sess))
             for cid, dead in dead_ids:

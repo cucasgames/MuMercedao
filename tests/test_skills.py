@@ -75,6 +75,7 @@ class SkillTests(unittest.TestCase):
 
     def test_heal_uses_mana_reports_actual_gain_and_waits_for_cooldown(self):
         player = self.player(2)
+        player.char.update(x=173, y=127, ene=40)
         player.char["hp"] -= 12
         player.char["mp"] = 90
         with patch("world.time.time", return_value=100):

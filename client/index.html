@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mu Mercedes — Season 22 Web 3D</title>
-    <link rel="stylesheet" href="css/style.css?v=29">
+    <link rel="stylesheet" href="css/style.css?v=30">
 </head>
 <body>
     <!-- 3D Viewport -->
@@ -189,6 +189,7 @@
                 <button id="btn-autohunt" class="btn-helper" title="Ligar/Desligar MU Helper (H)">
                     ⚡ MU Helper: <strong id="autohunt-label">OFF</strong>
                 </button>
+                <button class="btn-helper" id="helper-settings" title="Configurar MU Helper">Ajustes</button>
                 <select id="warp-select" class="hud-select" title="Teleporte rápido em Lorencia">
                     <option value="">🌀 Mover para...</option>
                     <option value="safe">🏰 Cidade (Safe Zone)</option>
@@ -248,6 +249,10 @@
                     <div>MP: <strong id="stat-mp">0/0</strong></div>
                     <div>AG <strong id="stat-ag"></strong></div>
                     <div>SD <strong id="stat-sd"></strong></div>
+                    <div>Físico <strong id="stat-phys"></strong></div>
+                    <div>Mágico <strong id="stat-magic"></strong></div>
+                    <div>Vel. física base <strong id="stat-speed"></strong></div>
+                    <div>Vel. mágica base <strong id="stat-cast"></strong></div>
                     <div id="stat-detail">Intervalo de ataque <strong id="stat-cd"></strong></div>
                 </div>
                 <div id="stat-rows" class="stat-rows"></div>
@@ -273,6 +278,17 @@
             </div>
         </div>
 
+        <div id="win-helper" class="mu-window hidden">
+            <div class="win-title">MU Helper<button class="win-close" data-close="win-helper" aria-label="Fechar">✕</button></div>
+            <div class="win-body">
+                <label>Raio de caça <select id="helper-range" class="hud-select"></select></label>
+                <label>Habilidade <select id="helper-skill" class="hud-select"></select></label>
+                <label><input type="checkbox" id="helper-pot"> Usar poções de vida e mana</label>
+                <label><input type="checkbox" id="helper-pick"> Coletar itens e Zen</label>
+                <button class="btn-stat" id="helper-save">Salvar ajustes</button>
+                <small>Use H para ligar ou desligar a caça. Para formar um grupo, digite /party Nome no chat.</small>
+            </div>
+        </div>
         <div id="win-guide" class="mu-window hidden">
             <div class="win-title">Guia S22 · F1<button class="win-close" data-close="win-guide" aria-label="Fechar guia">✕</button></div>
             <div class="guide-tools">
@@ -375,6 +391,6 @@
         </div>
     </div>
 
-<script type="module" src="js/main.js?v=42"></script>
+<script type="module" src="js/main.js?v=43"></script>
 </body>
 </html>

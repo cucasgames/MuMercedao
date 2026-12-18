@@ -1,0 +1,117 @@
+"""Build from the supplied S22 source. Run from mu-web with python tools/build_combat.py."""
+import ast
+import json
+import re
+import struct
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SOURCE = ROOT.parent / 'IGCN/Source/zSources/GameServer'
+DATA = next((ROOT.parent / 'IGCN').glob('IGC.Server Suite-FULL-22.1.1.0 T2/Server/Files/Data'))
+
+
+def actions():
+    table = (SOURCE / 'AttackSpeedDataTable.h').read_text(errors='replace')
+    actions, skills, bindings = table.split('static const ')[1:]
+    lengths = {int(i): int(n) for i,n in re.findall(r'^\s*\{\s*(\d+),\s*(\d+),', actions, re.M)}
+    player = (ROOT / 'client/assets/models/player/player.bmd').read_bytes()
+    meshes, bones, count = struct.unpack_from('<3H', player, 36)
+    assert meshes == 0 and bones == 60 and count == 417
+    frames, offset = {}, 42
+    for i in range(count):
+        size, lock = struct.unpack_from('<hB', player, offset)
+        frames[i] = size
+        offset += 3 + size * lock * 12
+    assert {i for i,n in lengths.items() if frames[i] != n} == {213}
+    routes = {}
+    for sid, cid, weapon, raw in re.findall(r'^\s*\{\s*(\d+),\s*(\d+),\s*(-?\d+),\s*\{([^}]+)', bindings, re.M):
+        # Exclude the one inconsistent action. Both affected skills also have action 313.
+        ids = [int(x) for x in raw.split(',') if int(x) not in (0,213)]
+        assert ids and all(i in lengths and frames[i] > 1 for i in ids)
+        routes[f'{sid}:{cid}:{weapon}'] = ids
+    assert len(routes) == 519
+    db = json.loads((ROOT/'server/data/game_db.json').read_bytes())
+    for skill in db['skills'].values():
+        for cid in skill['classes']:
+            assert f"{skill['id']}:{cid}:-1" in routes
+    kinds = {sec.get('Index')+':'+item.get('Index'):int(item.get('KindB','0'))
+             for sec in ET.parse(DATA/'Items/ItemList.xml').getroot()
+             for item in sec if item.get('Slot') in ('0','1')}
+    areas = ET.parse(DATA/'Skills/Skill_UseArea.xml').getroot()
+    assert areas.get('AllowAllBuffs') == '0'
+    safe = {s.get('ID'):[[int(a.get(k)) for k in ('MapNumber','StartX','StartY','EndX','EndY')]
+                          for a in s.findall('Area')] for s in areas}
+    common = (DATA/'Common.ini').read_text(errors='replace')
+    cap = int(re.search(r'(?m)^ShadowPhantomBuffMaxLevel\s*=\s*(\d+)',common)[1])
+    drop = DATA / 'Items/Drop'
+    ini = (drop/'ItemDropRateControl.ini').read_text(errors='replace')
+    times = {k:int(re.search(r'(?m)^'+k+r'\s*=\s*(\d+)',ini)[1])
+             for k in ('ItemLootingTime','ItemDisappearTime','ZenDisappearTime')}
+    lorencia = ET.parse(DATA/'Map/MapAttribute.xml').find(".//Map[@Number='0']")
+    for k in ('ItemLootingTime','ItemDisappearTime'):
+        if int(lorencia.get(k,'-1')) >= 0:
+            times[k] = int(lorencia.get(k))
+    bag = ET.parse(drop/'EachMonsterMapList.xml').find("Map[@Number='0']").get('FileName')
+    drops = {}
+    for row in ET.parse(drop/'EachMonsterMapDrop'/bag).getroot():
+        assert all(row.get(k)=='-1' for k in ('PlayerMinReset','PlayerMaxReset','PlayerMinLevel','PlayerMaxLevel','MonsterElement'))
+        key = row.get('Cat')+':'+row.get('Index')
+        drops.setdefault(row.get('MonsterID'),[]).append(
+            [int(row.get('Rate')),key,int(row.get('MinLevel')),int(row.get('MaxLevel'))])
+    ai = {m.get('Index'):int(m.get('MoveRange')) for m in ET.parse(DATA/'Monsters/MonsterList.xml').getroot()
+          if m.get('Index') in db['monsters']}
+    xp = ET.parse(DATA/'ExpSystem.xml').getroot()
+    party_rates = [float(xp.find('PartyRegAddExp').get(key)) for key in ('One','Two','Three','Four','Five')]
+    return dict(routes=routes, kinds=kinds, safe=safe, phantomMax=cap, drops=drops, times=times,
+                moveRange=ai, partyRange=int(xp.get('PartyExpGainRange')), partyRates=party_rates)
+
+
+def formulas():
+    # Only straight-line arithmetic from the normal (no special buff) branches.
+    lua = (DATA/'Scripts/Character/CalcCharacter.lua').read_text(errors='replace')
+    def body(name):
+        return lua.split('function '+name+'(',1)[1].split('\nend',1)[0]
+    def expr(block, field):
+        value = re.findall(r'(?m)^\s*'+field+r'\s*=\s*([^\n]+)',block)[-1].split('--')[0].strip()
+        tree = ast.parse(value,mode='eval')
+        for node in ast.walk(tree):
+            if isinstance(node,ast.Name):
+                assert node.id in ('Strength','Dexterity','Energy','Vitality','Command','Leadership')
+            elif isinstance(node,ast.Constant):
+                assert type(node.value) in (float,int)
+            else:
+                assert isinstance(node,(ast.Expression,ast.BinOp,ast.Load,ast.Add,ast.Div,ast.Mult))
+        return ast.unparse(tree)
+    def branches(name):
+        rows = re.split(r'(?:else)?if\s*\(Class\s*==\s*CLASS_\w+\)\s*then',body(name))[1:]
+        assert len(rows)==16,name
+        return rows
+    lines = ['"""Generated by tools/build_combat.py from CalcCharacter.lua (normal stats)."""',
+             '', '', 'def base_stats(cid, Strength, Dexterity, Vitality, Energy, Command, bow=False):',
+             '    Leadership = Command']
+    names = 'Wizard Knight Elf Gladiator Lord Summoner RageFighter GrowLancer RuneWizard Slayer GunCrusher LightWizard LemuriaMage IllusionKnight Alchemist Crusader'.split()
+    for cid,name in enumerate(names):
+        physical = body(('ElfWithBow' if cid==2 else name)+'DamageCalc')
+        magic = body(name+'MagicDamageCalc')
+        lines.append(f'    if cid == {cid}:  # {name}')
+        for attr,field in [('low','AttackDamageMinRight'),('high','AttackDamageMaxRight')]:
+            val = expr(physical,field)
+            if cid==2:
+                val += ' if bow else '+expr(body('ElfWithoutBowDamageCalc'),field)
+            lines.append(f'        {attr} = {val}')
+        for attr,field,block in [('magic_low','MagicDamageMin',magic),('magic_high','MagicDamageMax',magic),
+                                 ('defense','Defense',branches('CalcDefense')[cid]),
+                                 ('speed','AttackSpeed',branches('CalcAttackSpeed')[cid]),
+                                 ('cast','MagicSpeed',branches('CalcAttackSpeed')[cid]),
+                                 ('ag','AG',branches('CalcAbilityGauge')[cid])]:
+            lines.append(f'        {attr} = {expr(block,field)}')
+        lines.append('        return int(low), int(high), int(magic_low), int(magic_high), int(defense), int(speed), int(cast), int(round(ag, 8))')
+    lines.append('    raise ValueError("Classe inválida")')
+    return '\n'.join(lines)+'\n'
+
+
+if __name__ == '__main__':
+    stats, data = formulas(), actions()
+    (ROOT/'server/s22_stats.py').write_bytes(stats.encode())
+    (ROOT/'server/data/combat.json').write_bytes((json.dumps(data,sort_keys=True)+'\n').encode())

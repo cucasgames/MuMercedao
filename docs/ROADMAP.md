@@ -1,5 +1,7 @@
 # 🗺️ Roadmap & Progresso — MuMercedao 3D
 
+> 18/12 · Skills regulares publicadas. Próximo corte: efeito visual por skill, fórmulas das árvores master e 4ª classe, e atributos das passivas. Conferir Poison, Hellfire, Soul Barrier e Teleport no domínio público.
+
 > 18/12 · Inventário dos 103 CPP e 96 cabeçalhos em CLIENTDLL.md. Pendentes pose de ataque por classe, materiais e luz, bônus e efeitos do mapa.
 
 > 18/12 · Effect importado integralmente. Levantar referências por mapa, conferir emissores e reproduzir no jogo com as configurações EIN.

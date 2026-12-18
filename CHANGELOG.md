@@ -1,5 +1,7 @@
 # Changelog — Mu Mercedes
 
+> 18/12 · Catálogo jogável das skills regulares S22. `tools/skill_catalog.py` gera 179 habilidades. O servidor aprende, gasta recurso e resolve ataque, área, buff, cura e teleporte. Publicado na VPS com o banco preservado. Árvores master e de 4ª classe continuam fora do combate.
+
 > 18/12 · Câmera ajustável e rótulos, caminho do Helper, interpolação, dicas de EXP e buff, ajuste de tooltip e reconexão WSS limitada. Inventário do ClientDLL em docs/CLIENTDLL.md.
 
 > 18/12 · Importação completa de Effect S22 com 1.552 arquivos de origem, dependências externas e pesquisa de modelos, configurações e texturas pelo F1.

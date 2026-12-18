@@ -14,15 +14,41 @@ import config
 from db import Database
 
 
-# Coeficientes de CalcAbilityGauge no CalcCharacter.lua do IGCN Season 22.
-AG_WEIGHTS = {
-    0: (20, 40, 30, 20, 0),
-    1: (15, 20, 30, 100, 0),
-    2: (30, 20, 30, 20, 0),
-    3: (20, 25, 30, 30, 0),
-    4: (30, 20, 10, 15, 30),
-    5: (20, 25, 30, 15, 0),
-}
+from s22_stats import base_stats
+
+COMBAT = json.loads((config.DATA_DIR / "combat.json").read_bytes())
+MAX_ZEN = 2_000_000_000
+CASTERS = {0, 5, 8, 10, 11, 12, 14}
+
+
+def weapon_type(c, items):
+    equipped = [items[i["key"]] for slot in ("weapon","shield")
+                if (i := c["equipment"].get(slot)) and i["key"] in items]
+    kinds = {COMBAT["kinds"].get(item["key"]) for item in equipped}
+    cid = c["classId"]
+    if cid == 2 and kinds & {8, 9}:
+        return 3
+    if cid == 10 and 84 in kinds:
+        return 4
+    if cid in (0, 3, 11) and any(i["section"] == 5 and i.get("twoHand") for i in equipped):
+        return 2
+    return int(bool(kinds - {None,10,11,14,15,75,89,90,91,114}))
+
+
+def action_for(c, items, skill_id):
+    cid = c["classId"]
+    weapon = -1 if skill_id else weapon_type(c, items)
+    ids = COMBAT["routes"].get(f"{skill_id}:{cid}:{weapon}")
+    if ids:
+        return ids[0]
+    if skill_id:
+        basic = COMBAT["routes"].get(f"0:{cid}:-1") or COMBAT["routes"].get(f"0:{cid}:0")
+        return basic[0] if basic else None
+    return None
+
+
+def _skill_key(name: str) -> str:
+    return "".join(ch for ch in name.lower() if ch.isalnum())
 
 
 def exp_for_next_level(level: int) -> int:
@@ -42,6 +68,8 @@ class GroundDrop:
     name: str = ""
     is_jewel: bool = False
     expires_at: float = 0.0
+    owner: int = 0
+    reserved_until: float = 0.0
 
 
 @dataclass
@@ -66,6 +94,9 @@ class MonsterEntity:
     zen_min: int
     zen_max: int
     respawn_sec: float
+    attack_period: float = 1.55
+    stride: float = 2.7
+    wander: int = 4
     state: str = "idle"  # idle, move, attack, dead
     target_char_id: Optional[int] = None
     next_atk_at: float = 0.0
@@ -89,7 +120,11 @@ class PlayerSession:
     ag: int = 0
     sd: int = 0
     buff_until: float = 0.0
+    buff_attack: int = 0
+    buff_defense: int = 0
     auto_hunt: bool = False
+    helper_range: int = 8
+    helper_skill: int = 0
     auto_pick: bool = True
     auto_pot: bool = True
     anchor_x: float = 133.0
@@ -98,12 +133,23 @@ class PlayerSession:
     last_save_at: float = field(default_factory=time.time)
     dirty: bool = False
     vault_open: bool = False
+    party: List[int] = field(default_factory=list)
+    invited_by: Optional[int] = None
+    invite_until: float = 0.0
 
 
 class GameWorld:
     def __init__(self, db: Database):
         self.db = db
         self.game_db = json.loads((config.DATA_DIR / "game_db.json").read_text(encoding="utf-8"))
+        extra = config.DATA_DIR / "skills_s22.json"
+        if extra.exists():
+            for key, skill in json.loads(extra.read_text(encoding="utf-8")).items():
+                self.game_db["skills"].setdefault(key, skill)
+        self.parchment_skills = {
+            item["learnSkill"] for item in self.game_db["items"].values() if item.get("learnSkill")
+        }
+        self._bind_scrolls()
         self.att = (config.DATA_DIR / "world1_att.bin").read_bytes()
         self.size = 256
 
@@ -273,6 +319,9 @@ class GameWorld:
                     zen_min=mdef["zenMin"],
                     zen_max=mdef["zenMax"],
                     respawn_sec=float(mdef["respawnSec"]),
+                    attack_period=mdef["atkSpeed"]/1000,
+                    stride=1000/max(1,mdef["moveSpeed"]),
+                    wander=COMBAT["moveRange"][str(mid)],
                     next_wander_at=time.time() + rng.uniform(1.0, 6.0),
                 )
                 next_id += 1
@@ -282,7 +331,7 @@ class GameWorld:
     def compute_stats(self, session: PlayerSession) -> Dict[str, Any]:
         c = session.char
         cls = self.game_db["classes"][str(c["classId"])]
-        formula_id = int(cls.get("formulaClassId", c["classId"]))
+        cid = c["classId"]
         items_db = self.game_db["items"]
 
         eq_dmg_min = 0
@@ -306,50 +355,28 @@ class GameWorld:
         max_hp = int(cls["baseHp"] + (c["level"] - 1) * cls["lvlHp"] + c["vit"] * cls["vitToHp"] + c["resets"] * 30)
         max_mp = int(cls["baseMp"] + (c["level"] - 1) * cls["lvlMp"] + c["ene"] * cls["eneToMp"])
 
-        # Exact IGCN Season 22 CalcCharacter.lua class formulas
-        cid = formula_id
-        s, a, v, e, cm = c["str"], c["agi"], c["vit"], c["ene"], c["cmd"]
-        if cid in (0, 5):  # Dark Wizard / Summoner (MagicDamageCalc)
-            base_min = int(e / 9)
-            base_max = int(e / 4)
-            if eq_magic_pct > 0:
-                base_min = int(base_min * (1 + eq_magic_pct / 200.0)) + int(eq_magic_pct / 8)
-                base_max = int(base_max * (1 + eq_magic_pct / 200.0)) + int(eq_magic_pct / 5)
-            base_def = int(a / (4 if cid == 0 else 3))
-        elif cid == 1:  # Dark Knight (KnightDamageCalc)
-            base_min = int(s / 6)
-            base_max = int(s / 4)
-            base_def = int(a / 3)
-        elif cid == 2:  # Fairy Elf (ElfWithBowDamageCalc)
-            base_min = int(s / 14 + a / 7)
-            base_max = int(s / 8 + a / 4)
-            base_def = int(a / 10)
-        elif cid == 3:  # Magic Gladiator (GladiatorDamageCalc)
-            base_min = int(s / 6 + e / 12)
-            base_max = int(s / 4 + e / 8)
-            base_def = int(a / 4)
-        else:  # Dark Lord (LordDamageCalc)
-            base_min = int(s / 7 + e / 14 + cm / 7)
-            base_max = int(s / 5 + e / 10 + cm / 5)
-            base_def = int(a / 7)
-
-        dmg_min = max(4, base_min + eq_dmg_min)
-        dmg_max = max(dmg_min + 3, base_max + eq_dmg_max)
-        defense = int(base_def + eq_def)
-
-        buff_active = time.time() < session.buff_until
-        if buff_active:
-            dmg_min = int(dmg_min * 1.35) + 12
-            dmg_max = int(dmg_max * 1.35) + 18
-            defense = int(defense * 1.35) + 15
-
-        atk_cd = max(0.32, 0.85 - min(0.45, c["agi"] / 650.0))
         attributes = (c["str"], c["agi"], c["vit"], c["ene"], c["cmd"])
-        max_ag = sum(value * weight for value, weight in zip(attributes, AG_WEIGHTS[formula_id])) // 100
+        bow = cid == 2 and weapon_type(c, items_db) == 3
+        low, high, magic_low, magic_high, base_def, speed, cast, max_ag = base_stats(cid, *attributes, bow)
+        if eq_magic_pct:
+            magic_low = int(magic_low * (1 + eq_magic_pct / 200)) + eq_magic_pct // 8
+            magic_high = int(magic_high * (1 + eq_magic_pct / 200)) + eq_magic_pct // 5
+        remaining = max(0, math.ceil(session.buff_until - time.time()))
+        bonus = session.buff_attack if remaining else 0
+        defense = int(base_def + eq_def) + (session.buff_defense if remaining else 0)
+        def attack_range(minimum, maximum):
+            left = max(4, minimum + eq_dmg_min + bonus)
+            return left, max(left + 3, maximum + eq_dmg_max + bonus)
+        physical = attack_range(low, high)
+        magical = attack_range(magic_low, magic_high)
+        dmg_min, dmg_max = magical if cid in CASTERS else physical
+        atk_cd = max(0.32, 0.85 - min(0.45, c["agi"] / 650.0))
         # CalcCharacter.ini, ShieldGageConstA/B; Summoner usa divisor 40.
-        shield_divisor = 40 if formula_id == 5 else 30
+        shield_divisor = 40 if cid == 5 else 30
         max_sd = sum(attributes) * 12 // 10 + c["level"] ** 2 // shield_divisor + defense
         return {
+            "physical": physical, "magical": magical,
+            "baseSpeed": speed, "baseCastSpeed": cast,
             "maxAg": max_ag,
             "maxSd": max_sd,
             "maxHp": max_hp,
@@ -359,7 +386,7 @@ class GameWorld:
             "defense": defense,
             "atkCd": atk_cd,
             "expNext": exp_for_next_level(c["level"]) if c["level"] < config.MAX_LEVEL else 0,
-            "buffSec": max(0, int(session.buff_until - time.time())),
+            "buffSec": remaining,
         }
 
     # ---------------- Player Join / Leave ----------------
@@ -384,9 +411,19 @@ class GameWorld:
         sess.char["hp"] = min(max(1, sess.char["hp"]), st["maxHp"])
         sess.char["mp"] = min(max(0, sess.char["mp"]), st["maxMp"])
         sess.ag, sess.sd = st["maxAg"], st["maxSd"]
+        learned = self._sync_skills(sess)
+        if learned:
+            self.db.save_character(sess.char)
+            self.emit({"type": "chat", "system": True, "text": f"{char_data['name']} aprendeu {', '.join(learned[:4])}."})
         sess.active_skill_id = next(
             (sid for sid in sess.char["skills"] if self._known_skill(sess, sid)), None
         )
+        options = self.db.helper_settings(cid)
+        sess.helper_range = options.get("range",8)
+        sess.auto_pick = options.get("pick",True)
+        sess.auto_pot = options.get("pot",True)
+        if self._known_skill(sess,options.get("skill")):
+            sess.helper_skill = options["skill"]
         self.players[cid] = sess
         self.emit({"type": "chat", "system": True, "text": f"⚔️ {char_data['name']} entrou em Lorencia!"})
         return sess
@@ -394,6 +431,7 @@ class GameWorld:
     def remove_player(self, char_id: int) -> None:
         sess = self.players.pop(char_id, None)
         if sess:
+            self._leave_party(sess)
             self.db.save_character(sess.char)
             self.emit({"type": "chat", "system": True, "text": f"👋 {sess.char['name']} desconectou."})
 
@@ -407,6 +445,54 @@ class GameWorld:
             return None
         skill = self.game_db["skills"].get(str(skill_id))
         return skill if skill and sess.char["classId"] in skill.get("classes", []) else None
+
+    def _bind_scrolls(self) -> None:
+        by_name = {_skill_key(skill["name"]): skill for skill in self.game_db["skills"].values()}
+        for item in self.game_db["items"].values():
+            if item.get("learnSkill") or item.get("section") not in (12, 15):
+                continue
+            name = item.get("name", "").lower()
+            for prefix in ("orb of ", "scroll of "):
+                if name.startswith(prefix):
+                    skill = by_name.get(_skill_key(name[len(prefix):]))
+                    if skill:
+                        item["learnSkill"] = skill["id"]
+                    break
+
+    def _skill_ready(self, c: Dict[str, Any], skill: Dict[str, Any]) -> bool:
+        return (
+            c["classId"] in skill.get("classes", [])
+            and c["level"] >= skill.get("reqLvl", 0)
+            and c["str"] >= skill.get("reqStr", 0)
+            and c["agi"] >= skill.get("reqAgi", 0)
+            and c["vit"] >= skill.get("reqVit", 0)
+            and c["ene"] >= skill.get("reqEne", 0)
+            and c["cmd"] >= skill.get("reqCmd", 0)
+        )
+
+    def _sync_skills(self, sess: PlayerSession) -> List[str]:
+        c = sess.char
+        equipped = set()
+        for item in c.get("equipment", {}).values():
+            if not item:
+                continue
+            idef = self.game_db["items"].get(item["key"], {})
+            if idef.get("skillIndex"):
+                equipped.add(idef["skillIndex"])
+        learned = []
+        for skill in self.game_db["skills"].values():
+            sid = skill["id"]
+            if sid in c["skills"] or sid in self.parchment_skills or c["classId"] not in skill.get("classes", []):
+                continue
+            if skill.get("itemSkill") and sid not in equipped:
+                continue
+            if not self._skill_ready(c, skill):
+                continue
+            c["skills"].append(sid)
+            learned.append(skill["name"])
+        if learned:
+            sess.dirty = True
+        return learned
 
     def _merchant(self, shop_id):
         return next((npc for npc in self.game_db["lorenciaNpcs"]
@@ -547,11 +633,32 @@ class GameWorld:
             skill = self._known_skill(sess, msg.get("skillId"))
             if skill is None:
                 return self.build_self_payload(sess, toast="Essa habilidade não foi aprendida.")
+            kind = skill.get("kind")
+            if kind == "passive":
+                return self.build_self_payload(sess, toast="Habilidade passiva. Ela permanece ativa sem seleção.")
+            if kind == "ally":
+                return self.build_self_payload(sess, toast="Essa habilidade precisa de um aliado.")
             sess.active_skill_id = skill["id"]
+            now = time.time()
             if skill.get("heal"):
-                return self._cast_heal(sess, skill, time.time())
+                return self._cast_heal(sess, skill, now)
+            if kind == "buff":
+                return self._cast_buff(sess, skill, now)
+            if kind == "teleport":
+                return self._cast_teleport(sess, skill, now)
             return self.build_self_payload(sess)
 
+        if action == "helper_save":
+            radius, skill = msg.get("range"), msg.get("skill")
+            pick, pot = msg.get("pick"), msg.get("pot")
+            known = self._known_skill(sess,skill)
+            if (type(radius) is not int or not 1 <= radius <= 8 or type(skill) is not int
+                    or type(pick) is not bool or type(pot) is not bool
+                    or (skill and (not known or known.get("heal") or known.get("kind") not in (None, "attack")))):
+                return {"type":"toast","text":"Configuração inválida para este personagem."}
+            self.db.save_helper(c["id"],dict(range=radius,skill=skill,pick=pick,pot=pot))
+            sess.helper_range, sess.helper_skill, sess.auto_pick, sess.auto_pot = radius,skill,pick,pot
+            return self.build_self_payload(sess,toast="MU Helper salvo.")
         if action == "toggle_autohunt":
             for key in ("enabled", "autoPick", "autoPot"):
                 if key in msg and type(msg[key]) is not bool:
@@ -590,8 +697,10 @@ class GameWorld:
                 st = self.compute_stats(sess)
                 c["hp"] = min(c["hp"] + (5 if stat == "vit" else 0), st["maxHp"])
                 c["mp"] = min(c["mp"] + (2 if stat == "ene" else 0), st["maxMp"])
+                learned = self._sync_skills(sess)
                 sess.dirty = True
-                return self.build_self_payload(sess)
+                toast = f"Aprendeu {', '.join(learned)}." if learned else None
+                return self.build_self_payload(sess, toast=toast)
             return None
 
         if action == "use_item":
@@ -640,6 +749,8 @@ class GameWorld:
                     sell_val = self._sell_price(it)
                     if not sell_val:
                         return {"type": "toast", "text": "Item sem preço de venda."}
+                    if c["zen"] + sell_val > MAX_ZEN:
+                        return {"type":"toast","text":"Limite de Zen atingido."}
                     c["inventory"].pop(i)
                     c["zen"] += sell_val
                     sess.dirty = True
@@ -651,9 +762,16 @@ class GameWorld:
             if type(npc_id) is not int:
                 return {"type": "toast", "text": "Interação inválida."}
             if npc_id == 257:  # Shadow Phantom Soldier Buffer
-                sess.buff_until = now + 600
-                self.emit({"type": "combat_fx", "kind": "buff", "x": c["x"], "y": c["y"], "color": "#44ffaa", "text": "ELF BUFF!"})
-                return self.build_self_payload(sess, toast="✨ Shadow Phantom Buff ativo (+35% Dano e Defesa por 10 min)!")
+                level = c["level"]
+                if level > COMBAT["phantomMax"]:
+                    return {"type":"toast", "text":f"Bônus disponível até o nível {COMBAT['phantomMax']}."}
+                # Scripts/Misc/MiscCalc.lua ShadowPhantomBuffCalc
+                sess.buff_attack = min(level, 180) // 3 + 45
+                sess.buff_defense = min(level, 180) // 5 + 50
+                duration = 1800 + 10 * level
+                sess.buff_until = now + duration
+                self.emit({"type":"combat_fx","kind":"buff","x":c["x"],"y":c["y"],"color":"#44ffaa","text":"ELF BUFF!"})
+                return self.build_self_payload(sess, toast=f"Shadow Phantom · Ataque +{sess.buff_attack} · Defesa +{sess.buff_defense} · {duration//60}:{duration%60:02}")
             return None
 
         if action == "reset":
@@ -682,6 +800,79 @@ class GameWorld:
 
         return None
 
+    def _party_notify(self, members, text):
+        for member in members:
+            self.emit({"type": "chat", "system": True, "recipient": member, "text": text})
+
+    def _leave_party(self, sess):
+        cid = sess.char["id"]
+        party = sess.party
+        if cid in party:
+            party.remove(cid)
+        sess.party = []
+        self._party_notify(party, f"{sess.char['name']} saiu do grupo.")
+        if len(party) == 1:
+            self.players[party[0]].party = []
+        for player in self.players.values():
+            if player.invited_by == cid:
+                player.invited_by = None
+
+    def _party_command(self, sess, args):
+        cid = sess.char["id"]
+        party = sess.party
+        def notice(text):
+            return {"type":"chat","system":True,"text":text}
+        if not args:
+            return notice("Grupo: " + ", ".join(self.players[i].char["name"] for i in party)
+                          if party else "Use /party Nome, /party aceitar, /party recusar ou /party sair.")
+        arg = args[0].casefold()
+        if arg == "sair":
+            self._leave_party(sess)
+            sess.invited_by = None
+            return notice("Você está sem grupo.")
+        if arg == "recusar":
+            sess.invited_by = None
+            return notice("Convite recusado.")
+        if arg == "aceitar":
+            leader = self.players.get(sess.invited_by)
+            sess.invited_by = None
+            if (not leader or time.time() >= sess.invite_until or party or len(leader.party) >= 5
+                    or (leader.party and leader.party[0] != leader.char["id"])):
+                return notice("Convite inválido ou expirado.")
+            if not leader.party:
+                leader.party = [leader.char["id"]]
+            leader.party.append(cid)
+            sess.party = leader.party
+            self._party_notify(sess.party[:-1], f"{sess.char['name']} entrou no grupo.")
+            return self._party_command(sess, [])
+        if party and (party[0] != cid or len(party) >= 5):
+            return notice("Somente o líder de um grupo com vaga pode convidar.")
+        target = next((p for p in self.players.values() if p.char["name"].casefold() == arg), None)
+        if not target or target is sess or target.party:
+            return notice("Personagem indisponível.")
+        now = time.time()
+        if target.invited_by and now < target.invite_until:
+            return notice("Já existe um convite pendente.")
+        target.invited_by, target.invite_until = cid, now + 30
+        self._party_notify([target.char["id"]], f"{sess.char['name']} convidou você. Use /party aceitar ou /party recusar em 30 s.")
+        return notice("Convite enviado.")
+
+    def _share_exp(self, sess, mon):
+        members = [sess]
+        for cid in sess.party:
+            other = self.players[cid]
+            c = other.char
+            if (other is not sess and c["mapId"] == sess.char["mapId"]
+                    and not self.is_safe_zone(int(c["x"]), int(c["y"]))
+                    and math.hypot(c["x"]-mon.x,c["y"]-mon.y) <= COMBAT["partyRange"]):
+                members.append(other)
+        pool = int(mon.exp * config.EXP_RATE * COMBAT["partyRates"][len(members)-1])
+        total = sum(m.char["level"] for m in members)
+        shares = [pool*m.char["level"]//total for m in members]
+        shares[0] += pool - sum(shares)
+        for member, share in zip(members, shares):
+            self._grant_exp(member, share)
+
     def _handle_command(self, sess: PlayerSession, cmd_text: str) -> Optional[Dict[str, Any]]:
         parts = cmd_text.split()
         cmd = parts[0].lower()
@@ -693,12 +884,14 @@ class GameWorld:
             return {"type": "toast", "text": f"Destinos: /move {keys}"}
         if cmd == "/reset":
             return self._try_reset(sess)
+        if cmd == "/party":
+            return self._party_command(sess, parts[1:])
         if cmd == "/online":
             names = [p.char["name"] for p in self.players.values()]
             return {"type": "chat", "system": True, "text": f"👥 Online ({len(names)}): {', '.join(names)}"}
         if cmd == "/buff":
             return self.handle_action(sess, {"type": "npc_interact", "npcId": 257})
-        return {"type": "toast", "text": "Comandos: /move <safe|aranhas|touros|esqueletos|boss>, /reset, /buff, /online"}
+        return {"type": "toast", "text": "Comandos: /move <safe|aranhas|touros|esqueletos|boss>, /party, /buff, /online"}
 
     def _try_reset(self, sess: PlayerSession) -> Dict[str, Any]:
         c = sess.char
@@ -744,7 +937,7 @@ class GameWorld:
             return False
         if not 1 <= qty <= 99:
             return False
-        c["inventory"].append({"uid": secrets.token_hex(6), "key": key, "level": level, "qty": qty, **metadata})
+        c["inventory"].append({"uid": secrets.token_hex(16), "key": key, "level": level, "qty": qty, **metadata})
         return True
 
     def _use_or_equip_item(self, sess: PlayerSession, uid: str, target_slot: Optional[str] = None) -> Optional[Dict[str, Any]]:
@@ -847,8 +1040,10 @@ class GameWorld:
             c["equipment"][slot] = it
             if prev:
                 c["inventory"].append(prev)
+            learned = self._sync_skills(sess)
             sess.dirty = True
-            return self.build_self_payload(sess, toast=f"Equipou {idef['name']} +{it.get('level', 0)}")
+            extra = f" Aprendeu {', '.join(learned)}." if learned else ""
+            return self.build_self_payload(sess, toast=f"Equipou {idef['name']} +{it.get('level', 0)}.{extra}")
         return None
 
     def _consume_one(self, c: Dict[str, Any], inv_idx: int) -> None:
@@ -862,10 +1057,18 @@ class GameWorld:
         if not d:
             return None
         c = sess.char
+        now = time.time()
+        if now >= d.expires_at:
+            self.drops.pop(drop_id, None)
+            return None
+        if d.owner and d.owner != c["id"] and now < d.reserved_until:
+            return {"type":"toast","text":"Item reservado para quem derrotou o monstro."}
         if math.hypot(c["x"] - d.x, c["y"] - d.y) > 9.0:
             sess.path = self.find_path(int(c["x"]), int(c["y"]), int(d.x), int(d.y))
             return None
         if d.kind == "zen":
+            if d.amount <= 0 or c["zen"] + d.amount > MAX_ZEN:
+                return {"type":"toast","text":"Limite de Zen atingido."}
             c["zen"] += d.amount
             self.drops.pop(drop_id, None)
             sess.dirty = True
@@ -878,6 +1081,12 @@ class GameWorld:
 
     def _cast_heal(self, sess: PlayerSession, skill: Dict[str, Any], now: float) -> Dict[str, Any]:
         c = sess.char
+        x, y = int(c["x"]), int(c["y"])
+        if self.is_safe_zone(x,y) and not any(
+            m == c["mapId"] and x1 <= x <= x2 and y1 <= y <= y2
+            for m,x1,y1,x2,y2 in COMBAT["safe"].get(str(skill["id"]), [])
+        ):
+            return self.build_self_payload(sess, toast="Cura indisponível nesta zona segura.")
         st = self.compute_stats(sess)
         if now < sess.next_atk_at:
             return self.build_self_payload(sess, toast="Aguarde a recarga da habilidade.")
@@ -890,8 +1099,65 @@ class GameWorld:
         c["mp"] -= skill["mp"]
         sess.ag -= skill.get("ag", 0)
         sess.next_atk_at = now + skill["cd"]
-        self._heal_player(sess, int(60 + c["ene"] * 1.4), st["maxHp"], skill["color"])
+        self.emit({"type":"combat_fx", "kind":"cast", "skillId":skill["id"], "charId":c["id"],
+                   "cooldown":skill["cd"], "actionId":action_for(c,self.game_db["items"],skill["id"])})
+        self._heal_player(sess, c["ene"] // 5 + 5, st["maxHp"], skill["color"])
         return self.build_self_payload(sess)
+
+    def _pay_skill(self, sess: PlayerSession, skill: Dict[str, Any], now: float) -> Optional[str]:
+        c = sess.char
+        if now < sess.next_atk_at:
+            return "Aguarde a recarga da habilidade."
+        if c["mp"] < skill["mp"]:
+            return "Mana insuficiente."
+        if sess.ag < skill.get("ag", 0):
+            return "AG insuficiente."
+        c["mp"] -= skill["mp"]
+        sess.ag -= skill.get("ag", 0)
+        sess.next_atk_at = now + float(skill["cd"])
+        sess.dirty = True
+        return None
+
+    def _cast_buff(self, sess: PlayerSession, skill: Dict[str, Any], now: float) -> Dict[str, Any]:
+        c = sess.char
+        blocked = self._pay_skill(sess, skill, now)
+        if blocked:
+            return self.build_self_payload(sess, toast=blocked)
+        amount = max(10, c["ene"] // 5 + c["str"] // 8)
+        if skill.get("buffStat") == "attack":
+            sess.buff_attack = amount
+        else:
+            sess.buff_defense = amount
+        sess.buff_until = now + int(skill.get("duration") or 60)
+        self.emit({
+            "type": "combat_fx", "kind": "buff", "x": c["x"], "y": c["y"],
+            "color": skill["color"], "text": skill["name"],
+            "skillId": skill["id"], "charId": c["id"],
+            "actionId": action_for(c, self.game_db["items"], skill["id"]),
+        })
+        return self.build_self_payload(sess, toast=f"{skill['name']} ativo.")
+
+    def _cast_teleport(self, sess: PlayerSession, skill: Dict[str, Any], now: float) -> Dict[str, Any]:
+        c = sess.char
+        dist = max(2, int(skill.get("range") or 6))
+        nx = int(round(c["x"] + math.cos(sess.dir) * dist))
+        ny = int(round(c["y"] + math.sin(sess.dir) * dist))
+        if not self.is_walkable(nx, ny):
+            nx, ny = self.nearest_walkable(nx, ny)
+        if (nx, ny) == (int(c["x"]), int(c["y"])):
+            return self.build_self_payload(sess, toast="Não há espaço para teleportar.")
+        blocked = self._pay_skill(sess, skill, now)
+        if blocked:
+            return self.build_self_payload(sess, toast=blocked)
+        c["x"], c["y"] = float(nx), float(ny)
+        sess.path.clear()
+        sess.target_monster_id = None
+        self.emit({
+            "type": "combat_fx", "kind": "skill", "skillId": skill["id"], "charId": c["id"],
+            "sx": c["x"], "sy": c["y"], "tx": nx, "ty": ny, "color": skill["color"], "aoe": 0,
+            "actionId": action_for(c, self.game_db["items"], skill["id"]),
+        })
+        return self.build_self_payload(sess, toast="Teleport.")
 
     def _heal_player(self, sess: PlayerSession, amount: int, max_hp: int, color: str) -> None:
         c = sess.char
@@ -926,7 +1192,7 @@ class GameWorld:
 
     def _tick_player(self, sess: PlayerSession, dt: float, now: float) -> None:
         c = sess.char
-        formula_id = int(self.game_db["classes"][str(c["classId"])].get("formulaClassId", c["classId"]))
+        cid = c["classId"]
         st = self.compute_stats(sess)
 
         sess.ag = min(sess.ag, st["maxAg"])
@@ -940,7 +1206,7 @@ class GameWorld:
             mp_r = int(st["maxMp"] * (0.14 if safe else 0.05)) + 3
             c["hp"] = min(st["maxHp"], c["hp"] + hp_r)
             c["mp"] = min(st["maxMp"], c["mp"] + mp_r)
-            ag_percent = 5 if formula_id == 1 else 3
+            ag_percent = 5 if cid == 1 else 3
             sess.ag = min(st["maxAg"], sess.ag + (5 if safe else 2) + st["maxAg"] * ag_percent // 100)
             if safe:
                 sess.sd = min(st["maxSd"], sess.sd + max(1, st["maxSd"] // 30))
@@ -966,10 +1232,10 @@ class GameWorld:
             sess.target_monster_id = None
             target_mon = None
 
-        skill_def = self._known_skill(sess, sess.active_skill_id)
+        skill_def = self._known_skill(sess, (sess.helper_skill if sess.auto_hunt else 0) or sess.active_skill_id)
         if skill_def and not self._can_use_attack_skill(sess, skill_def):
             skill_def = None
-        atk_range = float(skill_def["range"]) if skill_def else (6.0 if formula_id in (0, 2, 5) else 2.6)
+        atk_range = float(skill_def["range"]) if skill_def else (6.0 if cid in CASTERS or weapon_type(c,self.game_db["items"]) == 3 else 2.6)
 
         if target_mon:
             dist = math.hypot(target_mon.x - c["x"], target_mon.y - c["y"])
@@ -1025,6 +1291,10 @@ class GameWorld:
                 if math.hypot(c["x"] - d.x, c["y"] - d.y) <= 7.5:
                     self._try_pickup(sess, did)
 
+        current = self.monsters.get(sess.target_monster_id)
+        if current and math.hypot(current.x-sess.anchor_x,current.y-sess.anchor_y) > sess.helper_range:
+            sess.target_monster_id = None
+            sess.path.clear()
         # Acquire nearest living monster around anchor
         if not sess.target_monster_id or sess.target_monster_id not in self.monsters or self.monsters[sess.target_monster_id].state == "dead":
             best = None
@@ -1033,7 +1303,7 @@ class GameWorld:
                 if mon.state == "dead":
                     continue
                 d_anchor = math.hypot(mon.x - sess.anchor_x, mon.y - sess.anchor_y)
-                if d_anchor > 24.0:
+                if d_anchor > sess.helper_range:
                     continue
                 d_me = math.hypot(mon.x - c["x"], mon.y - c["y"])
                 if d_me < best_d:
@@ -1045,7 +1315,7 @@ class GameWorld:
                 sess.path = self.find_path(int(c["x"]), int(c["y"]), int(sess.anchor_x), int(sess.anchor_y))
 
     def _can_use_attack_skill(self, sess: PlayerSession, skill: Dict[str, Any]) -> bool:
-        return not skill.get("heal") and sess.char["mp"] >= skill["mp"] and sess.ag >= skill.get("ag", 0)
+        return skill.get("kind") in (None, "attack") and not skill.get("heal") and sess.char["mp"] >= skill["mp"] and sess.ag >= skill.get("ag", 0)
 
     def _perform_player_attack(
         self,
@@ -1097,7 +1367,7 @@ class GameWorld:
                 if mon.id != primary.id and mon.state != "dead":
                     if math.hypot(mon.x - primary.x, mon.y - primary.y) <= aoe:
                         targets.append(mon)
-                        if len(targets) >= 5:
+                        if len(targets) >= (8 if skill_def.get("scaled") else 5):
                             break
 
         self.emit({
@@ -1109,11 +1379,24 @@ class GameWorld:
             "color": color,
             "aoe": 0 if chain else aoe,
             "skillId": skill_def["id"] if use_skill else 0,
+            "actionId": action_for(c, self.game_db["items"], skill_def["id"] if use_skill else 0),
             **({"chainTargets": [{"x": mon.x, "y": mon.y} for mon in targets[1:]]} if chain else {}),
         })
 
         for index, mon in enumerate(targets):
-            raw_dmg = random.randint(st["dmgMin"], st["dmgMax"]) * mult
+            limits = (st["dmgMin"], st["dmgMax"])
+            if use_skill and c["classId"] == 3:
+                limits = st["magical" if skill_def["id"] in (4,9,11) else "physical"]
+            if use_skill and skill_def.get("scaled"):
+                stat_name = {1: "str", 2: "agi", 3: "ene", 4: "vit", 5: "cmd"}.get(skill_def.get("statType"))
+                divisor = skill_def.get("statValue") or 0
+                plus = c.get(stat_name, 0) / divisor if stat_name and divisor > 0 else 0
+                limits = st["magical"] if skill_def.get("magic") else st["physical"]
+                low = max(1, int(limits[0] + skill_def.get("baseDmg", 0) + plus))
+                high = max(low, int(limits[1] + skill_def.get("baseDmg", 0) + plus * 1.5))
+                raw_dmg = random.randint(low, high)
+            else:
+                raw_dmg = random.randint(*limits) * mult
             if chain:
                 raw_dmg *= chain[index]
             is_crit = random.random() < 0.16
@@ -1146,13 +1429,7 @@ class GameWorld:
         if sess.target_monster_id == mon.id:
             sess.target_monster_id = None
 
-        # Grant EXP (and share 35% bonus EXP to nearby friends in Lorencia!)
-        gain_exp = int(mon.exp * config.EXP_RATE)
-        self._grant_exp(sess, gain_exp)
-        for other in self.players.values():
-            if other.char["id"] != c["id"]:
-                if math.hypot(other.char["x"] - mon.x, other.char["y"] - mon.y) <= 18.0:
-                    self._grant_exp(other, int(gain_exp * 0.45))
+        self._share_exp(sess, mon)
 
         # Drop Zen
         zen_amt = int(random.randint(mon.zen_min, mon.zen_max) * config.ZEN_RATE)
@@ -1164,7 +1441,7 @@ class GameWorld:
             kind="zen",
             amount=zen_amt,
             name=f"{zen_amt:,} Zen",
-            expires_at=now + 60.0,
+            expires_at=now + COMBAT["times"]["ZenDisappearTime"],
         )
 
         # Roll Item / Potion / Jewel drop
@@ -1184,12 +1461,21 @@ class GameWorld:
                     item_level=drop_lvl,
                     name=label,
                     is_jewel=is_jewel,
-                    expires_at=now + 75.0,
+                    owner=c["id"], reserved_until=now + COMBAT["times"]["ItemLootingTime"],
+                    expires_at=now + COMBAT["times"]["ItemDisappearTime"],
                 )
                 if is_jewel:
                     self.emit({"type": "combat_fx", "kind": "jewel_drop", "x": mon.x, "y": mon.y, "text": f"💎 {label}"})
 
-    def _roll_item_drop(self, mon: MonsterEntity) -> Tuple[str, int]:
+    def _roll_item_drop(self, mon: MonsterEntity) -> Tuple[Optional[str], int]:
+        rows = COMBAT["drops"].get(str(mon.monster_id))
+        if rows:
+            roll = random.randint(1, 1_000_000)
+            for weight,key,low,high in rows:
+                roll -= weight
+                if roll <= 0:
+                    return (key, random.randint(low,high)) if key in self.game_db["items"] else (None,0)
+            return None, 0
         r = random.random()
         # Bosses guarantee jewels or high-tier gear/wings!
         if mon.monster_id in (42, 43):
@@ -1230,6 +1516,7 @@ class GameWorld:
             st = self.compute_stats(sess)
             c["hp"], c["mp"] = st["maxHp"], st["maxMp"]
             sess.ag, sess.sd = st["maxAg"], st["maxSd"]
+            self._sync_skills(sess)
             self.emit({"type": "combat_fx", "kind": "levelup", "charId": c["id"], "x": c["x"], "y": c["y"], "color": "#ffd740", "text": f"LEVEL {c['level']}!"})
             self.db.save_character(c)
         sess.dirty = True
@@ -1270,7 +1557,7 @@ class GameWorld:
             if dist <= mon.atk_range:
                 mon.state = "attack"
                 if now >= mon.next_atk_at:
-                    mon.next_atk_at = now + 1.55
+                    mon.next_atk_at = now + mon.attack_period
                     pst = self.compute_stats(target)
                     dmg = max(1, random.randint(mon.dmg_min, mon.dmg_max) - int(pst["defense"] * 0.55))
                     tc["hp"] = max(0, tc["hp"] - dmg)
@@ -1292,7 +1579,7 @@ class GameWorld:
                         mon.target_char_id = None
                         self.emit({"type": "chat", "system": True, "text": f"💀 {tc['name']} foi derrotado por {mon.name} e voltou para Lorencia."})
             else:
-                step = 2.7 * dt
+                step = min(dist,mon.stride * dt)
                 nx = mon.x + (dx / dist) * step
                 ny = mon.y + (dy / dist) * step
                 if self.is_walkable(int(nx), int(ny)) and not self.is_safe_zone(int(nx), int(ny)):
@@ -1306,7 +1593,7 @@ class GameWorld:
         if mon.state == "move":
             dx, dy = mon.move_tx - mon.x, mon.move_ty - mon.y
             dist = math.hypot(dx, dy)
-            step = 1.6 * dt
+            step = mon.stride * dt
             if dist <= step:
                 mon.x, mon.y = mon.move_tx, mon.move_ty
                 mon.state = "idle"
@@ -1321,8 +1608,8 @@ class GameWorld:
                     mon.state = "idle"
                     mon.next_wander_at = now + 2.0
         elif now >= mon.next_wander_at:
-            tx = int(mon.home_x + random.randint(-4, 4))
-            ty = int(mon.home_y + random.randint(-4, 4))
+            tx = int(mon.home_x + random.randint(-mon.wander, mon.wander))
+            ty = int(mon.home_y + random.randint(-mon.wander, mon.wander))
             if self.is_walkable(tx, ty) and not self.is_safe_zone(tx, ty):
                 mon.move_tx, mon.move_ty = float(tx), float(ty)
                 mon.state = "move"
@@ -1343,6 +1630,7 @@ class GameWorld:
                 "ag": min(sess.ag, st["maxAg"]),
                 "sd": min(sess.sd, st["maxSd"]),
                 "autoHunt": sess.auto_hunt,
+                "helperRange": sess.helper_range, "helperSkill": sess.helper_skill,
                 "autoPick": sess.auto_pick,
                 "autoPot": sess.auto_pot,
                 "activeSkillId": sess.active_skill_id,
@@ -1385,6 +1673,8 @@ class GameWorld:
                 "expNext": st["expNext"],
                 "zen": c["zen"],
                 "points": c["points"],
+                "physical": st["physical"], "magical": st["magical"], "defense": st["defense"],
+                "dmgMin": st["dmgMin"], "dmgMax": st["dmgMax"],
                 "buffSec": st["buffSec"],
                 "autoHunt": sess.auto_hunt,
                 "equipment": eq_vis,

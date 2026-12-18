@@ -74,9 +74,9 @@ export class EntityManager {
 
     async loadCharacterAssets() {
         [this.playerManifest, this.itemManifest, this.playerSkeletonBmd] = await Promise.all([
-            fetch('assets/textures/player_manifest.json?v=2').then(r => r.json()),
+            fetch('assets/textures/player_manifest.json?v=3').then(r => r.json()),
             fetch('assets/textures/item_manifest.json').then(r => r.json()),
-            fetchBMD('assets/models/player/player.bmd', { maxActions: 170 }),
+            fetchBMD('assets/models/player/player.bmd', { maxActions: 334 }),
         ]);
     }
 
@@ -572,12 +572,30 @@ export class EntityManager {
         ent.currentActionId = actionId;
     }
 
+    // Shared immutable clip per action. Each entity owns its mixer and playback state.
+    _combatAction(player, id) {
+        if (!Number.isInteger(id) || id < 0 || !this.playerSkeletonBmd.actions[id]) return false;
+        if (player.actions.has(id)) return true;
+        this.combatClips ??= new Map();
+        if (!this.combatClips.has(id)) {
+            const rig = buildSkeletonAndClips(this.playerSkeletonBmd, { actionIds:[id], fps:9 });
+            const clip = rig.clips.get(id);
+            rig.skeleton.dispose();
+            if (!clip) return false;
+            this.combatClips.set(id, clip);
+        }
+        player.actions.set(id, player.mixer.clipAction(this.combatClips.get(id)));
+        return true;
+    }
+
     handleCombatFx(ev, audio) {
         if (ev.kind === 'player_hit') {
             this._strike(this.monsters.get(ev.monsterId), 3, ev.cooldown);
-        } else if (ev.kind === 'swing' || ev.kind === 'skill') {
+        } else if (ev.kind === 'swing' || ev.kind === 'skill' || ev.kind === 'cast') {
             const player = this.players.get(ev.charId);
-            if (player) {
+            if (player && this._combatAction(player, ev.actionId)) {
+                this._strike(player, ev.actionId, ev.cooldown);
+            } else if (player) {
                 const caster = [0, 2, 5].includes(player.data.classId);
                 const id = ev.kind === 'skill' ? (caster ? 155 : 117) : (caster ? 163 : 113);
                 const chain = ev.kind === 'skill' && ev.skillId === 215 && this.chainClip;

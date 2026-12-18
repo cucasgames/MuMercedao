@@ -10,7 +10,7 @@ const labels = {
 
 export function reference(client, name) {
     if (!cache.has(name)) {
-        const request = client.getAssetJson('assets/data/s22-' + name + '.json?v=1')
+        const request = client.getAssetJson('assets/data/s22-' + name + (name==='local' ? '.json?v=2' : '.json?v=1'))
             .catch(error => { cache.delete(name); throw error; });
         cache.set(name, request);
     }

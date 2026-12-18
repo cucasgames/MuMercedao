@@ -25,11 +25,16 @@ class Database:
         self.conn = sqlite3.connect(str(db_path), check_same_thread=False)
         self.conn.row_factory = sqlite3.Row
         self._init_schema()
+        self._install_item_guards()
 
     def _init_schema(self) -> None:
         cur = self.conn.cursor()
         cur.executescript(
             """
+            CREATE TABLE IF NOT EXISTS helper_settings (
+                character_id INTEGER PRIMARY KEY,
+                preferences TEXT NOT NULL
+            );
             CREATE TABLE IF NOT EXISTS accounts (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 username TEXT UNIQUE NOT NULL COLLATE NOCASE,
@@ -79,7 +84,63 @@ class Database:
         for name in ("skill_slots_json", "warehouse_json"):
             if name not in columns:
                 cur.execute(f"ALTER TABLE characters ADD COLUMN {name} TEXT NOT NULL DEFAULT '[]'")
+        cur.execute("""CREATE TRIGGER IF NOT EXISTS remove_helper AFTER DELETE ON characters
+                       BEGIN DELETE FROM helper_settings WHERE character_id=OLD.id; END""")
         self.conn.commit()
+
+    def helper_settings(self, cid):
+        row = self.conn.execute("SELECT preferences FROM helper_settings WHERE character_id=?", (cid,)).fetchone()
+        return json.loads(row[0]) if row else {}
+
+    def save_helper(self, cid, options):
+        with self.conn:
+            self.conn.execute("INSERT OR REPLACE INTO helper_settings VALUES (?, ?)", (cid,json.dumps(options)))
+
+    def _install_item_guards(self):
+        # SQLite triggers cover inserts from both character creation connections
+        # and writes from the game loop. All container changes commit together.
+        with self.conn:
+            self.conn.execute("BEGIN IMMEDIATE")
+            if self.conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='item_owner_v1'").fetchone():
+                return
+            self.conn.execute("""
+                CREATE TABLE item_owner_v1 (
+                    uid TEXT NOT NULL PRIMARY KEY CHECK(length(uid)>0),
+                    character_id INTEGER NOT NULL,
+                    quantity INTEGER NOT NULL CHECK(typeof(quantity)='integer' AND quantity>=1)
+                ) WITHOUT ROWID
+            """)
+            self.conn.execute("CREATE INDEX items_by_owner ON item_owner_v1(character_id)")
+            self.conn.execute("""
+                CREATE VIEW character_items_v1 AS
+                SELECT c.id AS owner, j.value AS item FROM characters c, json_each(c.inventory_json) j
+                UNION ALL
+                SELECT c.id, j.value FROM characters c, json_each(c.equipment_json) j WHERE j.type != 'null'
+                UNION ALL
+                SELECT c.id, j.value FROM characters c, json_each(c.warehouse_json) j
+            """)
+            insert = """
+                INSERT INTO item_owner_v1(uid,character_id,quantity)
+                SELECT json_extract(item,'$.uid'),owner,coalesce(json_extract(item,'$.qty'),1)
+                FROM character_items_v1
+            """
+            self.conn.execute(insert)
+            for name,event in (("create","INSERT"),("store","UPDATE OF inventory_json,equipment_json,warehouse_json,zen")):
+                self.conn.execute(f"""
+                    CREATE TRIGGER guard_{name}_v1 AFTER {event} ON characters
+                    BEGIN
+                        SELECT CASE WHEN typeof(NEW.zen)!='integer' OR NEW.zen NOT BETWEEN 0 AND 2000000000
+                            THEN RAISE(ABORT,'invalid zen') END;
+                        DELETE FROM item_owner_v1 WHERE character_id=NEW.id;
+                        {insert} WHERE owner=NEW.id;
+                    END
+                """)
+            self.conn.execute("""
+                CREATE TRIGGER guard_remove_v1 AFTER DELETE ON characters
+                BEGIN
+                    DELETE FROM item_owner_v1 WHERE character_id=OLD.id;
+                END
+            """)
 
     def register_account(self, username: str, password: str) -> Dict[str, Any]:
         username = username.strip()
@@ -163,16 +224,16 @@ class Database:
         # Starter equipment & inventory
         sw_sec, sw_idx = class_info["starterWeapon"]
         starter_weapon = {
-            "uid": secrets.token_hex(6),
+            "uid": secrets.token_hex(16),
             "key": f"{sw_sec}:{sw_idx}",
             "level": 1,
             "qty": 1,
         }
         equipment = {"weapon": starter_weapon}
         inventory = [
-            {"uid": secrets.token_hex(6), "key": "14:1", "level": 0, "qty": 10},  # 10x Small HP Potion
-            {"uid": secrets.token_hex(6), "key": "14:4", "level": 0, "qty": 10},  # 10x Small MP Potion
-            {"uid": secrets.token_hex(6), "key": "14:13", "level": 0, "qty": 1},  # 1x Starter Jewel of Bless
+            {"uid": secrets.token_hex(16), "key": "14:1", "level": 0, "qty": 10},  # 10x Small HP Potion
+            {"uid": secrets.token_hex(16), "key": "14:4", "level": 0, "qty": 10},  # 10x Small MP Potion
+            {"uid": secrets.token_hex(16), "key": "14:13", "level": 0, "qty": 1},  # 1x Starter Jewel of Bless
         ]
         skills = [class_info["starterSkill"]]
         # Give DK/DW/Elf a second classic skill right away to test AoE/buffs!
@@ -224,10 +285,10 @@ class Database:
     def expand_character(self, account_id: int, name: str, class_id: int, class_info: Dict[str, Any]) -> Dict[str, Any]:
         name = self._validate_character_data(name, class_info)
         c = class_info
-        weapon = {"uid": secrets.token_hex(6), "key": f'{c["starterWeapon"][0]}:{c["starterWeapon"][1]}', "level": 1, "qty": 1}
+        weapon = {"uid": secrets.token_hex(16), "key": f'{c["starterWeapon"][0]}:{c["starterWeapon"][1]}', "level": 1, "qty": 1}
         inventory = [
-            {"uid": secrets.token_hex(6), "key": "14:1", "level": 0, "qty": 10},
-            {"uid": secrets.token_hex(6), "key": "14:4", "level": 0, "qty": 10},
+            {"uid": secrets.token_hex(16), "key": "14:1", "level": 0, "qty": 10},
+            {"uid": secrets.token_hex(16), "key": "14:4", "level": 0, "qty": 10},
         ]
         now = int(time.time())
         try:
@@ -275,26 +336,26 @@ class Database:
         return cur.rowcount > 0
 
     def save_character(self, c: Dict[str, Any]) -> None:
-        self.conn.execute(
-            """
-            UPDATE characters SET
-                level=?, resets=?, exp=?, points=?,
-                str=?, agi=?, vit=?, ene=?, cmd=?,
-                hp=?, mp=?, zen=?, map_id=?, x=?, y=?,
-                inventory_json=?, equipment_json=?, skills_json=?, skill_slots_json=?,
-                warehouse_json=?, updated_at=?
-            WHERE id=?
-            """,
-            (
-                c["level"], c["resets"], c["exp"], c["points"],
-                c["str"], c["agi"], c["vit"], c["ene"], c["cmd"],
-                c["hp"], c["mp"], c["zen"], c["mapId"], c["x"], c["y"],
-                json.dumps(c["inventory"]), json.dumps(c["equipment"]),
-                json.dumps(c["skills"]), json.dumps(c.get("skillSlots", [])),
-                json.dumps(c.get("warehouse", [])), int(time.time()), c["id"],
-            ),
-        )
-        self.conn.commit()
+        with self.conn:
+            self.conn.execute(
+                """
+                UPDATE characters SET
+                    level=?, resets=?, exp=?, points=?,
+                    str=?, agi=?, vit=?, ene=?, cmd=?,
+                    hp=?, mp=?, zen=?, map_id=?, x=?, y=?,
+                    inventory_json=?, equipment_json=?, skills_json=?, skill_slots_json=?,
+                    warehouse_json=?, updated_at=?
+                WHERE id=?
+                """,
+                (
+                    c["level"], c["resets"], c["exp"], c["points"],
+                    c["str"], c["agi"], c["vit"], c["ene"], c["cmd"],
+                    c["hp"], c["mp"], c["zen"], c["mapId"], c["x"], c["y"],
+                    json.dumps(c["inventory"]), json.dumps(c["equipment"]),
+                    json.dumps(c["skills"]), json.dumps(c.get("skillSlots", [])),
+                    json.dumps(c.get("warehouse", [])), int(time.time()), c["id"],
+                ),
+            )
 
     def _row_to_char(self, r: sqlite3.Row) -> Dict[str, Any]:
         return {

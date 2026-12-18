@@ -404,6 +404,26 @@ def convert_player_library(node=None):
     return library
 
 
+def convert_lorencia_armor(node=None):
+    """Armor stored in Item uses the player skeleton and material lookup."""
+    from audit_data import read_models
+    base = OUT_CLIENT / "textures"
+    path = base / "player_manifest.json"
+    manifest = json.loads(path.read_bytes())
+    files = [{"src":S22_CLIENT/"Item"/file, "path":file.lower()}
+             for file in ("GloveMale92.bmd","BootMale92.bmd")]
+    completed = 0
+    for row,plain in read_models(((r,r["src"].read_bytes()) for r in files),node):
+        for texture in parse_bmd_metadata(plain)[4]:
+            if not convert_texture_for_bmd(texture,[S22_CLIENT/"Item/texture"],base/"player",manifest):
+                raise ValueError(texture)
+        (OUT_CLIENT/"models/item"/row["path"]).write_bytes(plain)
+        completed += 1
+    if completed != len(files):
+        raise ValueError("Incomplete Lorencia armor")
+    path.write_bytes(json.dumps(manifest).encode())
+
+
 def convert_players_and_items() -> dict:
     print("2/5 Converting Season 22 Player skeleton, class bodies, sets, weapons & wings...")
     p_dirs = s22_dirs("Player")
@@ -413,6 +433,8 @@ def convert_players_and_items() -> dict:
     i_manifest: Dict[str, dict] = {}
     exported_player = convert_player_library()["files"]
 
+    i_out.mkdir(parents=True,exist_ok=True)
+    convert_lorencia_armor()
     exported_items = []
     item_specs = [
         ("Sword", range(1, 20)),
@@ -830,6 +852,9 @@ def import_igcn_s22_database() -> dict:
                            "durability": _int(a, "Durability"), "skill": _int(a, "Skill")})
         shops[shop_id] = {"name": name, "offers": offers}
 
+    lorencia_bag = S22_SERVER/"Items/Drop/EachMonsterMapDrop/MonsterMap_(0)_Bag.xml"
+    drop_keys = {f"{r.get('Cat')}:{r.get('Index')}" for r in ET.parse(lorencia_bag).iter("DropItem")}
+
     # 4. Authentic Items from IGCN Items/ItemList.xml (real stats, real requirements, real ModelFile!)
     items: Dict[str, dict] = {}
     slot_names = {
@@ -847,7 +872,7 @@ def import_igcn_s22_database() -> dict:
             idx = _int(a, "Index", -1)
             if idx < 0:
                 continue
-            if idx > 45 and f"{sec}:{idx}" not in shop_keys:
+            if idx > 45 and f"{sec}:{idx}" not in shop_keys | drop_keys:
                 continue
             key = f"{sec}:{idx}"
             slot = "misc" if sec == 12 and idx > 45 else slot_names.get(sec, "misc")
@@ -1047,6 +1072,8 @@ def import_igcn_s22_database() -> dict:
     (data_out / "game_db.json").write_text(json.dumps(db, ensure_ascii=False), encoding="utf-8")
 
     print(f"   IGCN S22 DB OK: {len(classes)} classes, {len(monsters)} monsters, {len(lorencia_spawns)} spots, {len(lorencia_npcs)} NPCs, {len(items)} items, {len(skills)} skills")
+    from skill_catalog import write_catalog
+    write_catalog()
     return db
 
 

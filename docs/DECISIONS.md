@@ -1,5 +1,9 @@
 # Decisões Técnicas & Preferências do Proprietário — Mu Mercedes
 
+> 18/12 · Ao terminar uma sessão com código, dados ou documentação alterados, commitar toda a árvore de `mu-web`. Não incluir `.env`, bancos `.db` nem chaves. Não fazer push sem pedido explícito.
+
+> 18/12 · Skills regulares UseType 0, 1 e 2 entram por `skills_s22.json` e são aprendidas ao cumprir requisito ou ao equipar a arma. Não sobrescrever as 11 skills de `game_db.json`. Chain Lightning e Drain Life continuam só por pergaminho. UseType de árvore master e 4ª classe ficam inativas até existir fórmula e ponto de skill.
+
 > 18/12 · Preservar validação de movimento no servidor. Usar custos 5/7 com distância octil integral para garantir o alcance da rota do Helper dentro do orçamento de 380 nós.
 
 > 18/12 · Publicar a pasta Effect completa para os mapas futuros. Carregar no navegador só os recursos necessários a cada uso.

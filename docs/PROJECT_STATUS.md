@@ -1,10 +1,12 @@
 # Status do Projeto — Mu Mercedes
 
+> 18/12 · 179 skills regulares S22 ativas na VPS junto com as 11 já ajustadas. Aprendizado por requisito, arma ou pergaminho 214/215. Ataque, área, cura, buff e teleporte gastam mana, AG e recarga. Árvores master e de 4ª classe continuam só no catálogo. A publicação saiu da árvore local não commitada de `feat/s22-gameplay`.
+
 > 18/12 · Câmera S22 adaptada com F6, F7, PageUp e PageDown. Nomes projetados depois da câmera, rotação e interpolação ajustadas ao tempo. Custos 5/7 no servidor. HUD com dicas de EXP, buff com duração e reconexão limitada em falhas transitórias.
 
 > 18/12 · Effect S22 no VPS. Guia F1 com 333 BMD (324 com malhas), 373 configurações EIN e 860 texturas incluindo 14 dependências. Recursos sob demanda.
 
-> Skill S22 importada. 237 modelos, 12 animações sem malha, 440 texturas e atlas. F1 → Modelos de Skill carrega a prévia por demanda. K e HUD usam IconNumber para as 11 habilidades ativas.
+> Skill S22 importada. 237 modelos, 12 animações sem malha, 440 texturas e atlas. F1 → Modelos de Skill carrega a prévia por demanda. K e HUD usam IconNumber. As 11 habilidades ajustadas continuam em `game_db.json`; as outras 179 regulares vêm de `skills_s22.json`.
 
 > Player importado recursivamente com 689 BMDs, 498 texturas e 60 aparências nas 16 classes. A criação só salva a classe base. A prévia é local.
 
