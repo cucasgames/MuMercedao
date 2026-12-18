@@ -1,5 +1,7 @@
 # Changelog — Mu Mercedes
 
+> 18/12 · Player completo da S22, prévias de evolução e 154 vínculos adicionais de equipamento. Testes em tests/test_player_library.py.
+
 > 18/12 · Guia F1, dicas de skills e itens do Local S22. Gerar com python tools/local_bmd.py. A base local tools/local-s22.db é apenas para inspeção e não vai à VPS.
 
 ## [Unreleased]

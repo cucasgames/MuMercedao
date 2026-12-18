@@ -1,5 +1,7 @@
 # Status do Projeto — Mu Mercedes
 
+> Player importado recursivamente com 689 BMDs, 498 texturas e 60 aparências nas 16 classes. A criação só salva a classe base. A prévia é local.
+
 > Auditoria de Data em docs/bmd com 13.081 arquivos. Sem alteração de produção.
 
 > Cliente Test Season 22/Data/Local alimenta dicas e guia F1 sob demanda. Os XMLs Server/Files/Data continuam como autoridade. Veja LOCAL_S22.json.

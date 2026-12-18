@@ -1,5 +1,7 @@
 # Decisões Técnicas & Preferências do Proprietário — Mu Mercedes
 
+> Importar toda a pasta Player, incluindo subpastas, em cada conversão. Manter a hierarquia e carregar as peças por demanda. Detectar variantes completas pelos cinco arquivos Class e pelo número da classe.
+
 > Usar IGC.Server Suite-FULL-22.1.1.0 T2/Client/Cliente Test Season 22/Data/Local para exibição e Server/Files/Data para regras. Source/zClient somente para comparação. Não publicar conexão, XML bruto ou dados privados.
 
 Registro de todas as decisões aprovadas e abordagens descartadas para que nenhum agente futuro reverta trabalho já validado.

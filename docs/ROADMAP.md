@@ -1,5 +1,7 @@
 # 🗺️ Roadmap & Progresso — MuMercedao 3D
 
+> Vincular os corpos de evolução já importados às futuras mudanças de classe validadas no servidor. Validar skills e armas específicas por classe.
+
 > Conferir os modelos de pets e joias ausentes e usar os caminhos normalizados dos sete capacetes na próxima conversão.
 
 > Reconciliar as 17 opções e as diferenças de skills com XML. Mapear campos numéricos restantes das receitas, NPCs e eventos antes de ativar mecânicas.

@@ -1,5 +1,7 @@
 # Handoff — Ponto Exato de Continuidade (Mu Mercedes)
 
+> 18/12 · Produção b9343e4 em deploy/player-s22-b9343e4. Backup /opt/mu-releases/public-b9343e4/before.tar.gz e added.json. 1196 arquivos conferidos na VPS, 91 via HTTPS. Dois testes Player e 60 prévias com movimento e material no navegador público. Crusader criado após prévia 416 entrou via WSS com corpo 16 e foi removido. Sem reinício, banco preservado. A seguir validar ações específicas, atributos e armas das dez classes em teste.
+
 > Após 7294bc2 em produção, auditoria local de Data em docs/bmd. Não houve deploy. Usar Local para as tabelas. Verificar as 16 referências ausentes antes de adicionar itens.
 
 > 18/12 · VPS e cliente local em 7294bc2, tag deploy/local-s22-7294bc2. Backup /opt/mu-releases/public-7294bc2/before.tar.gz e lista added.json. Deploy só de arquivos estáticos, sem reiniciar serviço. HTTPS conferiu nove arquivos. Cinco testes de importação passaram. Chrome em https://mumercedes.duckdns.org/ via WSS validou inventário, Cyclone e guia F1 com Pandora Box, skills, diálogos, pets e conjuntos. Na primeira tentativa o teste acessou a seleção antes de finalizar o login e expirou. Repetido após a cena inicial carregar. Contas de QA removidas.
