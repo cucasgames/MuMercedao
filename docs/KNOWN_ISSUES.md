@@ -1,5 +1,7 @@
 # Bugs Conhecidos & Soluções — Mu Mercedes
 
+> A leitura de tabelas não ativa os sistemas. 17 opções adicionais sem confirmação. As habilidades 24 e 61 têm dano e MP distintos entre BMD e XML. No jogo valem os números do servidor. Textos em inglês do cliente.
+
 > Dez classes provisórias. Evoluções e árvore ainda sem progressão ativa. Baú por personagem. Dicas sem desgaste dinâmico ou opções ausentes dos dados. Short Sword permite 15 classes, exceto Gun Crusher.
 
 > A versão pública ad8e17c já contém o bloqueio ofensivo. Recarregar abas antigas para receber os novos painéis.

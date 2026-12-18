@@ -1,5 +1,7 @@
 # Changelog — Mu Mercedes
 
+> 18/12 · Guia F1, dicas de skills e itens do Local S22. Gerar com python tools/local_bmd.py. A base local tools/local-s22.db é apenas para inspeção e não vai à VPS.
+
 ## [Unreleased]
 
 - Expansão em andamento: classes S22 além das seis primeiras usam corpos S22 provisórios rotulados; stats iniciais copiam um arquétipo só temporariamente.

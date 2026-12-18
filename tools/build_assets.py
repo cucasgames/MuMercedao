@@ -902,6 +902,8 @@ def import_igcn_s22_database() -> dict:
     }
 
     OUT_SERVER.mkdir(parents=True, exist_ok=True)
+    from local_bmd import export as export_local_bmd
+    export_local_bmd(db)
     (OUT_SERVER / "game_db.json").write_text(json.dumps(db, indent=2, ensure_ascii=False), encoding="utf-8")
     data_out = OUT_CLIENT / "data"
     data_out.mkdir(parents=True, exist_ok=True)

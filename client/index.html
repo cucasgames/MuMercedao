@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mu Mercedes — Season 22 Web 3D</title>
-    <link rel="stylesheet" href="css/style.css?v=26">
+    <link rel="stylesheet" href="css/style.css?v=27">
 </head>
 <body>
     <!-- 3D Viewport -->
@@ -198,6 +198,7 @@
                     <option value="boss">🐉 Campo Dourado (Golden Boss)</option>
                 </select>
                 <button id="btn-audio" class="btn-icon" title="Som/Música">🔊</button>
+                <button id="btn-guide" class="btn-icon" title="Guia S22 (F1)" aria-label="Guia S22">F1</button>
                 <button id="btn-minimap" class="btn-icon" title="Minimapa (Tab)" aria-label="Minimapa" aria-controls="minimap-panel" aria-expanded="false">🗺️</button>
                 <button id="btn-switch-char" class="btn-icon" title="Trocar Personagem">🚪</button>
             </div>
@@ -272,6 +273,16 @@
             </div>
         </div>
 
+        <div id="win-guide" class="mu-window hidden">
+            <div class="win-title">Guia S22 · F1<button class="win-close" data-close="win-guide" aria-label="Fechar guia">✕</button></div>
+            <div class="guide-tools">
+                <select id="guide-category" aria-label="Categoria"><option value="items">Itens</option><option value="skills">Skills</option><option value="dialogues">Diálogos</option></select>
+                <input id="guide-search" type="search" placeholder="Buscar nome, texto ou ID" aria-label="Buscar no guia">
+            </div>
+            <small>Referência do cliente S22. A disponibilidade e os efeitos dependem do servidor. “…” indica valor variável.</small>
+            <div id="guide-results"></div>
+            <footer><span id="guide-count" aria-live="polite"></span><button id="guide-more" class="btn-stat" hidden>Ver mais</button></footer>
+        </div>
         <div id="win-skills" class="mu-window hidden">
             <div class="win-title"><span>Skills aprendidas</span><button class="win-close" data-close="win-skills">✕</button></div>
             <div class="win-body">
@@ -364,6 +375,6 @@
         </div>
     </div>
 
-<script type="module" src="js/main.js?v=36"></script>
+<script type="module" src="js/main.js?v=37"></script>
 </body>
 </html>

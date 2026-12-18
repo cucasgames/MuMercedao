@@ -885,3 +885,17 @@ input { user-select: text; }
     #win-inv .zen-bar { width: min(168px,100%); }
     #win-stats .stat-rows { gap: 4px; }
 }
+
+#win-guide { z-index: 41; width: min(435px,94vw); max-height: calc(100dvh - 140px); background: #100e0af5; }
+#win-guide .guide-tools, #win-guide footer { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:10px; }
+#win-guide :is(select,input) { background:#100d09; color:#ffdc93; border:1px solid #644926; padding:6px; min-width:0; flex:1; font-size:12px; }
+#win-guide :is(small,footer) { color:#cdb998; font:12px/1.4 Arial,sans-serif; }
+#win-guide small { padding:0 12px 8px; }
+#guide-results { overflow:auto; scrollbar-color:#735429 #171008; overscroll-behavior:contain; }
+#guide-results article { padding:10px 12px; white-space:pre-line; overflow-wrap:anywhere; font:13px/1.45 Arial,sans-serif; color:#ded9cb; border-top:1px solid #453221; }
+#guide-results article:nth-child(odd) { background:#ffffff05; }
+#guide-results article div + div { margin-top:4px; }
+#guide-results article div:first-child { font-weight:bold; }
+#guide-more { width:auto; padding:3px 8px; }
+#guide-more[hidden] { display:none; }
+.item-tooltip { max-width:min(310px,94vw); }

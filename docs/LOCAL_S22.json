@@ -1,0 +1,658 @@
+{
+  "source": "IGC.Server Suite-FULL-22.1.1.0 T2/Client/Cliente Test Season 22/Data/Local",
+  "files": {
+    "arcabattlebootymix.bmd": {
+      "bytes": 208,
+      "sha256": "2840833c2268f6ce6a87e4979235f446659d58c5928df929232588f82a9e87c7",
+      "sameAsSource": true,
+      "mode": "records",
+      "rows": 10
+    },
+    "arcabattlescript.bmd": {
+      "bytes": 3440,
+      "sha256": "b38eef769838e99ff20cba359e1219b0f537882e67b09330f79adfa432b54542",
+      "sameAsSource": true,
+      "mode": "records",
+      "rows": 13
+    },
+    "attributevariation.bmd": {
+      "bytes": 207248,
+      "sha256": "66895d935400fe5f653f69d170335bea0d1fe628418ab070564ad8be6514bb67",
+      "sameAsSource": true,
+      "mode": "records",
+      "rows": 66
+    },
+    "bonusexp.bmd": {
+      "bytes": 392,
+      "sha256": "09a10ee8c42e36e70d99af60341f77a3fde9fa519bbc9e31a6dab502c4262600",
+      "sameAsSource": true,
+      "mode": "records",
+      "rows": 32
+    },
+    "credit.bmd": {
+      "bytes": 13200,
+      "sha256": "51be23134ae2997c9fa901b6621e8d49402979be0eb6ac72b5fe08ad08342a16",
+      "sameAsSource": true,
+      "mode": "records",
+      "rows": 400
+    },
+    "CustomRank.bmd": {
+      "bytes": 3808,
+      "sha256": "2c0e222c596e31e17c85588365c15d787c0044875682d60d396129d0e65d872d",
+      "sameAsSource": true,
+      "mode": "xml",
+      "nodes": 17
+    },
+    "CustomText.bmd": {
+      "bytes": 30118,
+      "sha256": "0f1a1a9f9a03a73a032115e2261c14f6ab1bf3a30e356d03f9ea151008282aa6",
+      "sameAsSource": true,
+      "mode": "xml",
+      "nodes": 524
+    },
+    "DailyReward.bmd": {
+      "bytes": 2283,
+      "sha256": "d9f30dac8d64823e8707c94a6a5226ca7cfee01dd6afd3f1530eb7cfc639a0df",
+      "sameAsSource": true,
+      "mode": "xml",
+      "nodes": 39
+    },
+    "elementalmixlist.bmd": {
+      "bytes": 140,
+      "sha256": "8c88b09204d3935c7317821c89994a25270930f3bd98f1f4d2c6460c71c78af7",
+      "sameAsSource": true,
+      "mode": "records",
+      "rows": 11
+    },
+    "evolutionmonsterbox.bmd": {
+      "bytes": 164,
+      "sha256": "46851faf8dd8ccdbafeaf62a4697c35dedfedda05a329085cd8ed57b6ec18510",
+      "sameAsSource": true,
+      "mode": "records",
+      "rows": 1
+    },
+    "excellentcommonoption.bmd": {
+      "bytes": 2528,
+      "sha256": "035d1977fe936d3a0b3c6ad59684cd79c3c2d294f60d9c3845822aa9ac999e41",
+      "sameAsSource": true,
+      "mode": "records",
+      "rows": 21
+    },
+    "excellentwingoption.bmd": {
+      "bytes": 3368,
+      "sha256": "1a043364118918f5940094c2396790f491622244ecc430393a90a57654dd0026",
+      "sameAsSource": true,
+      "mode": "records",
+      "rows": 28
+    },
+    "formuladata.bmd": {
+      "bytes": 318220,
+      "sha256": "7c78bf1e887495b8c9ac7cb77f49fb1630f6a030f94019d9022d5533fae96a6b",
+      "sameAsSource": true,
+      "mode": "records",
+      "rows": 1216
+    },
+    "helpdata.bmd": {
+      "bytes": 69636,
+      "sha256": "e7abbfa20b91528642efe1337f66aaa4e278668898130c129cc1bbc94b727238",
+      "sameAsSource": true,
+      "mode": "records",
+      "rows": 512
+    },
+    "infotooltip.bmd": {
+      "bytes": 932,
+      "sha256": "3ab27ca3333aa181870ab5145dc6618e48f7f64d897a8624cc8f7cf1fdf5ba99",
+      "sameAsSource": true,
+      "mode": "records",
+      "rows": 22
+    },
+    "infotooltiptext.bmd": {
+      "bytes": 5684,
+      "sha256": "299b5006fb52c86726dbd43dbb258f65e27a1fb2e5e7540fa4f0f2877e593679",
+      "sameAsSource": true,
+      "mode": "records",
+      "rows": 22
+    },
+    "item.bmd": {
+      "bytes": 3467084,
+      "sha256": "bf338e3a13f008d869e7065b7e81b764a21d9969cd3f887a7879a3431161ad55",
+      "sameAsSource": true,
+      "mode": "records",
+      "rows": 4897
+    },
+    "itemaddoption.bmd": {
+      "bytes": 180224,
+      "sha256": "108274e58a51336d61983c13933fe2516bb5e18cb363994a9853ed08d8277556",
+      "sameAsSource": true,
+      "mode": "records",
+      "rows": 11264
+    },
+    "ItemBank.bmd": {
+      "bytes": 6901,
+      "sha256": "05824609eabaf2e22c1bf2402a4360dd1a42b262ffee61879931b029bcee30cb",
+      "sameAsSource": true,
+      "mode": "xml",
+      "nodes": 50
+    },
+    "itemleveltooltip.bmd": {
+      "bytes": 14596,
+      "sha256": "16d86ea1b28d9775ab0af457cf18700995ffcfeba893c27af61beb40da4eba6b",
+      "sameAsSource": true,
+      "mode": "records",
+      "rows": 128
+    },
+    "ItemOptionSystem_Exc.bmd": {
+      "bytes": 11074,
+      "sha256": "e491ed00dce40e8bc1697a30324ab416a918d3103be8a84daedd63b239e8d7a9",
+      "sameAsSource": true,
+      "mode": "xml",
+      "nodes": 27
+    },
+    "ItemPriceSystem.bmd": {
+      "bytes": 3574,
+      "sha256": "0cac34058f7df74396ad17bdc2cc05a8f5acbc16d768f7d73e90f5b0b40f71c8",
+      "sameAsSource": true,
+      "mode": "xml",
+      "nodes": 13
+    },
+    "itemsetoption.bmd": {
+      "bytes": 468004,
+      "sha256": "ec4d99299f054bd4e5184bf7dac02152183493e5ef2550c36963a4e270c06e7d",
+      "sameAsSource": true,
+      "mode": "records",
+      "rows": 1000
+    },
+    "itemsetoptiontext.bmd": {
+      "bytes": 26018,
+      "sha256": "f5e0060c18d45bb440471223713affe90c3292bc3ba4638de421442c05c482ae",
+      "sameAsSource": true,
+      "mode": "records",
+      "rows": 255
+    },
+    "itemsettype.bmd": {
+      "bytes": 112644,
+      "sha256": "7b8a8f0d339d8a02555897063932a729342793506bb4bb19ebe3f2cde2ffe558",
+      "sameAsSource": true,
+      "mode": "records",
+      "rows": 11264
+    },
+    "itemtooltip.bmd": {
+      "bytes": 1531908,
+      "sha256": "508d3a28ba3e565859f54915399bbd8bd088f77b7b1267733cd2f3f3974d1621",
+      "sameAsSource": true,
+      "mode": "records",
+      "rows": 11264
+    },
+    "itemtooltiptext.bmd": {
+      "bytes": 377528,
+      "sha256": "92f65d291fb4af51a0d71565062f763dd05e104c08b14ab811c20519a1c4a3d6",
+      "sameAsSource": true,
+      "mode": "records",
+      "rows": 1452
+    },
+    "itemtrsdata.bmd": {
+      "bytes": 72072,
+      "sha256": "2ad11476dd0046b9fffe5b9596f0eaf73495074fc21823fe163e1774409dcf77",
+      "sameAsSource": true,
+      "mode": "records",
+      "rows": 2252
+    },
+    "jewelofharmonyoption.bmd": {
+      "bytes": 135000,
+      "sha256": "87e62cad4b7cb5999004029ffd0b28fa767071647c821bc5478f7cfee6a498cf",
+      "sameAsSource": true,
+      "mode": "records",
+      "rows": 750
+    },
+    "jewelofharmonysmelt.bmd": {
+      "bytes": 557056,
+      "sha256": "ab290c8abbf648d74ef7127235ed9a72c5b67a7a12070a667aea476f5f13301b",
+      "sameAsSource": true,
+      "mode": "records",
+      "rows": 8192
+    },
+    "mapcharacters.bmd": {
+      "bytes": 3696,
+      "sha256": "5a06d130424a8d6bd66e52bb98749785e418efcda639382f3aa08627d7e13950",
+      "sameAsSource": true,
+      "mode": "records",
+      "rows": 776
+    },
+    "masterskilltooltip.bmd": {
+      "bytes": 1654788,
+      "sha256": "d66eb891dc57e7d3abf78060059eb5f1991a51aafbd1034d40bfd044bc18bafb",
+      "sameAsSource": true,
+      "mode": "records",
+      "rows": 2048
+    },
+    "masterskilltreedata.bmd": {
+      "bytes": 49156,
+      "sha256": "fc5128475aae378c2b0c9b80435a79129b7a815459ac289b2e4ba653c907b85b",
+      "sameAsSource": true,
+      "mode": "records",
+      "rows": 2048
+    },
+    "minimap.bmd": {
+      "bytes": 21118,
+      "sha256": "36ad91814c633bb19706a6bbce576a33a97216fd11b436dff6180e354846da91",
+      "sameAsSource": true,
+      "mode": "records",
+      "rows": 175
+    },
+    "mix.bmd": {
+      "bytes": 2946488,
+      "sha256": "e8f3e1754b6f15f8633d8a7a127f2c7eac15e7e14d5864c5b9fc7014f6750c09",
+      "sameAsSource": true,
+      "mode": "records",
+      "rows": 3175
+    },
+    "mixold.bmd": {
+      "bytes": 2406328,
+      "sha256": "6cb1993746ac16e61492cde9479cc0ddfe7fa3ba9597dca0118d4eff1b75bf8f",
+      "sameAsSource": true,
+      "mode": "records",
+      "rows": 2785
+    },
+    "monsterskill.bmd": {
+      "bytes": 6916,
+      "sha256": "670ba78d5e3f9bb99aefcf72f666296242136aebeb35ac384c644488eab4917d",
+      "sameAsSource": true,
+      "mode": "records",
+      "rows": 144
+    },
+    "movereq.bmd": {
+      "bytes": 4204,
+      "sha256": "7286a2db3ab5bbdfb6385fc2fd792393b63d9703d0970f9335698bd54b0a708e",
+      "sameAsSource": true,
+      "mode": "records",
+      "rows": 50
+    },
+    "murummycard.bmd": {
+      "bytes": 2108,
+      "sha256": "96f0e42e4fda587d7ddc3013a4cb4b7693ce715c66122443d03f2dc944058dc8",
+      "sameAsSource": true,
+      "mode": "records",
+      "rows": 35
+    },
+    "murummyoption.bmd": {
+      "bytes": 208,
+      "sha256": "d63d3014af4d6e0549a01551e24c8c1f4004c2ecf0e25942ac11917216dc340b",
+      "sameAsSource": true,
+      "mode": "records",
+      "rows": 25
+    },
+    "murummyslot.bmd": {
+      "bytes": 118,
+      "sha256": "91bbfaa00983a679002f4fc043393769779af099b78f9c77f2a896a748bb6cb9",
+      "sameAsSource": true,
+      "mode": "records",
+      "rows": 10
+    },
+    "muunaddoption.bmd": {
+      "bytes": 408,
+      "sha256": "9cd74aafd18c6fd6bd9a919d62df016c2911d488dd9986adfa701f791ae46b43",
+      "sameAsSource": true,
+      "mode": "records",
+      "rows": 10
+    },
+    "muunexchange.bmd": {
+      "bytes": 204,
+      "sha256": "b2c5834b1b66a788dc8af55b4369a28867e35fbc353542a93d624828067e3b7a",
+      "sameAsSource": true,
+      "mode": "records",
+      "rows": 12
+    },
+    "muuninfo.bmd": {
+      "bytes": 23228,
+      "sha256": "cd14ba627767b8d7559662c9bced158bc615b80718ec06e112d1caa74217371c",
+      "sameAsSource": true,
+      "mode": "records",
+      "rows": 387
+    },
+    "muunmeshinfo.bmd": {
+      "bytes": 172208,
+      "sha256": "556dc0b59fc8440cdd046ca024479e61058cb1bc6d5550995eaad4e1f4ffb44c",
+      "sameAsSource": true,
+      "mode": "records",
+      "rows": 574
+    },
+    "muunoption.bmd": {
+      "bytes": 65216,
+      "sha256": "9f820380359541e60e9b8d68a02d5f976c75385f6903e32b29f59df8486f8a6b",
+      "sameAsSource": true,
+      "mode": "records",
+      "rows": 78
+    },
+    "muunrenderinfo.bmd": {
+      "bytes": 236852,
+      "sha256": "4f82be120a54ea0911e699dda30eac62977e525574d0916bfd0e1793b4e4d3f1",
+      "sameAsSource": true,
+      "mode": "records",
+      "rows": 387
+    },
+    "muuntooltipinfo.bmd": {
+      "bytes": 12392,
+      "sha256": "1d23b9928b3963a01b9ffe289dff39aacbd4c9c6d023b3b4510c52160a233616",
+      "sameAsSource": true,
+      "mode": "records",
+      "rows": 387
+    },
+    "npcdialogue.bmd": {
+      "bytes": 8096,
+      "sha256": "3f7c97beb29329d13da283f0aebc24a0f8bef0f2df72f1429327576d1d6551fd",
+      "sameAsSource": true,
+      "mode": "records",
+      "rows": 92
+    },
+    "pentagrammixneedsource.bmd": {
+      "bytes": 11288,
+      "sha256": "53224c92eea099a5f0b70a777fd9fe46a30d90ebcb20846304b82787571e6fa8",
+      "sameAsSource": true,
+      "mode": "records",
+      "rows": 60
+    },
+    "pet.bmd": {
+      "bytes": 3344,
+      "sha256": "e44f0049410ed64680ea33837f831c60c10434f50630247e28a057f64b0c3152",
+      "sameAsSource": true,
+      "mode": "records",
+      "rows": 8
+    },
+    "petdata.bmd": {
+      "bytes": 1540,
+      "sha256": "df700fe5e4f2126054b8c40888a3a3eb0acf9bc63a4825472db05c37dea7315f",
+      "sameAsSource": true,
+      "mode": "records",
+      "rows": 32
+    },
+    "playguide.bmd": {
+      "bytes": 5988,
+      "sha256": "e29dedeb9add83ffa30ea6055ff555996e6ae0dee6b8ac9a92ad109779d2631d",
+      "sameAsSource": true,
+      "mode": "records",
+      "rows": 23
+    },
+    "quest.bmd": {
+      "bytes": 200000,
+      "sha256": "b22b104dbe117672560fe3eddd5de63c7fa4165e13628a8454822467c6cfeafd",
+      "sameAsSource": true,
+      "mode": "records",
+      "rows": 200
+    },
+    "questprogress.bmd": {
+      "bytes": 43542,
+      "sha256": "f961555cd85f1d8d83fab528d75d31efae220f1e6dc89929a018b440d8eb0039",
+      "sameAsSource": true,
+      "mode": "records",
+      "rows": 1062
+    },
+    "questwords.bmd": {
+      "bytes": 310279,
+      "sha256": "98cd8b712eac2b786b87949df8dad298e194260ade94275e66aef5e07e5d70fa",
+      "sameAsSource": true,
+      "mode": "records",
+      "rows": 2719
+    },
+    "ruudshopviewinfo.bmd": {
+      "bytes": 48248,
+      "sha256": "ec617c3da2e79666717058544d59410126c792b0201824f6c6c62701ad828cb1",
+      "sameAsSource": true,
+      "mode": "records",
+      "rows": 201
+    },
+    "ServerInfo.bmd": {
+      "bytes": 4802,
+      "sha256": "c02cd1cdf3da95a70306a435cf89239ed6d07bb20d8cc4d50242992bd40b11e6",
+      "sameAsSource": false,
+      "mode": "private"
+    },
+    "serverlist.bmd": {
+      "bytes": 1694,
+      "sha256": "f09237a9a20308413c2cb3e6dfb9dbad939884773d31f6768dbf1d11d7c85bf0",
+      "sameAsSource": true,
+      "mode": "private"
+    },
+    "ServerListDisplay.bmd": {
+      "bytes": 2632,
+      "sha256": "fb8f2c6876ae92ca4f7cf97ddb365101548db9ac09cf7883e3e7cae6b9669836",
+      "sameAsSource": true,
+      "mode": "private"
+    },
+    "skill.bmd": {
+      "bytes": 90004,
+      "sha256": "ac74b3a175d08b50d8c5c3d5bd8c05420e9f6690bc7a5c6c95ef3d7f8278bf79",
+      "sameAsSource": true,
+      "mode": "records",
+      "rows": 750
+    },
+    "skilltooltiptext.bmd": {
+      "bytes": 478344,
+      "sha256": "9106cfe37c51e59dd3fdec6fb2b3e2b76ebbf3c1a54c79ab57552eb5cc9a6872",
+      "sameAsSource": true,
+      "mode": "records",
+      "rows": 592
+    },
+    "socketitem.bmd": {
+      "bytes": 25200,
+      "sha256": "19652680092014c3f0810064a6d4a7889d3b85ea01f7582cc9c1cbd4b2772c5c",
+      "sameAsSource": true,
+      "mode": "records",
+      "rows": 150
+    },
+    "statoption.bmd": {
+      "bytes": 2036,
+      "sha256": "ae45b66d1e03fd142b06b8f0e1f88a3548cc196bdad762f70d7832114282b244",
+      "sameAsSource": true,
+      "mode": "records",
+      "rows": 39
+    },
+    "statoptiontext.bmd": {
+      "bytes": 3128,
+      "sha256": "d1dfbfe7757ad2f082da124a95f715bc4c5b6b4526f393b10b58e65639dab14a",
+      "sameAsSource": true,
+      "mode": "records",
+      "rows": 12
+    }
+  },
+  "differences": {
+    "name": [
+      "2:59",
+      "13:50"
+    ],
+    "additionalOption": [
+      "12:471",
+      "13:64",
+      "13:65",
+      "13:76",
+      "13:80",
+      "13:106",
+      "13:117",
+      "13:118",
+      "13:119",
+      "13:120",
+      "14:72",
+      "14:73",
+      "14:74",
+      "14:75",
+      "14:76",
+      "14:77",
+      "19:17"
+    ],
+    "skillDistance": [
+      "10",
+      "14",
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "35",
+      "36",
+      "43",
+      "55",
+      "77",
+      "221",
+      "222",
+      "223",
+      "224",
+      "225",
+      "267",
+      "268",
+      "270",
+      "279",
+      "381",
+      "388",
+      "432",
+      "441",
+      "459",
+      "460",
+      "486",
+      "495",
+      "497",
+      "569",
+      "572",
+      "573",
+      "631",
+      "642",
+      "696",
+      "698"
+    ],
+    "skillDamage": [
+      "24",
+      "55",
+      "56",
+      "61",
+      "66",
+      "78",
+      "235",
+      "237",
+      "238",
+      "263",
+      "277",
+      "279",
+      "418",
+      "469",
+      "470",
+      "511",
+      "631",
+      "699"
+    ],
+    "skillManaUsage": [
+      "24",
+      "61",
+      "65",
+      "78",
+      "222",
+      "223",
+      "224",
+      "225",
+      "237",
+      "238",
+      "263",
+      "274",
+      "277",
+      "278",
+      "279",
+      "426",
+      "429",
+      "459",
+      "460",
+      "469",
+      "470",
+      "493",
+      "496",
+      "508",
+      "511",
+      "514",
+      "518",
+      "519",
+      "520",
+      "523",
+      "559",
+      "563",
+      "631",
+      "687",
+      "688",
+      "690",
+      "691",
+      "692",
+      "695",
+      "696",
+      "698",
+      "699"
+    ],
+    "skillName": [
+      "42"
+    ],
+    "skillBPUsage": [
+      "43",
+      "52",
+      "55",
+      "65",
+      "78",
+      "223",
+      "224",
+      "225",
+      "235",
+      "237",
+      "238",
+      "263",
+      "274",
+      "277",
+      "278",
+      "279",
+      "411",
+      "416",
+      "459",
+      "460",
+      "469",
+      "470",
+      "490",
+      "493",
+      "496",
+      "511",
+      "518",
+      "519",
+      "520",
+      "523",
+      "559",
+      "563",
+      "631",
+      "692",
+      "695",
+      "696",
+      "698",
+      "699"
+    ],
+    "skillReqLevel": [
+      "279",
+      "696",
+      "698"
+    ]
+  },
+  "catalog": {
+    "items": 4897,
+    "skills": 592,
+    "Guia do cliente": 16,
+    "Dicas por nível": 24,
+    "Itens 380": 40,
+    "Pets": 8,
+    "Pontos do minimapa": 22,
+    "Banco de itens": 6,
+    "Calendário de referência": 31,
+    "Efeitos": 23,
+    "Conjuntos": 362,
+    "Opções de conjuntos": 255,
+    "Excellent": 18,
+    "Excellent · asas": 13,
+    "Harmony": 20,
+    "Socket": 37,
+    "Muun": 28,
+    "Atributos": 12,
+    "Informações": 22,
+    "Master Skills": 559,
+    "Mapas": 50,
+    "Missões": 15,
+    "Ruud": 200
+  }
+}

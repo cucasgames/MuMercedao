@@ -1,3 +1,4 @@
+import { bindGuide, addLocalLines, reference } from './localGuide.js?v=1';
 import * as THREE from '../vendor/three.module.js';
 import { LorenciaTerrain, TERRAIN_SIZE } from './engine/TerrainBuilder.js?v=16';
 import { EntityManager } from './engine/EntityManager.js?v=20';
@@ -198,7 +199,16 @@ class MuWebClient {
     }
 
     async prepareCharacterSelect() {
+        const local = reference(this,'local').catch(() => null);
         this.gameDb ??= await this.getAssetJson('assets/data/game_db.json?v=9');
+        this.localData = await local;
+        if (this.localData) {
+            for (const category of ['items','skills']) {
+                for (const [id,row] of Object.entries(this.localData[category])) {
+                    if (this.gameDb[category][id] && row.name) this.gameDb[category][id].name = row.name;
+                }
+            }
+        }
         const entities = new EntityManager(this.scene, null, this.gameDb, $('labels-layer'));
         await entities.loadCharacterAssets();
         this.entities = entities;
@@ -392,6 +402,7 @@ class MuWebClient {
     }
 
     bindUI() {
+        bindGuide(this);
         const tip = document.createElement('div');
         tip.id = 'item-tooltip';
         tip.className = 'item-tooltip hidden';
@@ -632,6 +643,7 @@ class MuWebClient {
                 const sid = this.selfChar.skillSlots?.[idx] || 0;
                 if (sid) this.selectSkill(sid);
             } else if (k === 'escape') {
+                $('win-guide').classList.add('hidden');
                 $('win-skills').classList.add('hidden');
                 if (!$('win-vault').classList.contains('hidden')) this.send({type:'vault_close'});
                 $('win-stats').classList.add('hidden');
@@ -833,6 +845,7 @@ class MuWebClient {
         $('labels-layer').classList.add('hidden');
         $('win-stats').classList.add('hidden');
         $('win-inv').classList.add('hidden');
+        $('win-guide').classList.add('hidden');
         $('win-skills').classList.add('hidden');
         $('win-vault').classList.add('hidden');
         $('win-shop').classList.add('hidden');
@@ -1071,6 +1084,7 @@ class MuWebClient {
                 button.classList.toggle('no-resource', c.mp < skill.mp || (c.ag ?? Infinity) < (skill.ag ?? 0));
                 const agCost = skill.ag ? ` · ${skill.ag} AG` : '';
                 button.title = `${index + 1} · ${skill.name} · ${skill.mp} MP${agCost}`;
+                this.bindSkillTip(button,skill);
                 button.addEventListener('click', () => this.selectSkill(sid));
             } else {
                 button.title = `${index + 1} · Slot de habilidade vazio`;
@@ -1105,6 +1119,7 @@ class MuWebClient {
             const text = document.createElement('span');
             text.textContent = `${skill.name} · ${skill.mp} MP`;
             button.append(text);
+            this.bindSkillTip(button,skill);
             button.addEventListener('dragstart', e => e.dataTransfer.setData('text/mu-skill-id', String(sid)));
             button.addEventListener('click', () => this.assignSkill(sid, 0));
             list.append(button);
@@ -1340,15 +1355,25 @@ class MuWebClient {
         $('win-shop').classList.remove('hidden');
     }
 
-    bindItemTooltip(element, idef, item = {}, buying = false) {
+    bindSkillTip(button, skill) {
+        this.bindTip(button, group => {
+            const row = this.localData?.skills[skill.id];
+            group([skill.name], '#ffd600');
+            group([row?.description]);
+            group([skill.mp + ' MP' + (skill.ag ? ' · ' + skill.ag + ' AG' : ''), skill.baseDmg ? 'Dano base: ' + skill.baseDmg : ''], '#70baff');
+            if (row?.learn) group(['S22 · ' + row.learn], '#cbb991');
+        });
+    }
+
+    bindTip(element, render) {
         const tip = $('item-tooltip');
-        if (!tip || !idef) return;
+        if (!tip) return;
         if (element.title) element.setAttribute('aria-label', element.title);
         element.removeAttribute('title');
         const position = e => {
             const w = tip.offsetWidth, h = tip.offsetHeight;
             tip.style.left = Math.max(4, Math.min(e.clientX - w / 2, innerWidth - w - 5)) + 'px';
-            tip.style.top = Math.max(4, e.clientY + 16 + h < innerHeight ? e.clientY + 16 : e.clientY - h - 8) + 'px';
+            tip.style.top = Math.max(4, e.clientY + 16 + h < innerHeight ? e.clientY + 16 : Math.min(innerHeight-h-4,e.clientY - h - 8)) + 'px';
         };
         element.addEventListener('mouseenter', e => {
             tip.replaceChildren();
@@ -1358,6 +1383,18 @@ class MuWebClient {
                 block.style.color = color;
                 if (block.textContent) tip.append(block);
             };
+            render(group);
+            tip.classList.remove('hidden');
+            position(e);
+        });
+        element.addEventListener('mousemove', position);
+        element.addEventListener('mouseleave', () => tip.classList.add('hidden'));
+    }
+
+    bindItemTooltip(element, idef, item = {}, buying = false) {
+        if (!idef) return;
+        this.bindTip(element, group => {
+            const row = this.localData?.items[idef.key];
             const gold = '#ffd600', blue = '#70baff';
             const price = buying ? idef.price : this.sellPrices?.[item.uid];
             const level = item.level || 0;
@@ -1375,6 +1412,7 @@ class MuWebClient {
             if (item.durability > 0) stats.push('Durabilidade: ' + item.durability);
             else if (idef.durability && idef.section < 12) stats.push('Durabilidade base: ' + idef.durability);
             group([...stats, idef.desc]);
+            addLocalLines((lines,color) => group(lines.filter(line => !/right.click/i.test(line)),color),row);
             if (idef.sellToNpc === false) group(['Venda a NPC indisponível'], gold);
             const req = [['reqLvl','Nv.'],['reqStr','FOR'],['reqAgi','AGI'],['reqVit','VIT'],['reqEne','ENE'],['reqCmd','CMD']]
                 .filter(([k]) => idef[k] > 0).map(([k,label]) => label + ' ' + idef[k]);
@@ -1384,11 +1422,7 @@ class MuWebClient {
             group([req.join(' · '), allowed && idef.section < 12 ? 'Equipável por ' + allowed : '']);
             const skill = this.gameDb.skills[idef.learnSkill || (item.skill && idef.skillIndex)];
             if (skill) group([(idef.learnSkill ? 'Aprende ' : '') + skill.name + ' (Mana: ' + skill.mp + ')'], blue);
-            tip.classList.remove('hidden');
-            position(e);
         });
-        element.addEventListener('mousemove', position);
-        element.addEventListener('mouseleave', () => tip.classList.add('hidden'));
     }
 
     renderShopSellList() {
