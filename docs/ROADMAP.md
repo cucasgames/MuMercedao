@@ -1,5 +1,7 @@
 # 🗺️ Roadmap & Progresso — MuMercedao 3D
 
+> Conferir os modelos de pets e joias ausentes e usar os caminhos normalizados dos sete capacetes na próxima conversão.
+
 > Reconciliar as 17 opções e as diferenças de skills com XML. Mapear campos numéricos restantes das receitas, NPCs e eventos antes de ativar mecânicas.
 
 > Publicação ad8e17c concluída. Próxima validação em jogo inclui efeitos dos acessórios.

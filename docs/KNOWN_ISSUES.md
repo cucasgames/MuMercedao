@@ -1,5 +1,7 @@
 # Bugs Conhecidos & Soluções — Mu Mercedes
 
+> Ver docs/bmd/itens.csv para 16 modelos ausentes, 7 nomes com pontuação ou espaço final e 6 referências Empty.
+
 > A leitura de tabelas não ativa os sistemas. 17 opções adicionais sem confirmação. As habilidades 24 e 61 têm dano e MP distintos entre BMD e XML. No jogo valem os números do servidor. Textos em inglês do cliente.
 
 > Dez classes provisórias. Evoluções e árvore ainda sem progressão ativa. Baú por personagem. Dicas sem desgaste dinâmico ou opções ausentes dos dados. Short Sword permite 15 classes, exceto Gun Crusher.

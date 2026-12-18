@@ -1,5 +1,7 @@
 # Handoff — Ponto Exato de Continuidade (Mu Mercedes)
 
+> Após 7294bc2 em produção, auditoria local de Data em docs/bmd. Não houve deploy. Usar Local para as tabelas. Verificar as 16 referências ausentes antes de adicionar itens.
+
 > 18/12 · VPS e cliente local em 7294bc2, tag deploy/local-s22-7294bc2. Backup /opt/mu-releases/public-7294bc2/before.tar.gz e lista added.json. Deploy só de arquivos estáticos, sem reiniciar serviço. HTTPS conferiu nove arquivos. Cinco testes de importação passaram. Chrome em https://mumercedes.duckdns.org/ via WSS validou inventário, Cyclone e guia F1 com Pandora Box, skills, diálogos, pets e conjuntos. Na primeira tentativa o teste acessou a seleção antes de finalizar o login e expirou. Repetido após a cena inicial carregar. Contas de QA removidas.
 >
 > Fonte Cliente Test Season 22/Data/Local. Rodar python tools/local_bmd.py após mudar BMD ou XML. O script gera a base de inspeção tools/local-s22.db fora do Git, docs/LOCAL_S22.json e cinco JSONs públicos filtrados. Os 62 BMDs lidos incluem tabelas apenas separadas em registros binários e XMLs filtrados. Os três de conexão permanecem privados. Consultar o guia não libera ações. Próxima tarefa é revisar as 17 opções e as 77 habilidades com diferenças numéricas antes de integrar efeitos, priorizando 24 e 61. Receitas, quests, eventos e recompensas exigem implementação própria no servidor.

@@ -1,5 +1,7 @@
 # Status do Projeto — Mu Mercedes
 
+> Auditoria de Data em docs/bmd com 13.081 arquivos. Sem alteração de produção.
+
 > Cliente Test Season 22/Data/Local alimenta dicas e guia F1 sob demanda. Os XMLs Server/Files/Data continuam como autoridade. Veja LOCAL_S22.json.
 
 > Publicado ad8e17c com ficha C, inventário I/V, acessórios e bloqueio de ataque na zona segura.
