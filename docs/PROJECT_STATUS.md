@@ -2,6 +2,10 @@
 
 > Publicado ad8e17c com ficha C, inventário I/V, acessórios e bloqueio de ataque na zona segura.
 
+> Lote de 17/12. Baú por personagem, barra de skills, dicas e limite 2000 sem reset. Dez classes com modelos provisórios.
+
+> Classes extras partem do roster de SkillList.xml S22; seus corpos disponíveis têm rótulo provisório e copiam arquétipo apenas para fórmula inicial. ClassQuest.xml e as árvores master de 3ª/4ª classe S22 estão disponíveis no catálogo; a progressão de classe e alocação de master points ainda não está ativa.
+
 > Dois anéis independentes, pingente e auxiliar com requisitos, troca e persistência. Classificação pelo Slot da seção 13 de ItemList.xml.
 
 > Ficha à esquerda e mochila à direita com atalhos preservados. Oito espaços de equipamento e grade de oito colunas com dimensões dos itens. Testes em instância isolada da VPS com personagem temporário.

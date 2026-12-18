@@ -525,13 +525,13 @@ MONSTER_MODEL_MAP: Dict[int, dict] = {
 }
 
 NPC_MODEL_MAP: Dict[int, dict] = {
+    240: {"name": "Safety Guardian", "role": "vault", "shopId": None, "parts": ["storage01.bmd"]},
     251: {"name": "Hanzo the Blacksmith", "role": "shop", "shopId": "hanzo", "parts": ["smith01.bmd"]},
     255: {"name": "Lumen the Barmaid", "role": "shop", "shopId": "lumen", "parts": ["girl01.bmd", "girlhead01.bmd", "girlupper01.bmd", "girllower01.bmd"]},
     254: {"name": "Pasi the Mage", "role": "shop", "shopId": "pasi", "parts": ["female01.bmd", "femalehead01.bmd", "femaleupper01.bmd", "femalelower01.bmd", "femaleboots01.bmd"]},
     253: {"name": "Potion Girl Amy", "role": "shop", "shopId": "lumen", "parts": ["girl01.bmd", "girlhead02.bmd", "girlupper02.bmd", "girllower02.bmd"]},
     250: {"name": "Wandering Merchant Harold", "role": "shop", "shopId": "hanzo", "parts": ["man01.bmd", "manhead02.bmd", "manupper02.bmd", "manboots02.bmd"]},
     257: {"name": "Shadow Phantom Soldier", "role": "buffer", "shopId": None, "parts": ["elf01.bmd"]},
-    240: {"name": "Safety Guardian (Vault)", "role": "reset", "shopId": None, "parts": ["deviastrader01.bmd"]},
 }
 
 
@@ -566,6 +566,42 @@ def import_igcn_s22_database() -> dict:
               "str": 21, "agi": 21, "vit": 18, "ene": 23, "cmd": 0, "baseHp": 70, "baseMp": 40, "lvlHp": 1.0, "lvlMp": 1.5, "vitToHp": 2.0, "eneToMp": 1.5,
               "desc": "Invocadora mística de maldições e raios"},
     }
+    # Class entries in the S22 skill XML are the authoritative class roster.
+    class_columns = [
+        ("RageFighter", "Rage Fighter", "RF", 2, 1, [2, 0], "Lutador corpo a corpo"),
+        ("GrowLancer", "Grow Lancer", "GL", 3, 2, [3, 2], "Lanceira ágil"),
+        ("RuneWizard", "Rune Wizard", "RW", 1, 0, [5, 0], "Maga rúnica"),
+        ("Slayer", "Slayer", "SL", 2, 1, [0, 1], "Guerreira de lâminas"),
+        ("GunCrusher", "Gun Crusher", "GC", 1, 0, [4, 0], "Atirador mágico"),
+        ("LightWizard", "Light Wizard", "LW", 1, 0, [5, 0], "Mago da luz"),
+        ("LemuriaMage", "Lemuria Mage", "LM", 5, 5, [5, 0], "Feiticeira elemental"),
+        ("IllusionKnight", "Illusion Knight", "IK", 2, 1, [0, 1], "Cavaleiro da ilusão"),
+        ("Alchemist", "Alchemist", "AL", 1, 0, [5, 0], "Alquimista"),
+        ("Crusader", "Crusader", "CR", 1, 1, [0, 1], "Cavaleiro de armadura pesada"),
+    ]
+    class_map = ET.parse(S22_SERVER / "Skills" / "SkillList.xml").getroot()
+    skill_ids_by_class = {}
+    class_ids = {"RageFighter": 6, "GrowLancer": 7, "RuneWizard": 8, "Slayer": 9,
+                 "GunCrusher": 10, "LightWizard": 11, "LemuriaMage": 12,
+                 "IllusionKnight": 13, "Alchemist": 14, "Crusader": 15}
+    archetype_map = {6: 1, 7: 2, 8: 0, 9: 1, 10: 0, 11: 0, 12: 5, 13: 1, 14: 0, 15: 1}
+    for column, name, short, body, formula_id, weapon, description in class_columns:
+        if not any(_int(skill.attrib, column, 0) for skill in class_map.iter("Skill")):
+            continue
+        cid = class_ids[column]
+        archetype = classes[str(formula_id)]
+        valid_skills = [
+            _int(skill.attrib, "Index", -1) for skill in class_map.iter("Skill")
+            if _int(skill.attrib, column, 0) > 0 and _int(skill.attrib, "Index", -1) in (4, 9, 11, 22, 24, 26, 41, 42, 61, 214, 215)
+        ]
+        skill_ids_by_class[cid] = valid_skills
+        starter = valid_skills[0] if valid_skills else 4
+        classes[str(cid)] = {
+            "id": cid, "name": name, "short": short, "body": body, "prototypeBody": body, "prototype": True,
+            "formulaClassId": formula_id, "starterWeapon": weapon, "starterSkill": starter,
+            **{key: archetype[key] for key in ("str", "agi", "vit", "ene", "cmd", "baseHp", "baseMp", "lvlHp", "lvlMp", "vitToHp", "eneToMp")},
+            "desc": description + " · Modelo corporal temporário; atributos e skills ainda não validados para esta classe.",
+        }
 
     # 2. Monsters from IGCN Monsters/MonsterList.xml (100% original HP/Dmg/Def!)
     monsters: Dict[str, dict] = {}
@@ -636,7 +672,7 @@ def import_igcn_s22_database() -> dict:
 
     # Ensure core Lorencia NPCs exist even if IGCN moved one
     seen_npcs = {n["id"] for n in lorencia_npcs}
-    for nid, nx, ny, ndir in [(251, 116, 141, 3), (255, 123, 135, 2), (254, 119, 113, 3), (257, 130, 127, 2), (240, 146, 110, 1)]:
+    for nid, nx, ny, ndir in [(251, 116, 141, 3), (255, 123, 135, 2), (254, 119, 113, 3), (257, 130, 127, 2)]:
         if nid not in seen_npcs:
             lorencia_npcs.append({"id": nid, "x": nx, "y": ny, "dir": ndir, **NPC_MODEL_MAP[nid]})
 
@@ -710,7 +746,7 @@ def import_igcn_s22_database() -> dict:
 
             icon_path = f"assets/icons/{sec}/{idx}.gif" if (OUT_CLIENT / "icons" / str(sec) / f"{idx}.gif").exists() else None
             allowed_classes = []
-            for cid, cname in [(0, "DarkWizard"), (1, "DarkKnight"), (2, "FairyElf"), (3, "MagicGladiator"), (4, "DarkLord"), (5, "Summoner")]:
+            for cid, cname in [(0, "DarkWizard"), (1, "DarkKnight"), (2, "FairyElf"), (3, "MagicGladiator"), (4, "DarkLord"), (5, "Summoner"), (6, "RageFighter"), (7, "GrowLancer"), (8, "RuneWizard"), (9, "Slayer"), (10, "GunCrusher"), (11, "LightWizard"), (12, "LemuriaMage"), (13, "IllusionKnight"), (14, "Alchemist"), (15, "Crusader")]:
                 if _int(a, cname, 0) > 0:
                     allowed_classes.append(cid)
 
@@ -735,6 +771,11 @@ def import_igcn_s22_database() -> dict:
                 "reqVit": _int(a, "ReqVitality", 0),
                 "reqCmd": _int(a, "ReqCommand", 0),
                 "classes": allowed_classes,
+                "twoHand": bool(_int(a, "TwoHand")),
+                "durability": _int(a, "Durability"),
+                "skillIndex": _int(a, "SkillIndex"),
+                "sellToNpc": bool(_int(a, "SellToNPC", 1)),
+                "storeWarehouse": bool(_int(a, "StoreWarehouse")),
                 "price": price,
                 "model": model_path,
                 "icon": icon_path,
@@ -779,7 +820,7 @@ def import_igcn_s22_database() -> dict:
         if sid not in skill_visuals:
             continue
         vis = skill_visuals[sid]
-        cls_list = [cid for cid, cn in [(0, "DarkWizard"), (1, "DarkKnight"), (2, "FairyElf"), (3, "MagicGladiator"), (4, "DarkLord"), (5, "Summoner")] if _int(a, cn, 0) > 0]
+        cls_list = [cid for cid, cn in [(0, "DarkWizard"), (1, "DarkKnight"), (2, "FairyElf"), (3, "MagicGladiator"), (4, "DarkLord"), (5, "Summoner"), (6, "RageFighter"), (7, "GrowLancer"), (8, "RuneWizard"), (9, "Slayer"), (10, "GunCrusher"), (11, "LightWizard"), (12, "LemuriaMage"), (13, "IllusionKnight"), (14, "Alchemist"), (15, "Crusader")] if _int(a, cn, 0) > 0]
         skills[str(sid)] = {
             "id": sid,
             "name": a.get("Name", f"Skill {sid}"),
@@ -792,6 +833,51 @@ def import_igcn_s22_database() -> dict:
             "classes": cls_list,
             **vis,
         }
+
+    for class_id, starter_list in skill_ids_by_class.items():
+        classes[str(class_id)]["starterSkill"] = next((sid for sid in starter_list if str(sid) in skills), 0)
+
+    # Keep the authoritative S22 progression/skill-tree configuration available
+    # to client and server without activating unimplemented quest mechanics.
+    class_quests = []
+    for quest_el in ET.parse(S22_SERVER / "ClassQuest.xml").getroot().findall("QuestInfo"):
+        quest = {"id": _int(quest_el.attrib, "Index", -1), "name": quest_el.attrib.get("Name", "")}
+        quest["jobs"] = [
+            {key: _int(job.attrib, key, 0) for key in (
+                "Type", "ReqItemCat", "ReqItemIndex", "ItemLevel", "ItemCount", "MonsterMinLevel",
+                "MonsterMaxLevel", "DropRate", "RewardType", "RewardSubType", "RewardCount", "LinkConditionIndex"
+            )} | {"classes": [cid for cid, col in enumerate(("DarkWizard", "DarkKnight", "FairyElf", "MagicGladiator", "DarkLord", "Summoner", "RageFighter", "GrowLancer", "RuneWizard", "Slayer", "GunCrusher", "LightWizard", "LemuriaMage", "IllusionKnight", "Alchemist", "Crusader")) if _int(job.attrib, col, 0) > 0]}
+            for job in quest_el.findall("./QuestJob/Job")
+        ]
+        quest["conditions"] = [
+            {key: _int(condition.attrib, key, 0) for key in ("Type", "Index", "MinLevel", "MaxLevel", "ReqStrength", "ReqMoney", "StartContext")}
+            for condition in quest_el.findall("./QuestCondition/Condition")
+        ]
+        class_quests.append(quest)
+
+    master_trees = {}
+    for tree_name, filename in (("3rd", "SkillTreeData_3rd.xml"), ("4th", "SkillTreeData_4th.xml")):
+        root = ET.parse(S22_SERVER / "Skills" / filename).getroot()
+        master_trees[tree_name] = {}
+        for class_el in root.findall("Class"):
+            class_key = class_el.attrib.get("ID", "")
+            if tree_name == "3rd":
+                master_trees[tree_name][class_key] = [
+                    {"tree": _int(tree.attrib, "Type", 0), "skills": [
+                        {key: _int(skill.attrib, key, -1) for key in ("Index", "ReqMinPoint", "MaxPoint", "ParentSkill1", "ParentSkill2", "MagicNumber", "ValueType")}
+                        | {"name": skill.attrib.get("Name", "")}
+                        for skill in tree.findall("Skill")
+                    ]}
+                    for tree in class_el.findall("Tree")
+                ]
+            else:
+                master_trees[tree_name][class_key] = [
+                    {key: _int(skill.attrib, key, -1) for key in (
+                        "Line", "Group", "UIGroup", "Index", "BuffIndex", "Type", "FormulaID", "ReqMinPoint",
+                        "MaxPoint", "ActivateNextSlotPoint", "ParentSkill1", "NeedPoint1", "ParentSkill2", "NeedPoint2", "ParentSkill3", "NeedPoint3"
+                    )}
+                    for skill in class_el.findall("Skill")
+                ]
 
     for key, skill_id in {"15:19": 215, "15:20": 214}.items():
         if key in items and str(skill_id) in skills:
@@ -811,6 +897,8 @@ def import_igcn_s22_database() -> dict:
         "items": items,
         "skills": skills,
         "shops": shops,
+        "classQuests": class_quests,
+        "masterSkillTrees": master_trees,
     }
 
     OUT_SERVER.mkdir(parents=True, exist_ok=True)

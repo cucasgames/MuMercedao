@@ -1,8 +1,8 @@
 import * as THREE from '../vendor/three.module.js';
 import { LorenciaTerrain, TERRAIN_SIZE } from './engine/TerrainBuilder.js?v=16';
-import { EntityManager } from './engine/EntityManager.js?v=18';
+import { EntityManager } from './engine/EntityManager.js?v=20';
 import { AudioManager } from './engine/AudioManager.js?v=12';
-import { CharSelectStage } from './engine/CharSelectStage.js?v=17';
+import { CharSelectStage } from './engine/CharSelectStage.js?v=19';
 
 const PLAY_CAMERA_YAW = Math.PI / 4;
 const PLAY_CAMERA_PITCH = THREE.MathUtils.degToRad(43);
@@ -198,7 +198,7 @@ class MuWebClient {
     }
 
     async prepareCharacterSelect() {
-        this.gameDb ??= await this.getAssetJson('assets/data/game_db.json?v=6');
+        this.gameDb ??= await this.getAssetJson('assets/data/game_db.json?v=9');
         const entities = new EntityManager(this.scene, null, this.gameDb, $('labels-layer'));
         await entities.loadCharacterAssets();
         this.entities = entities;
@@ -392,6 +392,12 @@ class MuWebClient {
     }
 
     bindUI() {
+        const tip = document.createElement('div');
+        tip.id = 'item-tooltip';
+        tip.className = 'item-tooltip hidden';
+        document.body.append(tip);
+        for (const name of ['pointerdown', 'keydown', 'scroll'])
+            document.addEventListener(name, () => tip.classList.add('hidden'), true);
         // Stage 2: Server Group & Channel Selection (real MU flow!)
         $('btn-srv-group')?.addEventListener('click', () => {
             this.audio.play('click', 0.4);
@@ -557,13 +563,17 @@ class MuWebClient {
         $('btn-open-stats').addEventListener('click', () => this.togglePanel('stats'));
         $('btn-open-inv').addEventListener('click', () => this.togglePanel('inv'));
         $('btn-buff-quick').addEventListener('click', () => this.send({ type: 'npc_interact', npcId: 257 }));
-        $('btn-do-reset').addEventListener('click', () => this.send({ type: 'reset' }));
+        $('btn-open-skills')?.addEventListener('click', () => {
+            this.renderLearnedSkills();
+            this.send({ type: 'skills_open' });
+            $('win-skills').classList.remove('hidden');
+        });
         $('btn-pot-hp').addEventListener('click', () => this.drinkPotion('hp'));
         $('btn-pot-mp').addEventListener('click', () => this.drinkPotion('mp'));
-
         document.querySelectorAll('.win-close').forEach(btn => {
             btn.addEventListener('click', () => {
                 if (btn.dataset.close === 'win-shop') this.send({ type: 'shop_close' });
+                if (btn.dataset.close === 'win-vault') this.send({ type: 'vault_close' });
                 $(btn.dataset.close).classList.add('hidden');
             });
         });
@@ -607,9 +617,11 @@ class MuWebClient {
         // Keyboard shortcuts
         window.addEventListener('keydown', (e) => {
             if (!this.selfChar || document.activeElement?.tagName === 'INPUT') return;
+            if (e.target?.closest?.('select,textarea,[contenteditable="true"]')) return;
             const k = e.key.toLowerCase();
             if (k === 'c') this.togglePanel('stats');
             else if (k === 'i' || k === 'v') this.togglePanel('inv');
+            else if (k === 'k') { this.renderLearnedSkills(); this.send({ type: 'skills_open' }); $('win-skills').classList.remove('hidden'); }
             else if (k === 'h') this.send({ type: 'toggle_autohunt' });
             else if (k === 'q') this.drinkPotion('hp');
             else if (k === 'w') this.drinkPotion('mp');
@@ -617,9 +629,11 @@ class MuWebClient {
             else if (k === 'enter' && !e.isComposing) { e.preventDefault(); this.setChatOpen(true); }
             else if (k >= '1' && k <= String(HUD_SKILL_SLOTS)) {
                 const idx = parseInt(k, 10) - 1;
-                const sid = this.selfChar.skills?.[idx];
-                if (sid !== undefined) this.selectSkill(sid);
+                const sid = this.selfChar.skillSlots?.[idx] || 0;
+                if (sid) this.selectSkill(sid);
             } else if (k === 'escape') {
+                $('win-skills').classList.add('hidden');
+                if (!$('win-vault').classList.contains('hidden')) this.send({type:'vault_close'});
                 $('win-stats').classList.add('hidden');
                 $('win-inv').classList.add('hidden');
                 if (this.currentShopId) this.send({ type: 'shop_close' });
@@ -631,14 +645,17 @@ class MuWebClient {
     renderClassGrid() {
         const grid = $('class-grid');
         grid.innerHTML = '';
-        for (const cls of Object.values(this.gameDb.classes)) {
+        const available = Object.values(this.gameDb.classes);
+        $('class-create-count').textContent = `${available.length} classes cadastradas · nomes do catálogo S22`;
+        for (const cls of available) {
             const div = document.createElement('div');
             div.className = `class-opt ${cls.id === this.selectedClassId ? 'selected' : ''}`;
-            div.innerHTML = `<strong>${cls.name}</strong><small>${cls.short}</small>`;
+            div.innerHTML = `<strong>${cls.name}</strong><small>${cls.short}${cls.prototype ? ' · Corpo provisório' : ''}</small>`;
             div.title = cls.desc;
             div.addEventListener('click', () => {
                 this.audio.play('click', 0.35);
                 this.selectedClassId = cls.id;
+                $('prototype-note').classList.toggle('hidden', !cls.prototype);
                 grid.querySelectorAll('.class-opt').forEach(el => el.classList.remove('selected'));
                 div.classList.add('selected');
                 if ($('class-desc')) $('class-desc').textContent = cls.desc || '';
@@ -672,7 +689,7 @@ class MuWebClient {
         if (deleteBtn) deleteBtn.disabled = false;
         const cls = this.gameDb.classes[String(ch.classId)] || { name: 'Hero' };
         if (info) {
-            info.textContent = `${ch.name} · ${cls.name} · Lv.${ch.level} (${ch.resets}R) · STR ${ch.str} · AGI ${ch.agi} · VIT ${ch.vit} · ENE ${ch.ene} · ${(ch.zen || 0).toLocaleString()} Zen`;
+            info.textContent = `${ch.name} · ${cls.name} · Lv.${ch.level} · STR ${ch.str} · AGI ${ch.agi} · VIT ${ch.vit} · ENE ${ch.ene} · ${(ch.zen || 0).toLocaleString()} Zen`;
         }
     }
 
@@ -816,6 +833,8 @@ class MuWebClient {
         $('labels-layer').classList.add('hidden');
         $('win-stats').classList.add('hidden');
         $('win-inv').classList.add('hidden');
+        $('win-skills').classList.add('hidden');
+        $('win-vault').classList.add('hidden');
         $('win-shop').classList.add('hidden');
         this.currentShopId = null;
         $('auth-screen').classList.remove('hidden');
@@ -823,6 +842,8 @@ class MuWebClient {
     }
 
     send(payload) {
+        if (['move','attack','warp','pickup','toggle_autohunt','shop_open','vault_close'].includes(payload.type))
+            $('win-vault').classList.add('hidden');
         if (this.ws && this.ws.readyState === 1) {
             this.ws.send(JSON.stringify(payload));
         }
@@ -835,6 +856,36 @@ class MuWebClient {
             if (msg.toast) this.showToast(msg.toast);
             if (msg.sfx) this.audio.play(msg.sfx, 0.45);
             this.renderFullHud();
+            if (!$('win-vault').classList.contains('hidden')) this.renderVault();
+            return;
+        }
+
+        if (msg.type === 'skills_data') {
+            if (this.selfChar) {
+                this.selfChar.skills = msg.skills || this.selfChar.skills || [];
+                this.selfChar.skillSlots = msg.skillSlots || [];
+            }
+            this.renderLearnedSkills();
+            this.renderSkillBar();
+            if (msg.toast) this.showToast(msg.toast);
+            return;
+        }
+
+        if (msg.type === 'vault_data') {
+            if (this.selfChar) {
+                this.selfChar.inventory = msg.inventory || [];
+                this.selfChar.warehouse = msg.warehouse || [];
+            }
+            this.sellPrices = msg.sellPrices || {};
+            this.renderSkillBar();
+            this.renderVault();
+            $('win-vault').classList.remove('hidden');
+            this.renderInventoryWindow();
+            return;
+        }
+
+        if (msg.type === 'toast') {
+            this.showToast(msg.text);
             return;
         }
 
@@ -927,7 +978,7 @@ class MuWebClient {
         this.updateSecondaryMeter('ag', c.ag, c.maxAg);
         $('exp-fill').style.width = `${expPct}%`;
         $('exp-meter').setAttribute('aria-valuenow', expPct.toFixed(1));
-        $('exp-text').textContent = `Lv.${c.level} (${c.resets}R) · EXP ${expPct.toFixed(1)}%`;
+        $('exp-text').textContent = `Lv.${c.level} · EXP ${expPct.toFixed(1)}%`;
 
         const tx = Math.round(c.x), ty = Math.round(c.y);
         $('hud-coords').textContent = `(${tx}, ${ty})`;
@@ -991,14 +1042,15 @@ class MuWebClient {
 
         const bar = $('skill-bar');
         // Preserva o foco e evita reconstruir a barra em snapshots sem mudanças.
-        const visibleSkills = (c.skills || []).slice(0, HUD_SKILL_SLOTS);
+        const visibleSkills = (c.skillSlots?.length === HUD_SKILL_SLOTS
+            ? c.skillSlots : [...(c.skills || []).slice(0, HUD_SKILL_SLOTS), ...Array(HUD_SKILL_SLOTS).fill(0)]).slice(0, HUD_SKILL_SLOTS);
         const signature = JSON.stringify([visibleSkills, c.activeSkillId]);
         if (bar.dataset.skills === signature) return;
         const focusedSlot = Array.from(bar.children).indexOf(document.activeElement);
         bar.replaceChildren();
         for (let index = 0; index < HUD_SKILL_SLOTS; index++) {
             const sid = visibleSkills[index];
-            const skill = this.gameDb.skills[String(sid)];
+            const skill = sid ? this.gameDb.skills[String(sid)] : null;
             const key = document.createElement('span');
             key.className = 'sk-key';
             key.textContent = index + 1;
@@ -1035,6 +1087,81 @@ class MuWebClient {
         this.send({ type: 'set_skill', skillId: sid });
     }
 
+    renderLearnedSkills() {
+        if (!this.selfChar || !this.gameDb) return;
+        const list = $('skill-learned-list');
+        const slots = $('skill-slot-picker');
+        if (!list || !slots) return;
+        list.replaceChildren();
+        slots.replaceChildren();
+        for (const sid of this.selfChar.skills || []) {
+            const skill = this.gameDb.skills[String(sid)];
+            if (!skill) continue;
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'learned-skill';
+            button.draggable = true;
+            button.dataset.skillId = sid;
+            const text = document.createElement('span');
+            text.textContent = `${skill.name} · ${skill.mp} MP`;
+            button.append(text);
+            button.addEventListener('dragstart', e => e.dataTransfer.setData('text/mu-skill-id', String(sid)));
+            button.addEventListener('click', () => this.assignSkill(sid, 0));
+            list.append(button);
+        }
+        const current = this.selfChar.skillSlots?.length === HUD_SKILL_SLOTS
+            ? this.selfChar.skillSlots : [...(this.selfChar.skills || []).slice(0, HUD_SKILL_SLOTS), ...Array(HUD_SKILL_SLOTS).fill(0)];
+        const usedSkills = new Set();
+        for (let index = 0; index < HUD_SKILL_SLOTS; index++) {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'skill-slot-choice';
+            const skill = current[index] && !usedSkills.has(current[index]) ? this.gameDb.skills[String(current[index])] : null;
+            if (skill) usedSkills.add(current[index]);
+            button.textContent = `${index + 1} · ${skill?.name || 'Vazio'}`;
+            button.addEventListener('dragover', e => e.preventDefault());
+            button.addEventListener('drop', e => {
+                e.preventDefault();
+                const sid = Number(e.dataTransfer.getData('text/mu-skill-id'));
+                if (sid) this.assignSkill(sid, index);
+            });
+            button.addEventListener('click', () => this.assignSkill(current[index] || (this.selfChar.skills || [])[0], index));
+            slots.append(button);
+        }
+    }
+
+    assignSkill(skillId, preferredSlot = 0) {
+        if (!skillId) return;
+        const current = this.selfChar.skillSlots?.length === HUD_SKILL_SLOTS
+            ? [...this.selfChar.skillSlots] : [...(this.selfChar.skills || []).slice(0, HUD_SKILL_SLOTS), ...Array(HUD_SKILL_SLOTS).fill(0)];
+        const previous = current.indexOf(skillId);
+        if (previous >= 0 && previous !== preferredSlot) current[previous] = current[preferredSlot] || 0;
+        current[preferredSlot] = skillId;
+        this.send({ type: 'skill_slots', slots: current });
+        if (!$('win-skills').classList.contains('hidden')) $('win-skills').classList.add('hidden');
+    }
+
+    renderVault() {
+        const makeGrid = (elementId, items, action) => {
+            const grid = $(elementId);
+            if (!grid) return;
+            grid.replaceChildren();
+            for (const item of items || []) {
+                const idef = this.gameDb.items[item.key];
+                if (!idef) continue;
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'inv-item';
+                button.textContent = `${idef.name}${item.qty > 1 ? ` ×${item.qty}` : ''}`;
+                this.bindItemTooltip(button, idef, item);
+                button.addEventListener('click', () => this.send({ type: action, uid: item.uid }));
+                grid.append(button);
+            }
+        };
+        makeGrid('vault-inventory', this.selfChar?.inventory, 'vault_store');
+        makeGrid('vault-items', this.selfChar?.warehouse, 'vault_withdraw');
+    }
+
     drinkPotion(kind) {
         if (!this.selfChar) return;
         const keys = POTION_KEYS[kind];
@@ -1055,7 +1182,6 @@ class MuWebClient {
         $('stat-name').textContent = c.name;
         $('stat-class').textContent = cls.name;
         $('stat-level').textContent = c.level;
-        $('stat-resets').textContent = c.resets;
         $('stat-points').textContent = c.points;
         $('stat-dmg').textContent = `${c.dmgMin || 0} - ${c.dmgMax || 0}`;
         $('stat-def').textContent = c.defense || 0;
@@ -1120,6 +1246,7 @@ class MuWebClient {
                 const lvl = eq.level ? ` +${eq.level}` : '';
                 div.innerHTML = idef.icon ? `<img src="${idef.icon}" alt="${idef.name}">` : idef.name;
                 div.title = `${idef.name}${lvl} (Clique para desequipar)`;
+                this.bindItemTooltip(div, idef, eq);
                 div.addEventListener('click', () => this.send({ type: 'unequip', slot }));
             }
             eqGrid.appendChild(div);
@@ -1144,6 +1271,7 @@ class MuWebClient {
             div.title = learnedSkill
                 ? `Aprender ${learnedSkill.name} · Nv. ${learnedSkill.reqLvl} · ${learnedSkill.reqEne} de Energia`
                 : idef.desc || `${idef.name}${lvl} · Dano ${idef.dmgMin}-${idef.dmgMax} · Def ${idef.defense}`;
+            this.bindItemTooltip(div, idef, it);
             div.addEventListener('click', () => {
                 choice.classList.add('hidden');
                 const use = targetSlot => this.send({ type: 'use_item', uid: it.uid, targetSlot });
@@ -1175,6 +1303,12 @@ class MuWebClient {
         $('shop-title').textContent = `🛒 ${shop.name}`;
         const list = $('shop-items');
         list.innerHTML = '';
+        list.style.gridTemplateColumns = `repeat(8, minmax(0, 1fr))`;
+        const inventoryPanel = $('win-inv');
+        inventoryPanel.classList.remove('hidden');
+        this.renderInventoryWindow();
+        const inventoryItems = $('shop-sell-list');
+        inventoryItems.replaceChildren();
         for (const [index, offer] of shop.offers.entries()) {
             const key = offer.key;
             const idef = this.gameDb.items[key];
@@ -1184,6 +1318,11 @@ class MuWebClient {
             const name = idef.name + (offer.level ? ' +' + offer.level : '');
             const detail = [offer.skill ? 'Skill' : '', offer.durability ? 'Dur. ' + offer.durability : ''].filter(Boolean).join(' · ');
             row.title = [name, detail].filter(Boolean).join(' · ');
+            const iw = Math.max(1, Math.min(2, idef.w || 1));
+            const ih = Math.max(1, Math.min(3, idef.h || 1));
+            row.style.gridColumn = `span ${iw}`;
+            row.style.gridRow = `span ${ih}`;
+            this.bindItemTooltip(row, idef, { ...offer, level: offer.level || 0 }, true);
             row.innerHTML = `
                 ${idef.icon ? `<img src="${idef.icon}" alt="">` : ''}
                 <div class="shop-info">
@@ -1201,6 +1340,55 @@ class MuWebClient {
         $('win-shop').classList.remove('hidden');
     }
 
+    bindItemTooltip(element, idef, item = {}, buying = false) {
+        const tip = $('item-tooltip');
+        if (!tip || !idef) return;
+        if (element.title) element.setAttribute('aria-label', element.title);
+        element.removeAttribute('title');
+        const position = e => {
+            const w = tip.offsetWidth, h = tip.offsetHeight;
+            tip.style.left = Math.max(4, Math.min(e.clientX - w / 2, innerWidth - w - 5)) + 'px';
+            tip.style.top = Math.max(4, e.clientY + 16 + h < innerHeight ? e.clientY + 16 : e.clientY - h - 8) + 'px';
+        };
+        element.addEventListener('mouseenter', e => {
+            tip.replaceChildren();
+            const group = (lines, color = '#eee') => {
+                const block = document.createElement('div');
+                block.textContent = lines.filter(Boolean).join('\n');
+                block.style.color = color;
+                if (block.textContent) tip.append(block);
+            };
+            const gold = '#ffd600', blue = '#70baff';
+            const price = buying ? idef.price : this.sellPrices?.[item.uid];
+            const level = item.level || 0;
+            const bonus = level * 3 + Math.max(0, level - 9) * 2;
+            const value = n => n > 0 ? n + bonus : 0;
+            if (price != null) group(['Preço de ' + (buying ? 'compra' : 'venda') + ': ' + price.toLocaleString('pt-BR') + ' Zen'], gold);
+            group([idef.name + (level ? ' +' + level : '') + (item.qty > 1 ? ' ×' + item.qty : '')], gold);
+            const stats = [];
+            if (idef.dmgMin || idef.dmgMax) {
+                stats.push('Ataque (' + (idef.twoHand ? 'duas mãos' : 'uma mão') + '): ' + value(idef.dmgMin) + ' ~ ' + value(idef.dmgMax));
+                if (idef.atkSpeed) stats.push('Velocidade de ataque: ' + idef.atkSpeed);
+            }
+            if (idef.magicPower) stats.push('Poder mágico: ' + (idef.magicPower + level * 2) + '%');
+            if (idef.defense) stats.push('Defesa: ' + value(idef.defense));
+            if (item.durability > 0) stats.push('Durabilidade: ' + item.durability);
+            else if (idef.durability && idef.section < 12) stats.push('Durabilidade base: ' + idef.durability);
+            group([...stats, idef.desc]);
+            if (idef.sellToNpc === false) group(['Venda a NPC indisponível'], gold);
+            const req = [['reqLvl','Nv.'],['reqStr','FOR'],['reqAgi','AGI'],['reqVit','VIT'],['reqEne','ENE'],['reqCmd','CMD']]
+                .filter(([k]) => idef[k] > 0).map(([k,label]) => label + ' ' + idef[k]);
+            const classes = idef.classes?.map(id => this.gameDb.classes[id]?.name).filter(Boolean);
+            group([req.join(' · '), classes?.length && idef.section < 12 ? 'Equipável por ' + classes.join(', ') : '']);
+            const skill = this.gameDb.skills[idef.learnSkill || (item.skill && idef.skillIndex)];
+            if (skill) group([(idef.learnSkill ? 'Aprende ' : '') + skill.name + ' (Mana: ' + skill.mp + ')'], blue);
+            tip.classList.remove('hidden');
+            position(e);
+        });
+        element.addEventListener('mousemove', position);
+        element.addEventListener('mouseleave', () => tip.classList.add('hidden'));
+    }
+
     renderShopSellList() {
         const box = $('shop-sell-list');
         box.innerHTML = '';
@@ -1214,6 +1402,7 @@ class MuWebClient {
             chip.disabled = !value;
             if (value) chip.textContent += ' · ' + value.toLocaleString() + ' Zen';
             chip.addEventListener('click', () => this.send({ type: 'shop_sell', shopId: this.currentShopId, uid: it.uid }));
+            this.bindItemTooltip(chip, idef, it);
             box.appendChild(chip);
         }
     }

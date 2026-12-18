@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+- Expansão em andamento: classes S22 além das seis primeiras usam corpos S22 provisórios rotulados; stats iniciais copiam um arquétipo só temporariamente.
+- Limite configurável de nível, padrão 2000; reset desativado por padrão até nova decisão.
+- Proteções adicionais em API/WebSocket, origem permitida, validação de entrada e persistência de ações críticas.
+- Interfaces em andamento para skills aprendidas/atalhos, hover com dados do item, grade de loja e armazenamento persistente no personagem.
+- Cadeias de quest de classe e árvores master de 3ª/4ª classes importadas dos XMLs S22. Execução das evoluções e investimento de pontos nas árvores ainda não estão ativos.
+- Tela de skill aprendida permite atribuir cinco atalhos arrastando para slots; a API recebe e persiste os slots no servidor.
+- Descrições hover de itens e catálogo de loja em grade usam dimensões e atributos do ItemList XML.
+- Baú por personagem nos Safety Guardians de Lorencia. Preços de venda e restrições validados no servidor.
+
 ## [deploy/paineis-safezone-ad8e17c] — 2026-12-17
 
 - Inventário com dois anéis, escolha de substituição, pingente e auxiliar.

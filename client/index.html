@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mu Mercedes — Season 22 Web 3D</title>
-    <link rel="stylesheet" href="css/style.css?v=23">
+    <link rel="stylesheet" href="css/style.css?v=26">
 </head>
 <body>
     <!-- 3D Viewport -->
@@ -128,6 +128,7 @@
             <!-- Right-Side Create Character Dialog (while live 3D class preview rotates on the left!) -->
             <div id="char-create-modal" class="cs-create-modal hidden">
                 <div class="cs-create-title">⚔️ Criar Novo Personagem</div>
+                <div id="class-create-count" class="class-create-count">Classes disponíveis no cliente S22</div>
                 <div id="class-grid" class="class-grid"></div>
                 <div id="class-desc" class="cs-class-desc"></div>
                 <form id="create-char-form" class="cs-create-form">
@@ -135,6 +136,7 @@
                     <div class="cs-name-input-wrap">
                         <input type="text" id="new-char-name" placeholder="3-14 letras/números" maxlength="14" required>
                     </div>
+                    <div id="prototype-note" class="prototype-note hidden">Modelo temporário para identificar a classe. Envie uma captura para mapearmos o corpo correto.</div>
                     <div id="create-error" class="dragon-error"></div>
                     <div class="dragon-actions">
                         <button type="submit" class="mu-sprite-ok" title="Criar Personagem (OK)"></button>
@@ -209,7 +211,7 @@
         <div id="chat-panel" class="hidden">
             <div id="chat-messages"></div>
             <form id="chat-form">
-                <input type="text" id="chat-input" aria-label="Mensagem do chat" placeholder="Fale com os amigos ou digite /move, /reset, /online..." maxlength="160">
+                <input type="text" id="chat-input" aria-label="Mensagem do chat" placeholder="Fale com os amigos ou digite /move, /online..." maxlength="160">
                 <button type="submit">Enviar</button>
             </form>
         </div>
@@ -235,7 +237,6 @@
                     <div id="stat-class" class="muted-text"></div>
                     <div class="stat-pills">
                         <span>Nível: <strong id="stat-level">1</strong></span>
-                        <span>Resets: <strong id="stat-resets">0</strong></span>
                         <span>Pontos: <strong id="stat-points" class="gold-text">0</strong></span>
                     </div>
                 </div>
@@ -250,7 +251,6 @@
                 </div>
                 <div id="stat-rows" class="stat-rows"></div>
                 <div class="win-footer-actions">
-                    <button id="btn-do-reset" class="btn-gold-sm">Reset · Nv. 50+</button>
                 </div>
             </div>
         </div>
@@ -272,6 +272,22 @@
             </div>
         </div>
 
+        <div id="win-skills" class="mu-window hidden">
+            <div class="win-title"><span>Skills aprendidas</span><button class="win-close" data-close="win-skills">✕</button></div>
+            <div class="win-body">
+                <div id="skill-learned-list"></div>
+                <p>Arraste uma skill até um espaço da barra para atribuí-la.</p>
+                <div id="skill-slot-picker"></div>
+            </div>
+        </div>
+        <div id="win-vault" class="mu-window hidden">
+            <div class="win-title"><span>Baú de Lorencia</span><button class="win-close" data-close="win-vault">✕</button></div>
+            <div class="win-body">
+                <div class="divider"><span>Inventário · clique para guardar</span></div><div id="vault-inventory" class="inv-grid"></div>
+                <div class="divider"><span>Baú · clique para retirar</span></div><div id="vault-items" class="inv-grid"></div>
+                <button id="vault-close" class="btn-gold-sm">Fechar baú</button>
+            </div>
+        </div>
         <div id="win-shop" class="mu-window hidden">
             <div class="win-title">
                 <span id="shop-title">🛒 Loja NPC</span>
@@ -321,6 +337,7 @@
                     </div>
 
                     <div id="skill-bar" class="skill-bar" role="group" aria-label="Atalhos de habilidades"></div>
+                    <button id="btn-open-skills" class="hud-btn" title="Skills aprendidas (K)">Skills</button>
 
                     <div class="menu-btns">
                         <button id="btn-open-stats" class="hud-btn" title="Status do Personagem (C)">
@@ -347,6 +364,6 @@
         </div>
     </div>
 
-    <script type="module" src="js/main.js?v=33"></script>
+<script type="module" src="js/main.js?v=35"></script>
 </body>
 </html>

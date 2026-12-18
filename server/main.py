@@ -5,6 +5,7 @@ import asyncio
 import json
 import sys
 import time
+from collections import deque
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any, Dict
@@ -13,7 +14,7 @@ from fastapi import FastAPI, HTTPException, Query, WebSocket, WebSocketDisconnec
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 sys.path.insert(0, str(Path(__file__).parent))
 import config
@@ -44,9 +45,10 @@ async def world_loop() -> None:
                     for et in event_texts:
                         await sess.ws.send_text(et)
                 except Exception:
-                    dead_ids.append(cid)
-            for cid in dead_ids:
-                world.remove_player(cid)
+                    dead_ids.append((cid, sess))
+            for cid, dead in dead_ids:
+                if world.players.get(cid) is dead:
+                    world.remove_player(cid)
 
         elapsed = time.perf_counter() - now
         await asyncio.sleep(max(0.005, interval - elapsed))
@@ -64,9 +66,10 @@ async def lifespan(_app: FastAPI):
 
 
 app = FastAPI(title="MuWeb 3D Multiplayer", lifespan=lifespan)
+ALLOWED_ORIGINS = ["https://mumercedes.duckdns.org", "http://localhost:8080", "http://127.0.0.1:8080"]
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=ALLOWED_ORIGINS,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -74,19 +77,18 @@ app.add_middleware(
 
 
 class AuthBody(BaseModel):
-    username: str
-    password: str
+    username: str = Field(min_length=3, max_length=16)
+    password: str = Field(min_length=4, max_length=128)
 
 
 class CreateCharBody(BaseModel):
-    token: str
-    name: str
-    classId: int
-
+    token: str = Field(min_length=20, max_length=256)
+    name: str = Field(min_length=3, max_length=14)
+    classId: int = Field(ge=0, le=15, strict=True)
 
 class DeleteCharBody(BaseModel):
-    token: str
-    charId: int
+    token: str = Field(min_length=20, max_length=256)
+    charId: int = Field(ge=1, strict=True)
 
 
 @app.get("/api/status")
@@ -95,7 +97,7 @@ def api_status() -> Dict[str, Any]:
         "online": len(world.players),
         "players": [p.char["name"] for p in world.players.values()],
         "map": "Lorencia",
-        "rates": {"exp": config.EXP_RATE, "drop": config.DROP_RATE, "zen": config.ZEN_RATE, "resetLevel": config.RESET_LEVEL},
+        "rates": {"exp": config.EXP_RATE, "drop": config.DROP_RATE, "zen": config.ZEN_RATE, "maxLevel": config.MAX_LEVEL, "resetLevel": config.RESET_LEVEL},
     }
 
 
@@ -132,11 +134,17 @@ def api_create_char(body: CreateCharBody) -> Dict[str, Any]:
     acc = db.get_account_by_token(body.token)
     if not acc:
         raise HTTPException(status_code=401, detail="Sessão expirada.")
+    name = body.name.strip()
+    if not name.replace("_", "").isalnum() or name.startswith("_") or name.endswith("_") or "__" in name:
+        raise HTTPException(status_code=422, detail="Nome do personagem deve ter 3-14 caracteres válidos.")
     cls = world.game_db["classes"].get(str(body.classId))
     if not cls:
         raise HTTPException(status_code=400, detail="Classe inválida.")
     try:
-        char = db.create_character(acc["id"], body.name, body.classId, cls, config.SPAWN_POINT)
+        if cls.get("prototype"):
+            char = db.expand_character(acc["id"], name, body.classId, cls)
+        else:
+            char = db.create_character(acc["id"], name, body.classId, cls, config.SPAWN_POINT)
         return {"character": char}
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc))
@@ -157,6 +165,10 @@ def api_delete_char(body: DeleteCharBody) -> Dict[str, Any]:
 
 @app.websocket("/ws")
 async def ws_endpoint(ws: WebSocket, token: str = Query(...), charId: int = Query(...)) -> None:
+    origin = ws.headers.get("origin")
+    if origin and origin.rstrip("/") not in ALLOWED_ORIGINS:
+        await ws.close(code=4403)
+        return
     acc = db.get_account_by_token(token)
     if not acc:
         await ws.close(code=4001)
@@ -166,20 +178,53 @@ async def ws_endpoint(ws: WebSocket, token: str = Query(...), charId: int = Quer
         await ws.close(code=4004)
         return
 
+    if charId in world.players:
+        await ws.close(code=4409)
+        return
     await ws.accept()
-    sess = world.add_player(char_data, ws)
+    char_data = db.get_character(charId, acc["id"])
+    if not char_data:
+        await ws.close(code=4004)
+        return
+    try:
+        sess = world.add_player(char_data, ws)
+    except ValueError:
+        await ws.close(code=4409)
+        return
     try:
         # Send initial full character state + welcome
         await ws.send_text(json.dumps(world.build_self_payload(sess, toast="⚔️ Bem-vindo a Lorencia! Clique no chão para andar ou ligue o MU Helper.")))
         await ws.send_text(json.dumps(world.build_snapshot()))
 
+        rates = deque()
         while True:
             raw = await ws.receive_text()
+            if world.players.get(charId) is not sess:
+                return
+            if len(raw) > 4096:
+                await ws.close(code=1009)
+                return
+            now = time.monotonic()
+            rates.append(now)
+            while rates and rates[0] < now - 1:
+                rates.popleft()
+            if len(rates) > 40:
+                await ws.close(code=4429)
+                return
             try:
                 msg = json.loads(raw)
             except json.JSONDecodeError:
                 continue
-            reply = world.handle_action(sess, msg)
+            if not isinstance(msg, dict) or not isinstance(msg.get("type"), str):
+                continue
+            try:
+                reply = world.handle_action(sess, msg)
+            except (TypeError, ValueError, KeyError, OverflowError):
+                reply = {"type": "toast", "text": "Ação inválida. Verifique os dados e tente novamente."}
+            if sess.dirty:
+                db.save_character(sess.char)
+                sess.dirty = False
+                sess.last_save_at = time.time()
             if reply:
                 await ws.send_text(json.dumps(reply))
     except WebSocketDisconnect:
@@ -187,7 +232,8 @@ async def ws_endpoint(ws: WebSocket, token: str = Query(...), charId: int = Quer
     except Exception:
         pass
     finally:
-        world.remove_player(char_data["id"])
+        if world.players.get(charId) is sess:
+            world.remove_player(charId)
 
 
 # Serve Web Client & Converted Assets

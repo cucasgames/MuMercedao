@@ -286,6 +286,7 @@ export class CharSelectStage {
         this.selectRing.visible = !this.world;
     }
 
+
     exitCreatePreview() {
         this.previewRevision++;
         this.previewMode = false;

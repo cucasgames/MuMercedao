@@ -120,7 +120,7 @@ export class EntityManager {
             ring.position.y = 5;
             root.add(ring);
 
-            const labelEl = this._createLabel('npc', npc.name, npc.role === 'shop' ? 'Loja' : (npc.role === 'buffer' ? 'Buff Grátis' : 'Reset'));
+            const labelEl = this._createLabel('npc', npc.name, npc.role === 'shop' ? 'Loja' : (npc.role === 'buffer' ? 'Buff Grátis' : 'Baú'));
             const ent = { id: npc.id, data: npc, root, col, mixer: null, labelEl };
             labelEl.style.display = 'none';
             this.npcs.set(spawnIndex, ent);

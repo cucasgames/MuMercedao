@@ -68,11 +68,17 @@ class Database:
                 inventory_json TEXT NOT NULL DEFAULT '[]',
                 equipment_json TEXT NOT NULL DEFAULT '{}',
                 skills_json TEXT NOT NULL DEFAULT '[]',
+                skill_slots_json TEXT NOT NULL DEFAULT '[]',
+                warehouse_json TEXT NOT NULL DEFAULT '[]',
                 updated_at INTEGER NOT NULL,
                 FOREIGN KEY (account_id) REFERENCES accounts(id)
             );
             """
         )
+        columns = {row["name"] for row in cur.execute("PRAGMA table_info(characters)")}
+        for name in ("skill_slots_json", "warehouse_json"):
+            if name not in columns:
+                cur.execute(f"ALTER TABLE characters ADD COLUMN {name} TEXT NOT NULL DEFAULT '[]'")
         self.conn.commit()
 
     def register_account(self, username: str, password: str) -> Dict[str, Any]:
@@ -153,9 +159,7 @@ class Database:
         class_info: Dict[str, Any],
         spawn_xy: tuple[int, int],
     ) -> Dict[str, Any]:
-        name = name.strip()
-        if len(name) < 3 or len(name) > 14 or not name.replace("_", "").isalnum():
-            raise ValueError("Nome do personagem deve ter 3-14 caracteres (letras, números ou _).")
+        name = self._validate_character_data(name, class_info)
         # Starter equipment & inventory
         sw_sec, sw_idx = class_info["starterWeapon"]
         starter_weapon = {
@@ -182,6 +186,8 @@ class Database:
             skills.append(41)  # Twisting Slash
         elif class_id == 5:
             skills.append(214)  # Drain Life
+        elif class_info.get("starterSkill") not in (4, 9, 11, 22, 24, 26, 41, 42, 61, 214, 215):
+            skills = [class_info["starterSkill"]]
 
         max_hp = int(class_info["baseHp"] + class_info["vit"] * class_info["vitToHp"])
         max_mp = int(class_info["baseMp"] + class_info["ene"] * class_info["eneToMp"])
@@ -193,9 +199,10 @@ class Database:
                     INSERT INTO characters (
                         account_id, name, class_id, level, resets, exp, points,
                         str, agi, vit, ene, cmd, hp, mp, zen, map_id, x, y,
-                        inventory_json, equipment_json, skills_json, updated_at
+                        inventory_json, equipment_json, skills_json, updated_at,
+                        skill_slots_json, warehouse_json
                     )
-                    SELECT ?, ?, ?, 1, 0, 0, 10, ?, ?, ?, ?, ?, ?, ?, 3500, 0, ?, ?, ?, ?, ?, ?
+                    SELECT ?, ?, ?, 1, 0, 0, 10, ?, ?, ?, ?, ?, ?, ?, 3500, 0, ?, ?, ?, ?, ?, ?, ?, ?
                     WHERE (SELECT COUNT(*) FROM characters WHERE account_id = ?) < ?
                     """,
                     (
@@ -204,6 +211,7 @@ class Database:
                         class_info["ene"], class_info["cmd"], max_hp, max_mp,
                         float(spawn_xy[0]), float(spawn_xy[1]),
                         json.dumps(inventory), json.dumps(equipment), json.dumps(skills), now,
+                        json.dumps([]), json.dumps([]),
                         account_id, MAX_CHARACTERS_PER_ACCOUNT,
                     ),
                 )
@@ -212,6 +220,51 @@ class Database:
         if cur.rowcount == 0:
             raise ValueError(f"Limite máximo de {MAX_CHARACTERS_PER_ACCOUNT} personagens por conta.")
         return self.get_character(cur.lastrowid, account_id)
+
+    def expand_character(self, account_id: int, name: str, class_id: int, class_info: Dict[str, Any]) -> Dict[str, Any]:
+        name = self._validate_character_data(name, class_info)
+        c = class_info
+        weapon = {"uid": secrets.token_hex(6), "key": f'{c["starterWeapon"][0]}:{c["starterWeapon"][1]}', "level": 1, "qty": 1}
+        inventory = [
+            {"uid": secrets.token_hex(6), "key": "14:1", "level": 0, "qty": 10},
+            {"uid": secrets.token_hex(6), "key": "14:4", "level": 0, "qty": 10},
+        ]
+        now = int(time.time())
+        try:
+            with closing(sqlite3.connect(str(self.db_path))) as conn, conn:
+                cur = conn.execute("""
+                    INSERT INTO characters(
+                        account_id,name,class_id,level,resets,exp,points,str,agi,vit,ene,cmd,hp,mp,zen,
+                        map_id,x,y,inventory_json,equipment_json,skills_json,skill_slots_json,warehouse_json,updated_at
+                    )
+                    SELECT ?,?,?,1,0,0,10,?,?,?,?,?,?,?,3500,0,133,128,?,?,?,'[]','[]',?
+                    WHERE (SELECT COUNT(*) FROM characters WHERE account_id=?) < ?
+                """, (
+                    account_id,name,class_id,c["str"],c["agi"],c["vit"],c["ene"],c["cmd"],
+                    c["baseHp"] + c["vit"] * c["vitToHp"], c["baseMp"] + c["ene"] * c["eneToMp"],
+                    json.dumps(inventory), json.dumps({"weapon": weapon}),
+                    json.dumps([c["starterSkill"]] if c["starterSkill"] else []), now, account_id, MAX_CHARACTERS_PER_ACCOUNT,
+                ))
+        except sqlite3.IntegrityError:
+            raise ValueError("Já existe um personagem com esse nome.")
+        if not cur.rowcount:
+            raise ValueError(f"Limite máximo de {MAX_CHARACTERS_PER_ACCOUNT} personagens por conta.")
+        return self.get_character(cur.lastrowid, account_id)
+
+    @staticmethod
+    def _validate_character_data(name: str, class_info: Dict[str, Any]) -> str:
+        name = name.strip()
+        if (not 3 <= len(name) <= 14 or not name.replace("_", "").isalnum()
+                or name.startswith("_") or name.endswith("_") or "__" in name):
+            raise ValueError("Nome do personagem deve ter 3-14 caracteres (letras, números ou _).")
+        weapon = class_info.get("starterWeapon")
+        if (not isinstance(weapon, list) or len(weapon) != 2
+                or any(type(part) is not int or part < 0 for part in weapon)
+                or type(class_info.get("starterSkill")) is not int or class_info["starterSkill"] < 0
+                or any(type(class_info.get(key)) not in (int, float) or class_info[key] < 0
+                       for key in ("str", "agi", "vit", "ene", "cmd", "baseHp", "baseMp", "lvlHp", "lvlMp", "vitToHp", "eneToMp"))):
+            raise ValueError("Dados iniciais da classe inválidos.")
+        return name
 
     def delete_character(self, char_id: int, account_id: int) -> bool:
         cur = self.conn.execute(
@@ -228,7 +281,8 @@ class Database:
                 level=?, resets=?, exp=?, points=?,
                 str=?, agi=?, vit=?, ene=?, cmd=?,
                 hp=?, mp=?, zen=?, map_id=?, x=?, y=?,
-                inventory_json=?, equipment_json=?, skills_json=?, updated_at=?
+                inventory_json=?, equipment_json=?, skills_json=?, skill_slots_json=?,
+                warehouse_json=?, updated_at=?
             WHERE id=?
             """,
             (
@@ -236,7 +290,8 @@ class Database:
                 c["str"], c["agi"], c["vit"], c["ene"], c["cmd"],
                 c["hp"], c["mp"], c["zen"], c["mapId"], c["x"], c["y"],
                 json.dumps(c["inventory"]), json.dumps(c["equipment"]),
-                json.dumps(c["skills"]), int(time.time()), c["id"],
+                json.dumps(c["skills"]), json.dumps(c.get("skillSlots", [])),
+                json.dumps(c.get("warehouse", [])), int(time.time()), c["id"],
             ),
         )
         self.conn.commit()
@@ -265,4 +320,6 @@ class Database:
             "inventory": json.loads(r["inventory_json"] or "[]"),
             "equipment": json.loads(r["equipment_json"] or "{}"),
             "skills": json.loads(r["skills_json"] or "[]"),
+            "skillSlots": json.loads(r["skill_slots_json"] or "[]"),
+            "warehouse": json.loads(r["warehouse_json"] or "[]"),
         }

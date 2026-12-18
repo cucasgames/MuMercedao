@@ -410,7 +410,7 @@ input { user-select: text; }
 /* Right-Side Character Create Modal */
 .cs-create-modal {
     position: fixed; right: 34px; top: 50%; transform: translateY(-50%);
-    width: 340px; max-width: 92vw; pointer-events: auto;
+    width: 340px; max-width: 92vw; max-height: 94dvh; overflow-y: auto; pointer-events: auto;
     padding: 18px 20px;
     background: linear-gradient(180deg, rgba(22, 22, 29, 0.95), rgba(10, 11, 16, 0.97));
     border: 1px solid rgba(224, 180, 88, 0.72); border-radius: 8px;
@@ -470,7 +470,7 @@ input { user-select: text; }
 .divider::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: #2d3142; z-index: 0; }
 .divider span { position: relative; z-index: 1; background: #11131d; padding: 0 10px; }
 
-.class-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 8px 0; }
+.class-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin: 8px 0; max-height: 245px; overflow-y: auto; }
 .class-opt {
     padding: 8px 6px; text-align: center; background: #121520; border: 1px solid #2d3245;
     border-radius: 6px; cursor: pointer; font-size: 12px;
@@ -738,12 +738,16 @@ input { user-select: text; }
 .inv-nm { font-size: 10px; color: #d8dee9; margin-top: 3px; line-height: 1.15; }
 
 /* Shop */
-.shop-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; max-height: 240px; overflow-y: auto; }
+.shop-list { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); grid-auto-rows: 42px; gap: 2px; max-height: 300px; overflow-y: auto; background: #090909; padding: 8px; }
 .shop-row {
-    display: flex; align-items: center; gap: 8px; padding: 6px 8px;
-    background: #141826; border: 1px solid #31374c; border-radius: 6px; cursor: pointer;
+    min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 2px;
+    background: #161616; border: 1px solid #54452f; border-radius: 0; cursor: pointer; overflow: hidden;
 }
 .shop-row:hover { border-color: var(--gold-bright); background: #231e14; }
+.shop-row img { max-width: 34px; max-height: 32px; }
+.shop-row .shop-info { width: 100%; text-align: center; }
+.shop-row .shop-info .sn { font-size: 9px; }
+.shop-row .shop-info .sp { font-size: 9px; }
 .shop-info { flex: 1; min-width: 0; }
 .shop-info .sn { font-size: 11px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .shop-info .sp { font-size: 11px; color: var(--gold-bright); }
@@ -753,6 +757,23 @@ input { user-select: text; }
     color: #ffab91; font-size: 11px; cursor: pointer;
 }
 .sell-chip:hover { border-color: #ff7043; background: #2d1b1b; }
+#win-shop { left: 6px; transform: none; width: min(370px, 46vw); }
+.shop-row img + .shop-info { display: none; }
+.item-tooltip > div + div { margin-top: 12px; }
+.item-tooltip { text-align: center; border-radius: 4px; overflow-wrap: anywhere; position: fixed; z-index: 90; pointer-events: none; max-width: 280px; white-space: pre-line; padding: 8px 10px; color: #f5d565; background: #000e; border: 1px solid #846a3d; box-shadow: 0 4px 16px #000c; font: 12px/1.45 Arial, sans-serif; }
+
+#win-skills, #win-vault { z-index: 35; width: min(390px, 94vw); max-height: calc(100dvh - 150px); }
+#win-skills { left: 50%; transform: translateX(-50%); }
+#win-vault { left: 50%; transform: translateX(-50%); }
+#skill-learned-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; max-height: 34vh; overflow-y: auto; }
+.learned-skill, .skill-slot-choice { color: #e7d8b4; background: #15120e; border: 1px solid #5c492c; padding: 6px; cursor: pointer; }
+.learned-skill { display: flex; align-items: center; gap: 6px; text-align: left; min-width: 0; }
+.learned-skill img { width: 28px; height: 28px; object-fit: contain; image-rendering: pixelated; }
+.skill-slot-choice { width: 100%; margin: 2px 0; }
+#skill-slot-picker { display: grid; gap: 3px; }
+#win-vault .inv-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); max-height: 25vh; overflow-y: auto; }
+#win-vault .inv-item { min-height: 36px; font-size: 10px; }
+.prototype-class-label { position: absolute; left: 50%; top: 55%; transform: translate(-50%, -50%); padding: 5px 9px; background: #100d0ddd; border: 1px solid #b98b43; color: #ffd875; pointer-events: none; }
 
 .cs-slots {
     position: absolute;

@@ -18,6 +18,12 @@
 
 ## Lorencia jogável de ponta a ponta
 
+- Fechar a leva de UI/persistência em branch separada; validar API, WebSocket, itens e skills em VPS de teste sem publicar em produção.
+- Implementar a cadeia de evoluções e alocação Master/4th Skill Trees usando os catálogos S22 já importados; validar os níveis 400/800/1200 configurados para quests diante da decisão atual de nível 2000 sem resets.
+- Teto atual de personagem: nível 2000, sem reset habilitado. Revisar a curva de EXP e pontos ao chegar perto do teto.
+- Prototipar as classes adicionais só com os seis rigs S22 disponíveis. Aguardar o proprietário identificar os corpos; preencher fórmula/stats e habilidades por classe com dados autoritativos antes de declará-las finalizadas.
+- Estudar compartilhamento do baú por conta e migração segura.
+
 - Conferir posições de NPCs e portões com os XMLs e validar acesso, alcance de interação e colisão em caminhos reais.
 - Completar os catálogos de lojas aprovados e testar conversar, comprar, vender e receber feedback com inventário cheio ou pouco Zen.
 - Verificar cada classe disponível no ciclo de combate, gasto e recuperação de HP/MP/AG, aprendizado de skills, drops e progressão.

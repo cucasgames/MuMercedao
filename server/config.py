@@ -16,7 +16,8 @@ EXP_RATE = float(os.getenv("MUWEB_EXP_RATE", "12.0"))
 DROP_RATE = float(os.getenv("MUWEB_DROP_RATE", "0.42"))
 ZEN_RATE = float(os.getenv("MUWEB_ZEN_RATE", "4.0"))
 POINTS_PER_LEVEL = int(os.getenv("MUWEB_POINTS_PER_LEVEL", "5"))
-RESET_LEVEL = int(os.getenv("MUWEB_RESET_LEVEL", "50"))
+MAX_LEVEL = int(os.getenv("MUWEB_MAX_LEVEL", "2000"))
+RESET_LEVEL = int(os.getenv("MUWEB_RESET_LEVEL", "0"))
 RESET_BONUS_POINTS = int(os.getenv("MUWEB_RESET_BONUS_POINTS", "120"))
 
 TICK_HZ = 10

@@ -36,7 +36,8 @@ Environment=MUWEB_DB_PATH=$DATA_DIR/mu_web.db
 Environment=MUWEB_EXP_RATE=12.0
 Environment=MUWEB_DROP_RATE=0.42
 Environment=MUWEB_ZEN_RATE=4.0
-Environment=MUWEB_RESET_LEVEL=50
+Environment=MUWEB_MAX_LEVEL=2000
+Environment=MUWEB_RESET_LEVEL=0
 ExecStart=$APP_DIR/.venv/bin/python $APP_DIR/server/main.py
 Restart=always
 RestartSec=3

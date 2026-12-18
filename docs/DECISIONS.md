@@ -10,6 +10,10 @@ Registro de todas as decisões aprovadas e abordagens descartadas para que nenhu
 - **Idioma**: interface voltada para jogadores em **Português (BR)** (mantendo termos clássicos universais de MU como `SAFE ZONE`, `HP`, `MP`, `EXP`, `MU Helper`, `Account`/`Password` ou `OK`/`Cancel` onde faz sentido).
 - **Autenticidade visual**: sempre priorizar modelos `.bmd`, cenários `World*`, texturas `.OZJ`/`.OZT` e dados XML oficiais do **IGCN Season 22**, em vez de assets genéricos ou inventados.
 - **Progresso incremental validado**: trabalhar uma etapa por vez, testando no navegador e validando visualmente antes de avançar.
+- **Expansão visual das classes**: as 10 classes adicionais podem ser disponibilizadas para identificação usando provisoriamente um dos 6 corpos S22 já existentes; o dono indicará o corpo correto depois. Esse rótulo não valida aparência, stats, skills ou progressão da classe.
+- **Progressão atual do servidor**: teto de nível 2000, sem resets ativos por enquanto. Evoluções e skill trees devem seguir dados autoritativos do servidor S22.
+- **Evoluções e árvore de skills**: nomes e sequência podem ser consultados na base local S21 como referência; requisitos, quests, recompensas e habilidades jogáveis só devem ser implementados após confronto com os arquivos S22 do servidor.
+- **Cofre e itens**: inventário, equipamento, skills e eventuais dados de warehouse devem permanecer sob autoridade e persistência do servidor; não criar NPC/arte visual de cofre sem asset e configuração S22 correspondentes.
 - **Preservação de dados na VPS**: nunca apagar `/opt/mu-mercedes-data/mu_web.db` sem pedido explícito do proprietário (contém personagens reais como `Cucas`).
 
 ---
@@ -36,3 +40,5 @@ Registro de todas as decisões aprovadas e abordagens descartadas para que nenhu
 - **`World74` e `World75` como cenas de Login/CharSelect**: testados inicialmente, mas na Season 22 o cenário real do navio é **`World95`** e o da floresta roxa é **`World94`**. Pastas temporárias `object74`/`object75` foram removidas.
 - **Usar `EncTerrain1.att` do cliente sem servidor**: substituído pelo `00_Lorencia.att` oficial do servidor IGCN para garantir 100% de precisão na colisão e Safe Zone.
 - **Ajustar animações `player.bmd` agora**: adiado explicitamente pelo proprietário (*"ta vamos deixar a animaçao para depois"*).
+
+- Validar lotes em produção sempre por https://mumercedes.duckdns.org/ e WSS do mesmo domínio. Versionar e preparar reversão antes de publicar.

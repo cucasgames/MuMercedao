@@ -97,6 +97,7 @@ class PlayerSession:
     last_regen_at: float = field(default_factory=time.time)
     last_save_at: float = field(default_factory=time.time)
     dirty: bool = False
+    vault_open: bool = False
 
 
 class GameWorld:
@@ -272,6 +273,7 @@ class GameWorld:
     def compute_stats(self, session: PlayerSession) -> Dict[str, Any]:
         c = session.char
         cls = self.game_db["classes"][str(c["classId"])]
+        formula_id = int(cls.get("formulaClassId", c["classId"]))
         items_db = self.game_db["items"]
 
         eq_dmg_min = 0
@@ -296,7 +298,7 @@ class GameWorld:
         max_mp = int(cls["baseMp"] + (c["level"] - 1) * cls["lvlMp"] + c["ene"] * cls["eneToMp"])
 
         # Exact IGCN Season 22 CalcCharacter.lua class formulas
-        cid = c["classId"]
+        cid = formula_id
         s, a, v, e, cm = c["str"], c["agi"], c["vit"], c["ene"], c["cmd"]
         if cid in (0, 5):  # Dark Wizard / Summoner (MagicDamageCalc)
             base_min = int(e / 9)
@@ -334,9 +336,9 @@ class GameWorld:
 
         atk_cd = max(0.32, 0.85 - min(0.45, c["agi"] / 650.0))
         attributes = (c["str"], c["agi"], c["vit"], c["ene"], c["cmd"])
-        max_ag = sum(value * weight for value, weight in zip(attributes, AG_WEIGHTS[c["classId"]])) // 100
+        max_ag = sum(value * weight for value, weight in zip(attributes, AG_WEIGHTS[formula_id])) // 100
         # CalcCharacter.ini, ShieldGageConstA/B; Summoner usa divisor 40.
-        shield_divisor = 40 if c["classId"] == 5 else 30
+        shield_divisor = 40 if formula_id == 5 else 30
         max_sd = sum(attributes) * 12 // 10 + c["level"] ** 2 // shield_divisor + defense
         return {
             "maxAg": max_ag,
@@ -347,20 +349,22 @@ class GameWorld:
             "dmgMax": dmg_max,
             "defense": defense,
             "atkCd": atk_cd,
-            "expNext": exp_for_next_level(c["level"]),
+            "expNext": exp_for_next_level(c["level"]) if c["level"] < config.MAX_LEVEL else 0,
             "buffSec": max(0, int(session.buff_until - time.time())),
         }
 
     # ---------------- Player Join / Leave ----------------
 
     def add_player(self, char_data: Dict[str, Any], ws: Any) -> PlayerSession:
-        # Disconnect duplicate login of same character
         cid = char_data["id"]
         if cid in self.players:
-            self.db.save_character(self.players[cid].char)
+            raise ValueError("Personagem já está conectado.")
         if not self.is_walkable(int(char_data["x"]), int(char_data["y"])):
             sx, sy = config.SPAWN_POINT
             char_data["x"], char_data["y"] = float(sx), float(sy)
+        char_data["skillSlots"] = list(char_data.get("skillSlots") or char_data["skills"][:5])
+        char_data["skillSlots"] = (char_data["skillSlots"] + [0] * 5)[:5]
+        char_data["warehouse"] = list(char_data.get("warehouse") or [])
         sess = PlayerSession(
             char=char_data,
             ws=ws,
@@ -392,7 +396,8 @@ class GameWorld:
     def _known_skill(self, sess: PlayerSession, skill_id: Any) -> Optional[Dict[str, Any]]:
         if type(skill_id) is not int or skill_id not in sess.char["skills"]:
             return None
-        return self.game_db["skills"].get(str(skill_id))
+        skill = self.game_db["skills"].get(str(skill_id))
+        return skill if skill and sess.char["classId"] in skill.get("classes", []) else None
 
     def _merchant(self, shop_id):
         return next((npc for npc in self.game_db["lorenciaNpcs"]
@@ -430,23 +435,90 @@ class GameWorld:
 
     def _sell_price(self, item):
         idef = self.game_db["items"].get(item["key"])
-        return max(25, int(idef["price"] * 0.35)) * item.get("qty", 1) if idef else 0
+        return max(25, int(idef["price"] * 0.35)) * item.get("qty", 1) if idef and idef.get("sellToNpc", True) else 0
+
+    def _sell_prices(self, c):
+        items = c["inventory"] + list(c["equipment"].values()) + c.get("warehouse", [])
+        return {it["uid"]: self._sell_price(it) for it in items if it and it.get("uid")}
 
     def handle_action(self, sess: PlayerSession, msg: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         action = msg.get("type")
         c = sess.char
         now = time.time()
 
-        if action in ("move", "attack", "warp", "toggle_autohunt", "shop_close", "pickup"):
+        if action in ("move", "attack", "warp", "toggle_autohunt", "shop_close", "pickup", "shop_open"):
             sess.shop_id = None
+            if action != "shop_close":
+                sess.vault_open = False
+        if action == "skills_open":
+            return {"type": "skills_data", "skills": c.get("skills", []), "skillSlots": c.get("skillSlots", [])}
+        if action == "npc_interact" and type(msg.get("npcId")) is int and msg.get("npcId") == 240:
+            return self.handle_action(sess, {"type": "vault_open"})
+        if action == "npc_interact" and type(msg.get("npcId")) is int and msg.get("npcId") == 257:
+            npc = next((n for n in self.game_db["lorenciaNpcs"] if n["id"] == 257 and math.hypot(c["x"]-n["x"], c["y"]-n["y"]) <= 4), None)
+            if not npc or math.hypot(c["x"] - npc["x"], c["y"] - npc["y"]) > 4:
+                return {"type": "toast", "text": "Aproxime-se do Shadow Phantom Soldier."}
+        if action == "skill_slots":
+            slots = msg.get("slots")
+            if (not isinstance(slots, list) or len(slots) != 5
+                    or len(set(slots) - {0}) != sum(bool(s) for s in slots)
+                    or any(type(s) is not int or (s != 0 and self._known_skill(sess, s) is None) for s in slots)):
+                return {"type": "toast", "text": "Barra de habilidades inválida."}
+            c["skillSlots"] = slots
+            sess.dirty = True
+            return {"type": "skills_data", "skills": c["skills"], "skillSlots": slots, "toast": "Atalhos de skills salvos."}
+        if action == "vault_open":
+            if sess.auto_hunt:
+                return {"type": "toast", "text": "Desative o Helper para usar o baú."}
+            npc = next((n for n in self.game_db["lorenciaNpcs"] if n["id"] == 240 and math.hypot(c["x"]-n["x"], c["y"]-n["y"]) <= 4), None)
+            if not npc or math.hypot(c["x"] - npc["x"], c["y"] - npc["y"]) > 4:
+                return {"type": "toast", "text": "Aproxime-se do Guarda do Cofre."}
+            sess.shop_id = None
+            sess.path.clear()
+            sess.vault_open = True
+            return {"type": "vault_data", "sellPrices": self._sell_prices(c), "inventory": c.get("inventory", []), "warehouse": c.get("warehouse", [])}
+        if action in ("vault_store", "vault_withdraw"):
+            npc = next((n for n in self.game_db["lorenciaNpcs"] if n["id"] == 240 and math.hypot(c["x"]-n["x"], c["y"]-n["y"]) <= 4), None)
+            if not sess.vault_open or not npc or math.hypot(c["x"] - npc["x"], c["y"] - npc["y"]) > 4:
+                sess.vault_open = False
+                return {"type": "toast", "text": "Abra o cofre junto ao Guarda do Cofre."}
+            uid = str(msg.get("uid", ""))
+            if action == "vault_store":
+                inv = c["inventory"]
+                item = next((it for it in inv if it["uid"] == uid), None)
+                if not item or not self.game_db["items"][item["key"]]["storeWarehouse"] or len(c.get("warehouse", [])) >= 120:
+                    return {"type": "toast", "text": "Item indisponível ou cofre cheio."}
+                inv.remove(item)
+                c.setdefault("warehouse", []).append(item)
+            else:
+                warehouse = c.get("warehouse", [])
+                item = next((it for it in warehouse if it["uid"] == uid), None)
+                if not item or len(c["inventory"]) >= 48:
+                    return {"type": "toast", "text": "Item indisponível ou inventário cheio."}
+                c["inventory"].append(item)
+                warehouse.remove(item)
+            sess.dirty = True
+            return {"type": "vault_data", "sellPrices": self._sell_prices(c), "inventory": c["inventory"], "warehouse": c["warehouse"]}
+        if action == "vault_close":
+            sess.vault_open = False
+            return None
         if action == "shop_close":
             return None
         if action == "shop_open":
             return self._open_shop(sess, str(msg.get("shopId", "")))
 
         if action == "move":
-            gx = int(round(float(msg.get("x", c["x"]))))
-            gy = int(round(float(msg.get("y", c["y"]))))
+            try:
+                raw_x, raw_y = msg.get("x", c["x"]), msg.get("y", c["y"])
+                if (isinstance(raw_x, bool) or isinstance(raw_y, bool)
+                        or not math.isfinite(float(raw_x)) or not math.isfinite(float(raw_y))):
+                    raise ValueError
+                gx = int(round(float(raw_x)))
+                gy = int(round(float(raw_y)))
+            except (TypeError, ValueError, OverflowError):
+                return {"type": "toast", "text": "Destino inválido."}
+            if not (0 <= gx < 256 and 0 <= gy < 256):
+                return {"type": "toast", "text": "Destino fora do mapa."}
             sess.target_monster_id = None
             sess.path = self.find_path(int(round(c["x"])), int(round(c["y"])), gx, gy)
             if sess.auto_hunt:
@@ -472,6 +544,11 @@ class GameWorld:
             return self.build_self_payload(sess)
 
         if action == "toggle_autohunt":
+            for key in ("enabled", "autoPick", "autoPot"):
+                if key in msg and type(msg[key]) is not bool:
+                    return {"type": "toast", "text": "Configuração do Helper inválida."}
+
+        if action == "toggle_autohunt":
             sess.auto_hunt = bool(msg.get("enabled", not sess.auto_hunt))
             if "autoPick" in msg:
                 sess.auto_pick = bool(msg["autoPick"])
@@ -494,7 +571,10 @@ class GameWorld:
 
         if action == "add_stat":
             stat = str(msg.get("stat", ""))
-            amt = max(1, min(int(msg.get("amount", 1)), c["points"]))
+            raw_amount = msg.get("amount", 1)
+            if type(raw_amount) is not int or not 0 < raw_amount <= c["points"]:
+                return {"type": "toast", "text": "Quantidade de pontos inválida."}
+            amt = min(raw_amount, c["points"])
             if stat in ("str", "agi", "vit", "ene", "cmd") and c["points"] >= amt:
                 c[stat] += amt
                 c["points"] -= amt
@@ -558,13 +638,13 @@ class GameWorld:
             return {"type": "toast", "text": "Item fora do inventário."}
 
         if action == "npc_interact":
-            npc_id = int(msg.get("npcId", 0))
+            npc_id = msg.get("npcId", 0)
+            if type(npc_id) is not int:
+                return {"type": "toast", "text": "Interação inválida."}
             if npc_id == 257:  # Shadow Phantom Soldier Buffer
                 sess.buff_until = now + 600
                 self.emit({"type": "combat_fx", "kind": "buff", "x": c["x"], "y": c["y"], "color": "#44ffaa", "text": "ELF BUFF!"})
                 return self.build_self_payload(sess, toast="✨ Shadow Phantom Buff ativo (+35% Dano e Defesa por 10 min)!")
-            if npc_id == 240:  # Safety Guardian -> Reset Info / Execute
-                return self._try_reset(sess)
             return None
 
         if action == "reset":
@@ -613,6 +693,8 @@ class GameWorld:
 
     def _try_reset(self, sess: PlayerSession) -> Dict[str, Any]:
         c = sess.char
+        if config.RESET_LEVEL <= 0:
+            return {"type": "toast", "text": "O sistema de reset está desativado neste servidor."}
         if c["level"] < config.RESET_LEVEL:
             return {"type": "toast", "text": f"Reset disponível no Nível {config.RESET_LEVEL} (você está no Nível {c['level']})."}
         cls = self.game_db["classes"][str(c["classId"])]
@@ -648,7 +730,10 @@ class GameWorld:
                         continue
                     it["qty"] = min(99, it.get("qty", 1) + qty)
                     return True
+
         if len(c["inventory"]) >= 48:
+            return False
+        if not 1 <= qty <= 99:
             return False
         c["inventory"].append({"uid": secrets.token_hex(6), "key": key, "level": level, "qty": qty, **metadata})
         return True
@@ -686,10 +771,12 @@ class GameWorld:
             if k in hp_map:
                 c["hp"] = min(st["maxHp"], c["hp"] + hp_map[k])
                 self._consume_one(c, idx)
+                sess.dirty = True
                 return self.build_self_payload(sess, sfx="potion")
             if k in mp_map:
                 c["mp"] = min(st["maxMp"], c["mp"] + mp_map[k])
                 self._consume_one(c, idx)
+                sess.dirty = True
                 return self.build_self_payload(sess, sfx="potion")
             if k in ("14:13", "14:14", "14:16"):  # Jewel of Bless / Soul / Life
                 gear_slots = ("weapon", "shield", "helm", "armor", "pants", "gloves", "boots", "wing")
@@ -741,6 +828,7 @@ class GameWorld:
             if c["str"] < idef.get("reqStr", 0): missing.append(f"{idef['reqStr']} STR")
             if c["agi"] < idef.get("reqAgi", 0): missing.append(f"{idef['reqAgi']} AGI")
             if c["ene"] < idef.get("reqEne", 0): missing.append(f"{idef['reqEne']} ENE")
+            if c["vit"] < idef.get("reqVit", 0): missing.append(f"{idef['reqVit']} VIT")
             if c["cmd"] < idef.get("reqCmd", 0): missing.append(f"{idef['reqCmd']} CMD")
             if missing:
                 return {"type": "toast", "text": f"Requer {', '.join(missing)} para equipar {idef['name']}!"}
@@ -829,6 +917,7 @@ class GameWorld:
 
     def _tick_player(self, sess: PlayerSession, dt: float, now: float) -> None:
         c = sess.char
+        formula_id = int(self.game_db["classes"][str(c["classId"])].get("formulaClassId", c["classId"]))
         st = self.compute_stats(sess)
 
         sess.ag = min(sess.ag, st["maxAg"])
@@ -842,7 +931,7 @@ class GameWorld:
             mp_r = int(st["maxMp"] * (0.14 if safe else 0.05)) + 3
             c["hp"] = min(st["maxHp"], c["hp"] + hp_r)
             c["mp"] = min(st["maxMp"], c["mp"] + mp_r)
-            ag_percent = 5 if c["classId"] == 1 else 3
+            ag_percent = 5 if formula_id == 1 else 3
             sess.ag = min(st["maxAg"], sess.ag + (5 if safe else 2) + st["maxAg"] * ag_percent // 100)
             if safe:
                 sess.sd = min(st["maxSd"], sess.sd + max(1, st["maxSd"] // 30))
@@ -871,7 +960,7 @@ class GameWorld:
         skill_def = self._known_skill(sess, sess.active_skill_id)
         if skill_def and not self._can_use_attack_skill(sess, skill_def):
             skill_def = None
-        atk_range = float(skill_def["range"]) if skill_def else (6.0 if c["classId"] in (0, 2, 5) else 2.6)
+        atk_range = float(skill_def["range"]) if skill_def else (6.0 if formula_id in (0, 2, 5) else 2.6)
 
         if target_mon:
             dist = math.hypot(target_mon.x - c["x"], target_mon.y - c["y"])
@@ -1117,12 +1206,16 @@ class GameWorld:
 
     def _grant_exp(self, sess: PlayerSession, amount: int) -> None:
         c = sess.char
+        if c["level"] >= config.MAX_LEVEL:
+            return
         c["exp"] += amount
         leveled = False
-        while c["exp"] >= exp_for_next_level(c["level"]) and c["level"] < 400:
+        while c["exp"] >= exp_for_next_level(c["level"]) and c["level"] < config.MAX_LEVEL:
             c["exp"] -= exp_for_next_level(c["level"])
             c["level"] += 1
             c["points"] += config.POINTS_PER_LEVEL
+            if c["level"] == config.MAX_LEVEL:
+                c["exp"] = 0
             leveled = True
         if leveled:
             st = self.compute_stats(sess)
@@ -1234,7 +1327,7 @@ class GameWorld:
         st = self.compute_stats(sess)
         payload: Dict[str, Any] = {
             "type": "self_update",
-            "sellPrices": {it["uid"]: self._sell_price(it) for it in c["inventory"]},
+            "sellPrices": self._sell_prices(c),
             "char": {
                 **c,
                 **st,
@@ -1244,6 +1337,8 @@ class GameWorld:
                 "autoPick": sess.auto_pick,
                 "autoPot": sess.auto_pot,
                 "activeSkillId": sess.active_skill_id,
+                "skillSlots": c.get("skillSlots", []),
+                "warehouse": c.get("warehouse", []),
             },
         }
         if toast:
