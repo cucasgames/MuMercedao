@@ -63,10 +63,11 @@ export async function modelRows() {
         library = null;
         throw e;
     }));
+    const label = (n,one,many) => n + ' ' + (n===1 ? one : many);
     return Object.entries(data.models).map(([file,model])=>({
         name:file, file, meshes:model.meshes,
-        description:[model.meshes ? model.meshes+' malhas' : 'Animação sem malha',model.bones+' ossos',
-                     model.actions+' ações',model.frames+' quadros'].join(' · ')
+        description:[model.meshes ? label(model.meshes,'malha','malhas') : 'Animação sem malha',label(model.bones,'osso','ossos'),
+                     label(model.actions,'ação','ações'),label(model.frames,'quadro','quadros')].join(' · ')
     }));
 }
 
@@ -82,6 +83,7 @@ export function closeModel() {
         o.material?.dispose?.();
     });
     current.mesh.skeleton.dispose();
+    current.picker?.remove();
     renderer.domElement.remove();
     current.button.textContent = 'Ver modelo';
     current = null;
@@ -111,6 +113,19 @@ export async function previewModel(button, file) {
         current = {mesh,mixer,button};
         const clip = mesh.clips.values().next().value;
         if (clip) mixer.clipAction(clip).play();
+        if (mesh.clips.size > 1) {
+            const picker = document.createElement('select');
+            picker.setAttribute('aria-label','Ação do modelo');
+            picker.className = 'model-action';
+            for (const [key,action] of mesh.clips) {
+                picker.add(new Option('Ação ' + key + ' · ' + action.duration.toFixed(2) + ' s',String(key)));
+            }
+            picker.onchange = () => {
+                mixer.stopAllAction();
+                mixer.clipAction(mesh.clips.get(Number(picker.value))).reset().play();
+            };
+            current.picker = picker;
+        }
         const pivot = new THREE.Group();
         pivot.add(mesh.group);
         scene.add(pivot,new THREE.HemisphereLight(0xffffff,0xbda688,2));
@@ -125,6 +140,7 @@ export async function previewModel(button, file) {
         camera.position.set(0,.65,3.45).multiplyScalar(sphere.radius);
         camera.lookAt(0,0,0);
         button.after(renderer.domElement);
+        if (current.picker) button.after(current.picker);
         button.textContent = 'Fechar modelo';
         let last = performance.now();
         const render = now => {

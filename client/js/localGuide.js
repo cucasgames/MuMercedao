@@ -1,4 +1,4 @@
-import { modelRows, previewModel, closeModel, skillIcon } from './engine/SkillAssets.js?v=1';
+import { modelRows, previewModel, closeModel, skillIcon } from './engine/SkillAssets.js?v=2';
 const $ = id => document.getElementById(id);
 const cache = new Map();
 const labels = {
